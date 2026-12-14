@@ -61,6 +61,19 @@ button{font:inherit}
 .brand{display:flex;align-items:center;gap:10px;font-weight:600;white-space:nowrap;overflow:hidden}
 .brand .app-ic{width:34px;height:34px;border-radius:9px;flex:0 0 auto;box-shadow:var(--shadow)}
 #btnInstall{width:100%;margin:0 0 8px}
+.br-bar input{flex:1 1 240px;width:auto;min-width:0}
+.br-new{font-size:12px}
+.imp-all{display:flex;gap:8px;align-items:center;margin:6px 0 8px;font-weight:600}
+.imp-list{max-height:min(52vh,460px);overflow:auto;border:1px solid var(--line);border-radius:10px}
+.imp-row{display:grid;grid-template-columns:auto 70px 1fr auto;gap:10px;align-items:center;padding:8px 12px;border-bottom:1px solid var(--line);cursor:pointer}
+.imp-row:last-child{border-bottom:0}.imp-row.is-bad{opacity:.75;cursor:default}
+.imp-row small,.pk-item small{display:block;color:var(--muted);font-size:12px;font-weight:400}
+.imp-code{font-weight:700}.imp-st{text-align:right;font-weight:600;font-size:13px}
+.imp-row input,.imp-all input{width:20px;height:20px;min-height:0}
+.pk-list{display:grid;gap:6px;margin-top:10px;max-height:min(55vh,480px);overflow:auto}
+.pk-item{display:grid;grid-template-columns:70px 1fr auto;gap:10px;align-items:center;text-align:left;width:100%;min-height:48px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface-2);color:var(--ink);cursor:pointer;font:inherit}
+.pk-item:hover,.pk-item:focus-visible{border-color:var(--accent);outline:none}
+.pk-item em{font-style:normal;font-size:12px;font-weight:600}
 #btnInstall[hidden]{display:none}
 .top-right{margin-left:auto;display:flex;align-items:center;gap:8px}
 .icon-btn{min-height:42px;min-width:42px;border:1px solid var(--top-line);background:var(--top-btn);color:var(--top-ink);border-radius:10px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 12px}
@@ -324,6 +337,7 @@ body.on-dash main{max-width:1560px}
       <button data-view="waste"><span class="ic">🥬</span><span class="lbl">บันทึกของเสีย</span></button>
       <button data-view="history"><span class="ic">📚</span><span class="lbl">ประวัติรายงาน</span></button>
       <button data-view="dash"><span class="ic">📊</span><span class="lbl">Dashboard ผู้บริหาร</span></button>
+      <button data-view="branches"><span class="ic">🏪</span><span class="lbl">สาขา</span></button>
       <button data-view="ai"><span class="ic">🤖</span><span class="lbl">สรุปค่าใช้จ่าย AI</span></button>
       <button data-view="audit"><span class="ic">🕘</span><span class="lbl">ประวัติการแก้ไข</span></button>
       <button data-view="trash"><span class="ic">🗑️</span><span class="lbl">ถังขยะ</span><span class="badge" id="trashBadge" hidden></span></button>
@@ -340,6 +354,7 @@ body.on-dash main{max-width:1560px}
       <div class="grid">
         <label class="f">วันที่ <input type="date" id="selDate"></label>
         <label class="f">รหัสสาขา (พิมพ์ค้นหาได้) <input id="selBranch" list="branchList" placeholder="เช่น S01" autocomplete="off"></label>
+        <div style="display:flex;align-items:flex-end"><div class="bar"><button class="btn sm primary" id="btnPickBranch">📋 เลือกสาขา</button><button class="btn sm" id="btnQuickBranch" title="เพิ่มสาขาใหม่">➕ เพิ่มสาขา</button></div></div>
         <div style="display:flex;align-items:flex-end"><div class="bar"><button class="btn sm" id="btnPrev">◀ วันก่อน</button><button class="btn sm" id="btnToday">วันนี้</button><button class="btn sm" id="btnNext">วันถัดไป ▶</button></div></div>
       </div>
       <div class="hint" style="margin-top:8px" id="selInfo"></div>
@@ -482,6 +497,16 @@ body.on-dash main{max-width:1560px}
     </section>
 
     <!-- ถังขยะ -->
+    <section class="view" id="view-branches">
+      <h1 class="page-title">🏪 สาขา <small>รายชื่อสาขาที่ใช้ในรายงาน · ซิงก์ไปทุกเครื่อง</small></h1>
+      <div class="card">
+        <div class="bar br-bar"><button class="btn primary" id="btnAddBranch">➕ เพิ่มสาขา</button><button class="btn" id="btnImportBranch">📥 นำเข้าสาขาจาก Excel</button><input type="file" id="fileBranch" accept=".xlsx,.csv,.txt" hidden>
+          <input id="brSearch" type="search" placeholder="🔍 ค้นหา รหัส / ชื่อ / Area / ผู้จัดการ" aria-label="ค้นหาสาขา"></div>
+        <div class="hint" id="brSum" style="margin-top:10px"></div>
+      </div>
+      <div class="card"><div class="tbl-wrap"><table id="brTable" class="resp"></table></div></div>
+    </section>
+
     <section class="view" id="view-trash">
       <h1 class="page-title">🗑️ ถังขยะ <small>เก็บไว้ 30 วัน แล้วลบถาวรอัตโนมัติ</small></h1>
       <div class="card">
@@ -504,7 +529,7 @@ body.on-dash main{max-width:1560px}
           <label class="f">Over SLA % วิกฤตเมื่อเกิน<input type="number" step="any" min="0" id="setSlaMax"></label>
           <label class="f">อัตราแลกเปลี่ยน USD เริ่มต้น<input type="number" step="any" min="0" id="setRate"></label>
           <label class="f">เป้ายอดขาย ต่อสาขา ต่อวัน (บาท · 0 = ไม่ตั้ง)<input type="number" step="any" min="0" id="setTarget"></label>
-          <label class="f full">รายชื่อสาขา (คั่นด้วย , หรือขึ้นบรรทัดใหม่) — ใช้เป็นตัวเลือก<textarea id="setBranches" placeholder="S01, S02, S03"></textarea></label>
+          <div class="f full"><span>รายชื่อสาขา</span><button type="button" class="btn" id="btnGoBranches">🏪 จัดการสาขา (เพิ่ม / แก้ไข / ลบ)</button></div>
         </div>
         <div class="bar" style="margin-top:12px"><button class="btn primary" id="btnSaveSet">💾 บันทึกการตั้งค่า</button></div>
       </div>
@@ -562,8 +587,14 @@ body.on-dash main{max-width:1560px}
 
 <script>
 /* ======================= เวอร์ชัน / บันทึกการอัปเดต ======================= */
-const APP_VERSION='2.5.0';
+const APP_VERSION='2.6.0';
 const CHANGELOG=[
+  {v:'2.6.0', d:'14/12/2569', items:[
+    'หน้าใหม่ “🏪 สาขา”: ปุ่ม ➕ เพิ่มสาขา / แก้ไข / ลบ (ถังขยะ 30 วัน) พร้อมชื่อสาขา, Area, ผู้จัดการ, อีเมลเข้าสู่ระบบ',
+    'ปุ่ม 📥 นำเข้าสาขาจาก Excel (.xlsx / .csv) — ดูตัวอย่างและติ๊กเลือกสาขาที่จะนำเข้าได้',
+    'ปุ่ม 📋 เลือกสาขา และ ➕ เพิ่มสาขา ที่หน้ารายงานประจำวัน — ค้นหาด้วยรหัสหรือชื่อแล้วแตะเลือก',
+    'ดูได้ว่าสาขาไหนส่งรายงานวันนี้แล้ว · รายชื่อสาขาซิงก์ไปทุกเครื่อง',
+  ]},
   {v:'2.5.0', d:'14/12/2569', items:[
     'ติดตั้งเป็นแอปบนมือถือ / iPad / คอมได้ (ปุ่ม “ติดตั้งแอปบนเครื่องนี้” ที่เมนูซ้าย) เปิดได้แม้ไม่มีอินเทอร์เน็ต',
     'ไอคอนใหม่ Job Daily — To P\'Zoll โทน Ohkajhu',
@@ -656,7 +687,8 @@ function normalize(d){
   d=(d&&typeof d==='object')?d:{};
   d.reports=d.reports||{}; d.ai=d.ai||[]; d.trash=d.trash||[]; d.audit=d.audit||[];
   d.sync=Object.assign({seen:{},outbox:{},cur:null,initDone:false,lastOk:0,lastErr:''},d.sync||{});
-  d.settings=Object.assign({branch:'',area:'',manager:'',laborMax:25,cogMax:35,slaMax:5,usdRate:35,salesTarget:0,branches:[]},d.settings||{});
+  d.settings=Object.assign({branch:'',area:'',manager:'',laborMax:25,cogMax:35,slaMax:5,usdRate:35,salesTarget:0,branches:[],branchInfo:{}},d.settings||{});
+  if(!d.settings.branchInfo||typeof d.settings.branchInfo!=='object')d.settings.branchInfo={};
   Object.values(d.reports).forEach(r=>{r.waste=(r.waste||[]).map(w=>w.id?w:{...w,id:uid()})});
   return d;
 }
@@ -686,17 +718,18 @@ function notify(type,msg,ms){
 }
 /* ---------- Popup ยืนยัน ---------- */
 let modalResolve=null;
-function modal({title,body='',ok='ยืนยัน',cancel='ยกเลิก',tone='info'}){
+let modalCheck=null;
+function modal({title,body='',ok='ยืนยัน',cancel='ยกเลิก',tone='info',check=null}){
   return new Promise(res=>{
     if(modalResolve) modalResolve(false);
-    modalResolve=res;
+    modalResolve=res;modalCheck=check;
     $('modal').className='modal tone-'+tone; $('mTitle').innerHTML=title; $('mBody').innerHTML=body;
     $('mOk').textContent=ok; $('mOk').className='btn '+(tone==='bad'?'danger':'primary');
     $('mCancel').hidden=!cancel; $('mCancel').textContent=cancel||'';
     $('modalBg').hidden=false; setTimeout(()=>$('mOk').focus(),30);
   });
 }
-function closeModal(v){ $('modalBg').hidden=true; const r=modalResolve; modalResolve=null; if(r) r(v); }
+function closeModal(v){ $('modalBg').hidden=true; const r=modalResolve; modalResolve=null; modalCheck=null; if(r) r(v); }
 /* ---------- ล็อกปุ่มระหว่างทำงาน กันกดซ้ำ ---------- */
 async function locked(btn,label,fn){
   if(btn.disabled) return;
@@ -829,7 +862,7 @@ function checkSelector(){
   if(!$('selDate').value) errs.push([$('selDate'),'วันที่: ห้ามว่าง']);
   const b=$('selBranch').value.trim();
   if(!b) errs.push([$('selBranch'),'รหัสสาขา: ห้ามว่าง']);
-  else if(DB.settings.branches.length&&!DB.settings.branches.includes(b.toUpperCase())) errs.push([$('selBranch'),'รหัสสาขาไม่อยู่ในรายชื่อสาขา (ตั้งค่า)']);
+  else if(DB.settings.branches.length&&!DB.settings.branches.includes(b.toUpperCase())) errs.push([$('selBranch'),'รหัสสาขาไม่อยู่ในรายชื่อสาขา — กด “➕ เพิ่มสาขา” ก่อน']);
   return errs;
 }
 function validateReport(){
@@ -946,8 +979,8 @@ async function wasteAction(act,id,btn){
 function knownBranches(){return [...new Set([...DB.settings.branches,...Object.values(DB.reports).map(r=>r.branch)])].filter(Boolean).sort()}
 function refreshLists(){
   const bs=knownBranches();
-  $('branchList').innerHTML=bs.map(b=>`<option value="${esc(b)}">`).join('');
-  ['hBranch','dBranch'].forEach(id=>{const v=$(id).value||PREFS.f?.[id]||'';$(id).innerHTML='<option value="">ทุกสาขา</option>'+bs.map(b=>`<option>${esc(b)}</option>`).join('');$(id).value=bs.includes(v)?v:''});
+  $('branchList').innerHTML=bs.map(b=>`<option value="${esc(b)}" label="${esc(brLabel(b))}">`).join('');
+  ['hBranch','dBranch'].forEach(id=>{const v=$(id).value||PREFS.f?.[id]||'';$(id).innerHTML='<option value="">ทุกสาขา</option>'+bs.map(b=>`<option value="${esc(b)}">${esc(brLabel(b))}</option>`).join('');$(id).value=bs.includes(v)?v:''});
   const rs=Object.values(DB.reports);
   const people=new Set([DB.settings.manager,PREFS.user]);rs.forEach(r=>{people.add(r.manager);(r.waste||[]).forEach(w=>{people.add(w.rec);people.add(w.sup);people.add(w.am)})});DB.ai.forEach(a=>people.add(a.user));
   $('peopleList').innerHTML=[...people].filter(Boolean).sort().map(p=>`<option value="${esc(p)}">`).join('');
@@ -1217,7 +1250,7 @@ function renderAudit(){
 }
 
 /* ======================= ถังขยะ ======================= */
-const TYPE_NAME={report:'รายงาน',waste:'ของเสีย',ai:'ค่าใช้จ่าย AI'};
+const TYPE_NAME={report:'รายงาน',waste:'ของเสีย',ai:'ค่าใช้จ่าย AI',branch:'สาขา'};
 function renderTrash(){
   const now=Date.now();
   $('trashTable').innerHTML=DB.trash.length?`<tr><th>ประเภท</th><th>รายการ</th><th>ลบโดย</th><th>ลบเมื่อ</th><th class="n">เหลือเวลา</th><th></th></tr>`+
@@ -1235,20 +1268,231 @@ async function trashAction(act,id,btn){
       DB.trash=DB.trash.filter(x=>x.id!==id);audit('ลบถาวร','ถังขยะ',t.label,[]);commit('ลบถาวรแล้ว');renderTrash();return;
     }
     let warn='';
+    if(t.type==='branch'&&DB.settings.branchInfo[t.data.code]) warn=`<p class="txt-wait">⚠️ มีสาขารหัส ${esc(t.data.code)} อยู่แล้ว — ระบบจะใช้ข้อมูลสาขาจากถังขยะแทน</p>`;
     if(t.type==='report'&&DB.reports[t.ctx.key]) warn=`<p class="txt-wait">⚠️ มีรายงานวันที่/สาขาเดียวกันอยู่แล้ว — ระบบจะรวมรายการของเสีย และใช้ข้อมูลรายงานจากถังขยะแทนของเดิม</p>`;
     const ok=await modal({title:'♻️ ยืนยันกู้คืน',body:`<p>กู้คืน <b>${esc(t.label)}</b> กลับไปที่เดิม?</p>${warn}`,ok:'กู้คืน',tone:warn?'wait':'ok'});
     if(!ok){notify('wait','ยกเลิกการกู้คืน');return}
     if(t.type==='report'){const cur=DB.reports[t.ctx.key];const r=t.data;if(cur){const ids=new Set(r.waste.map(w=>w.id));r.waste=[...r.waste,...cur.waste.filter(w=>!ids.has(w.id))]}DB.reports[t.ctx.key]=r}
     else if(t.type==='waste'){let r=DB.reports[t.ctx.key];if(!r)r=DB.reports[t.ctx.key]={date:t.ctx.date,branch:t.ctx.branch,waste:[],createdAt:Date.now(),createdBy:curUser(),updatedAt:Date.now(),updatedBy:curUser()};r.waste.push(t.data)}
     else if(t.type==='ai'){DB.ai.push(t.data)}
+    else if(t.type==='branch'){const c=t.data.code;DB.settings.branches=[...new Set([...DB.settings.branches,c])].sort();DB.settings.branchInfo={...DB.settings.branchInfo,[c]:{...t.data.info,updatedAt:Date.now(),updatedBy:curUser()}};refreshLists()}
     DB.trash=DB.trash.filter(x=>x.id!==id);audit('กู้คืน',TYPE_NAME[t.type],t.label,[]);
     commit('กู้คืนสำเร็จ');renderTrash();loadCurrent();
   });
 }
 
+/* ======================= สาขา ======================= */
+const BR_FIELDS=[['code','รหัสสาขา'],['name','ชื่อสาขา'],['salesName','ชื่อในไฟล์ยอดขาย'],['area','Area'],['manager','ผู้จัดการสาขา'],['email','อีเมลเข้าสู่ระบบ'],['phone','เบอร์โทร'],['note','หมายเหตุ']];
+const brInfo=c=>(DB.settings.branchInfo||{})[c]||null;
+const brLabel=c=>{const i=brInfo(c);return i&&i.name?c+' · '+i.name:c};
+function brForm(b,isNew){
+  const v=k=>esc(b&&b[k]||'');
+  const areas=[...new Set([...Object.values(DB.settings.branchInfo||{}).map(x=>x.area),...Object.values(DB.reports).map(r=>r.area),DB.settings.area])].filter(Boolean).sort();
+  return `<div class="grid" id="brForm">
+    <label class="f">รหัสสาขา <span class="req">*</span><input id="bf_code" value="${v('code')}" ${isNew?'':'readonly'} placeholder="เช่น S05" autocomplete="off" spellcheck="false" maxlength="12"></label>
+    <label class="f">ชื่อสาขา <span class="req">*</span><input id="bf_name" value="${v('name')}" placeholder="เช่น นิมมานเหมินท์" maxlength="60"></label>
+    <label class="f">ชื่อในไฟล์ยอดขาย<input id="bf_salesName" value="${v('salesName')}" placeholder="ถ้าต่างจากชื่อสาขา" maxlength="80"></label>
+    <label class="f">Area<input id="bf_area" value="${v('area')}" list="areaList" placeholder="เลือกหรือพิมพ์ใหม่" maxlength="40"></label>
+    <label class="f">ผู้จัดการสาขา<input id="bf_manager" value="${v('manager')}" list="peopleList" maxlength="60"></label>
+    <label class="f">อีเมลเข้าสู่ระบบ<input id="bf_email" type="email" value="${v('email')}" placeholder="s05@ohkajhu.com" autocomplete="off" spellcheck="false" maxlength="100"></label>
+    <label class="f">เบอร์โทร<input id="bf_phone" value="${v('phone')}" inputmode="tel" placeholder="0xx-xxx-xxxx" maxlength="20"></label>
+    <label class="f full">หมายเหตุ<input id="bf_note" value="${v('note')}" maxlength="200"></label>
+  </div><datalist id="areaList">${areas.map(a=>`<option value="${esc(a)}">`).join('')}</datalist>
+  <p class="hint">${isNew?'รหัสสาขาเปลี่ยนภายหลังไม่ได้ · ':''}อีเมลใช้อ้างอิงบัญชีเข้าสู่ระบบ — สร้างบัญชีจริงที่ Firebase Console → Authentication → Users</p>`;
+}
+function readBrForm(isNew){
+  const root=$('brForm');clearErrors(root);const errs=[],g=id=>$(id).value.trim();
+  const code=g('bf_code').toUpperCase();$('bf_code').value=code;
+  const o={code,name:g('bf_name'),salesName:g('bf_salesName'),area:g('bf_area'),manager:g('bf_manager'),email:g('bf_email').toLowerCase(),phone:g('bf_phone'),note:g('bf_note')};
+  if(!code)errs.push([$('bf_code'),'รหัสสาขา: ห้ามว่าง']);
+  else if(!/^[A-Z0-9][A-Z0-9_-]{0,11}$/.test(code))errs.push([$('bf_code'),'รหัสสาขา: ใช้ได้เฉพาะ A-Z 0-9 _ - (ไม่เกิน 12 ตัว)']);
+  else if(isNew&&(brInfo(code)||DB.settings.branches.includes(code)))errs.push([$('bf_code'),'รหัสสาขานี้มีอยู่แล้ว']);
+  if(!o.name)errs.push([$('bf_name'),'ชื่อสาขา: ห้ามว่าง']);
+  else{const dup=Object.entries(DB.settings.branchInfo||{}).find(([c,x])=>c!==code&&x.name&&x.name.trim().toLowerCase()===o.name.toLowerCase());if(dup)errs.push([$('bf_name'),'ชื่อซ้ำกับสาขา '+dup[0]])}
+  if(o.email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(o.email))errs.push([$('bf_email'),'รูปแบบอีเมลไม่ถูกต้อง']);
+  if(o.phone&&!/^[0-9+\-\s()]{9,20}$/.test(o.phone))errs.push([$('bf_phone'),'เบอร์โทร: ตัวเลข 9–20 หลัก']);
+  if(errs.length){errs.forEach(([el,m])=>markErr(el,m));errs[0][0].focus();notify('bad','บันทึกไม่สำเร็จ: '+errs[0][1]+(errs.length>1?` (และอีก ${errs.length-1} จุด)`:''));return null}
+  return o;
+}
+const brSummary=o=>`<ul>${BR_FIELDS.filter(([k])=>o[k]).map(([k,l])=>`<li>${l}: <b>${esc(o[k])}</b></li>`).join('')}</ul>`;
+async function addBranch(btn,preset){
+  let added=null;
+  await locked(btn,'…',async()=>{
+    let vals=null;
+    const ok=await modal({title:'➕ เพิ่มสาขา',body:brForm(preset||{},true),ok:'ถัดไป',tone:'info',check:()=>!!(vals=readBrForm(true))});
+    setTimeout(()=>{},0);
+    if(!ok)return notify('wait','ยกเลิก — ยังไม่ได้เพิ่มสาขา');
+    const ok2=await modal({title:'💾 ยืนยันเพิ่มสาขา',body:brSummary(vals)+(syncOn()?'<p class="hint">สาขาใหม่จะซิงก์ไปทุกเครื่องที่เชื่อมฐานข้อมูลกลาง</p>':''),ok:'ยืนยันเพิ่มสาขา',tone:'info'});
+    if(!ok2)return notify('wait','ยกเลิก — ยังไม่ได้เพิ่มสาขา');
+    const {code,...info}=vals,now=Date.now();
+    DB.settings.branches=[...new Set([...DB.settings.branches,code])].sort();
+    DB.settings.branchInfo={...DB.settings.branchInfo,[code]:{...info,createdAt:now,createdBy:curUser(),updatedAt:now,updatedBy:curUser()}};
+    audit('สร้าง','สาขา',brLabel(code),diff({},vals,BR_FIELDS));
+    if(commit(`เพิ่มสาขา ${brLabel(code)} สำเร็จ`)){added=code;refreshLists();renderBranches()}
+  });
+  return added;
+}
+async function editBranch(code,btn){
+  await locked(btn,'…',async()=>{
+    const cur={code,...(brInfo(code)||{})};let vals=null;
+    const ok=await modal({title:'✏️ แก้ไขสาขา '+esc(code),body:brForm(cur,false),ok:'ถัดไป',tone:'info',check:()=>!!(vals=readBrForm(false))});
+    if(!ok)return notify('wait','ยกเลิก — ข้อมูลสาขายังไม่เปลี่ยน');
+    const ch=diff(cur,vals,BR_FIELDS);
+    if(!ch.length)return notify('wait','ไม่มีข้อมูลที่เปลี่ยนแปลง');
+    const ok2=await modal({title:'✏️ ยืนยันแก้ไขสาขา '+esc(code),body:chgHTML(ch),ok:'ยืนยันแก้ไข',tone:'wait'});
+    if(!ok2)return notify('wait','ยกเลิก — ข้อมูลสาขายังไม่เปลี่ยน');
+    const {code:_,...info}=vals;
+    DB.settings.branches=[...new Set([...DB.settings.branches,code])].sort();
+    DB.settings.branchInfo={...DB.settings.branchInfo,[code]:{...(brInfo(code)||{}),...info,updatedAt:Date.now(),updatedBy:curUser()}};
+    audit('แก้ไข','สาขา',brLabel(code),ch);
+    if(commit(`แก้ไขสาขา ${brLabel(code)} สำเร็จ`)){refreshLists();renderBranches()}
+  });
+}
+async function deleteBranch(code,btn){
+  await locked(btn,'…',async()=>{
+    const label=brLabel(code),n=Object.values(DB.reports).filter(r=>r.branch===code).length;
+    const ok=await modal({title:'🗑️ ยืนยันลบสาขา',body:`<p>ย้ายสาขา <b>${esc(label)}</b> ไปถังขยะ?</p><ul><li>กู้คืนได้ภายใน ${TRASH_DAYS} วัน</li><li>รายงานเดิมของสาขานี้ ${fmt(n)} รายการ<b>ยังอยู่ครบ</b> ไม่ถูกลบ</li><li>สาขานี้จะไม่อยู่ในรายชื่อให้เลือก${DB.settings.branches.length>1?' และส่งรายงานใหม่ด้วยรหัสนี้ไม่ได้':''}</li></ul>`,ok:'ย้ายไปถังขยะ',tone:'bad'});
+    if(!ok)return notify('wait','ยกเลิก — ยังไม่ได้ลบสาขา');
+    toTrash('branch',{code,info:brInfo(code)||{}},{code},'สาขา '+label);
+    DB.settings.branches=DB.settings.branches.filter(x=>x!==code);
+    const bi={...DB.settings.branchInfo};delete bi[code];DB.settings.branchInfo=bi;
+    audit('ลบ','สาขา',label,[{f:'สถานะ',from:'ใช้งาน',to:'ถังขยะ'}]);
+    if(commit(`ย้ายสาขา ${label} ไปถังขยะแล้ว`)){refreshLists();renderBranches()}
+  });
+}
+function renderBranches(){
+  if(!$('brTable'))return;
+  const t=todayISO(),q=($('brSearch').value||'').trim().toLowerCase(),reg=new Set(DB.settings.branches);
+  const stat={};Object.values(DB.reports).forEach(r=>{const x=stat[r.branch]=stat[r.branch]||{n:0,last:''};x.n++;if(r.date>x.last)x.last=r.date});
+  const all=knownBranches();
+  const rows=all.filter(c=>{if(!q)return true;const i=brInfo(c)||{};return [c,i.name,i.salesName,i.area,i.manager,i.email].some(v=>(v||'').toLowerCase().includes(q))});
+  const sent=all.filter(c=>DB.reports[rkey(t,c)]).length;
+  $('brSum').innerHTML=`ทั้งหมด <b>${fmt(all.length)}</b> สาขา · ส่งรายงานวันนี้ <b class="${sent===all.length&&all.length?'txt-ok':'txt-wait'}">${fmt(sent)}/${fmt(all.length)}</b>`+(all.length>reg.size?` · <span class="txt-wait">ยังไม่ลงทะเบียน ${all.length-reg.size} สาขา (มีรายงานแต่ไม่อยู่ในรายชื่อ)</span>`:'');
+  if(!rows.length){$('brTable').innerHTML=`<tr><td class="empty">${all.length?'ไม่พบสาขาที่ค้นหา':'ยังไม่มีสาขา — กด “➕ เพิ่มสาขา” เพื่อเริ่ม'}</td></tr>`;return}
+  $('brTable').innerHTML=`<tr><th>รหัส</th><th>ชื่อสาขา</th><th>Area</th><th>ผู้จัดการ</th><th>อีเมลเข้าสู่ระบบ</th><th class="n">รายงาน</th><th>วันนี้</th><th></th></tr>`+
+    rows.map(c=>{const i=brInfo(c)||{},st=stat[c]||{n:0,last:''},today=!!DB.reports[rkey(t,c)],known=reg.has(c)&&i.name!==undefined;
+      return `<tr><td><b>${esc(c)}</b>${reg.has(c)?'':' <span class="tag t2 br-new">ยังไม่ลงทะเบียน</span>'}</td><td>${esc(i.name||'-')}</td><td>${esc(i.area||'-')}</td><td>${esc(i.manager||'-')}</td><td>${esc(i.email||'-')}</td>
+      <td class="n">${fmt(st.n)}${st.last?`<div class="hint">ล่าสุด ${thDate(st.last)}</div>`:''}</td>
+      <td>${today?'<span class="txt-ok">● ส่งแล้ว</span>':'<span class="txt-wait">● ยังไม่ส่ง</span>'}</td>
+      <td class="act">${reg.has(c)?`<button class="btn sm" data-act="edit" data-id="${esc(c)}">แก้ไข</button> <button class="btn sm danger" data-act="del" data-id="${esc(c)}">ลบ</button>`:`<button class="btn sm primary" data-act="register" data-id="${esc(c)}">➕ ลงทะเบียน</button>`}</td></tr>`}).join('');
+}
+async function branchAction(act,code,btn){
+  if(act==='edit')return editBranch(code,btn);
+  if(act==='del')return deleteBranch(code,btn);
+  if(act==='register')return addBranch(btn,{code});
+}
+
+/* ---------- อ่านไฟล์ Excel (.xlsx) / CSV ในเบราว์เซอร์ (ไม่ใช้ไลบรารีภายนอก) ---------- */
+async function unzipEntries(buf){
+  const dv=new DataView(buf),u8=new Uint8Array(buf);let eocd=-1;
+  for(let i=buf.byteLength-22;i>=Math.max(0,buf.byteLength-66000);i--)if(dv.getUint32(i,true)===0x06054b50){eocd=i;break}
+  if(eocd<0)throw new Error('ไม่ใช่ไฟล์ Excel (.xlsx)');
+  const n=dv.getUint16(eocd+10,true);let p=dv.getUint32(eocd+16,true);const out={},td=new TextDecoder();
+  for(let k=0;k<n;k++){
+    if(dv.getUint32(p,true)!==0x02014b50)throw new Error('ไฟล์ Excel เสียหาย');
+    const method=dv.getUint16(p+10,true),csize=dv.getUint32(p+20,true),nl=dv.getUint16(p+28,true),el=dv.getUint16(p+30,true),cl=dv.getUint16(p+32,true),lo=dv.getUint32(p+42,true);
+    const name=td.decode(u8.subarray(p+46,p+46+nl));p+=46+nl+el+cl;
+    if(!/^xl\/(sharedStrings\.xml|workbook\.xml|worksheets\/sheet\d+\.xml)$/.test(name))continue;
+    const ds=lo+30+dv.getUint16(lo+26,true)+dv.getUint16(lo+28,true),data=u8.subarray(ds,ds+csize);
+    if(method===0)out[name]=td.decode(data);
+    else if(method===8){if(typeof DecompressionStream==='undefined')throw new Error('เบราว์เซอร์นี้อ่าน .xlsx ไม่ได้ — บันทึกเป็น .csv แล้วลองใหม่');
+      out[name]=await new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text()}
+  }
+  return out;
+}
+async function readXlsxRows(file){
+  const z=await unzipEntries(await file.arrayBuffer()),P=new DOMParser();
+  const ss=z['xl/sharedStrings.xml']?[...P.parseFromString(z['xl/sharedStrings.xml'],'application/xml').getElementsByTagName('si')].map(si=>[...si.getElementsByTagName('t')].map(t=>t.textContent).join('')):[];
+  const sheetName=Object.keys(z).filter(k=>/worksheets\/sheet\d+\.xml$/.test(k)).sort((a,b)=>parseInt(a.match(/\d+(?=\.xml)/))-parseInt(b.match(/\d+(?=\.xml)/)))[0];
+  if(!sheetName)throw new Error('ไม่พบแผ่นงานในไฟล์');
+  const doc=P.parseFromString(z[sheetName],'application/xml'),rows=[];
+  const col=ref=>{let n=0;for(const ch of ref.match(/^[A-Z]+/)[0])n=n*26+ch.charCodeAt(0)-64;return n-1};
+  for(const r of doc.getElementsByTagName('row')){const row=[];
+    for(const c of r.getElementsByTagName('c')){const t=c.getAttribute('t'),v=c.getElementsByTagName('v')[0];let val='';
+      if(t==='s')val=ss[+(v&&v.textContent)]||'';else if(t==='inlineStr')val=[...c.getElementsByTagName('t')].map(x=>x.textContent).join('');else val=v?v.textContent:'';
+      row[col(c.getAttribute('r'))]=val}
+    rows.push([...row].map(x=>x??''))}
+  return rows;
+}
+function readCsvRows(text){
+  const rows=[];let row=[],cur='',q=false;text=text.replace(/^﻿/,'');
+  for(let i=0;i<text.length;i++){const ch=text[i];
+    if(q){if(ch==='"'){if(text[i+1]==='"'){cur+='"';i++}else q=false}else cur+=ch}
+    else if(ch==='"')q=true;else if(ch===','||ch==='\t'){row.push(cur);cur=''}
+    else if(ch==='\n'||ch==='\r'){if(ch==='\r'&&text[i+1]==='\n')i++;row.push(cur);rows.push(row);row=[];cur=''}else cur+=ch}
+  if(cur||row.length){row.push(cur);rows.push(row)}
+  return rows;
+}
+/* หาคอลัมน์จากหัวตาราง */
+function mapBranchCols(head){
+  const h=head.map(x=>String(x||'').trim().toLowerCase()),find=re=>h.findIndex(x=>re.test(x));
+  const m={code:find(/รหัส|code|^id$/),name:find(/ชื่อที่แสดง|ชื่อสาขา|display|^name$|^ชื่อ$/),salesName:find(/ยอดขาย|sales/),area:find(/area|เขต|ภาค|โซน|zone/),manager:find(/ผู้จัดการ|manager/),email:find(/mail|อีเมล/),phone:find(/โทร|phone|tel/)};
+  const hasHead=m.code>=0||m.name>=0;
+  if(!hasHead){m.code=0;m.name=1;m.salesName=head.length>2?2:-1}
+  else{if(m.code<0)m.code=0;if(m.name<0)m.name=[0,1,2].find(i=>i!==m.code&&i!==m.salesName)}
+  return {m,hasHead};
+}
+async function importBranches(btn,file){
+  await locked(btn,'กำลังอ่านไฟล์…',async()=>{
+    let rows;
+    try{rows=/\.csv$|\.txt$/i.test(file.name)?readCsvRows(await file.text()):await readXlsxRows(file)}
+    catch(e){return notify('bad','นำเข้าไม่สำเร็จ: '+e.message)}
+    rows=rows.filter(r=>r.some(c=>String(c).trim()));
+    if(!rows.length)return notify('bad','นำเข้าไม่สำเร็จ: ไฟล์ไม่มีข้อมูล');
+    const {m,hasHead}=mapBranchCols(rows[0]),body=hasHead?rows.slice(1):rows;
+    const get=(r,k)=>m[k]>=0?String(r[m[k]]??'').trim():'';
+    const seen=new Set();
+    const items=body.map((r,i)=>{const o={code:get(r,'code').toUpperCase(),name:get(r,'name'),salesName:get(r,'salesName'),area:get(r,'area'),manager:get(r,'manager'),email:get(r,'email').toLowerCase(),phone:get(r,'phone')};
+      if(o.salesName===o.name)o.salesName='';
+      let st='new',why='';const cur=brInfo(o.code);
+      if(!o.code)st='bad',why='ไม่มีรหัส';else if(!/^[A-Z0-9][A-Z0-9_-]{0,11}$/.test(o.code))st='bad',why='รหัสใช้ได้เฉพาะ A-Z 0-9 _ -';
+      else if(!o.name)st='bad',why='ไม่มีชื่อสาขา';else if(seen.has(o.code))st='bad',why='รหัสซ้ำในไฟล์';
+      else if(o.email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(o.email))st='bad',why='อีเมลไม่ถูกต้อง';
+      else if(cur){const ch=diff(cur,{...cur,...Object.fromEntries(Object.entries(o).filter(([k,v])=>v&&k!=='code'))},BR_FIELDS);st=ch.length?'upd':'same';why=ch.map(c=>c.f).join(', ')}
+      else if(DB.settings.branches.includes(o.code))st='upd',why='เพิ่มรายละเอียด';
+      if(o.code)seen.add(o.code);return {i:i+(hasHead?2:1),o,st,why}});
+    const cnt=k=>items.filter(x=>x.st===k).length;
+    const TAG={new:['txt-ok','ใหม่'],upd:['txt-wait','อัปเดต'],same:['','มีอยู่แล้ว'],bad:['txt-bad','ข้ามไป']};
+    const body2=`<p>ไฟล์ <b>${esc(file.name)}</b> · ${fmt(items.length)} แถว — <span class="txt-ok">ใหม่ ${cnt('new')}</span> · <span class="txt-wait">อัปเดต ${cnt('upd')}</span> · มีอยู่แล้ว ${cnt('same')} · <span class="txt-bad">ข้าม ${cnt('bad')}</span></p>
+      <label class="imp-all"><input type="checkbox" id="impAll" checked> เลือกทั้งหมดที่นำเข้าได้</label>
+      <div class="imp-list">${items.map((x,k)=>`<label class="imp-row ${x.st==='bad'?'is-bad':''}"><input type="checkbox" data-k="${k}" ${x.st==='new'||x.st==='upd'?'checked':''} ${x.st==='bad'||x.st==='same'?'disabled':''}>
+        <span class="imp-code">${esc(x.o.code||'-')}</span><span class="imp-name">${esc(x.o.name||'-')}${x.o.salesName?`<small>ยอดขาย: ${esc(x.o.salesName)}</small>`:''}</span>
+        <span class="imp-st ${TAG[x.st][0]}">${TAG[x.st][1]}${x.why?`<small>${esc(x.why)}</small>`:''}</span></label>`).join('')}</div>`;
+    let picked=[];
+    const ok=await modal({title:'📥 เลือกข้อมูลสาขาที่จะนำเข้า',body:body2,ok:'ถัดไป',tone:'info',check:()=>{
+      picked=[...document.querySelectorAll('.imp-list input:checked')].map(c=>items[+c.dataset.k]);
+      if(!picked.length){notify('bad','ยังไม่ได้เลือกสาขา — ติ๊กอย่างน้อย 1 รายการ');return false}return true}});
+    if(!ok)return notify('wait','ยกเลิก — ยังไม่ได้นำเข้าสาขา');
+    const nN=picked.filter(x=>x.st==='new').length,nU=picked.length-nN;
+    const ok2=await modal({title:'💾 ยืนยันนำเข้าสาขา',body:`<ul><li>เพิ่มสาขาใหม่ <b>${fmt(nN)}</b> สาขา</li><li>อัปเดตข้อมูลสาขาเดิม <b>${fmt(nU)}</b> สาขา (เฉพาะช่องที่มีในไฟล์)</li></ul>${syncOn()?'<p class="hint">รายชื่อสาขาจะซิงก์ไปทุกเครื่องที่เชื่อมฐานข้อมูลกลาง</p>':''}`,ok:'ยืนยันนำเข้า',tone:'info'});
+    if(!ok2)return notify('wait','ยกเลิก — ยังไม่ได้นำเข้าสาขา');
+    const now=Date.now(),who=curUser(),bi={...DB.settings.branchInfo};
+    picked.forEach(({o})=>{const {code,...rest}=o,cur=bi[code];const filled=Object.fromEntries(Object.entries(rest).filter(([,v])=>v));
+      bi[code]=cur?{...cur,...filled,updatedAt:now,updatedBy:who}:{...rest,createdAt:now,createdBy:who,updatedAt:now,updatedBy:who}});
+    DB.settings.branchInfo=bi;DB.settings.branches=[...new Set([...DB.settings.branches,...picked.map(x=>x.o.code)])].sort();
+    audit('นำเข้า','สาขา',file.name,[{f:'สาขาใหม่',from:'',to:String(nN)},{f:'อัปเดต',from:'',to:String(nU)},{f:'รหัส',from:'',to:picked.map(x=>x.o.code).join(', ').slice(0,300)}]);
+    if(commit(`นำเข้าสาขาสำเร็จ: ใหม่ ${nN} · อัปเดต ${nU}`)){refreshLists();renderBranches()}
+  });
+}
+/* ---------- ปุ่มเลือกสาขา (ค้นหาแล้วแตะเลือก) ---------- */
+async function pickBranch(btn,onPick){
+  const all=knownBranches();
+  if(!all.length){notify('wait','ยังไม่มีสาขา — กด “➕ เพิ่มสาขา” หรือนำเข้าจาก Excel ที่หน้า 🏪 สาขา');return}
+  let chosen=null;
+  const list=()=>{const q=($('pkQ').value||'').trim().toLowerCase(),t=todayISO();
+    const rows=all.filter(c=>{const i=brInfo(c)||{};return !q||[c,i.name,i.salesName,i.area].some(v=>(v||'').toLowerCase().includes(q))});
+    $('pkList').innerHTML=rows.length?rows.map(c=>{const i=brInfo(c)||{},sent=!!DB.reports[rkey(t,c)];
+      return `<button type="button" class="pk-item" data-c="${esc(c)}"><b>${esc(c)}</b><span>${esc(i.name||'')}${i.area?`<small>${esc(i.area)}</small>`:''}</span><em class="${sent?'txt-ok':'txt-wait'}">${sent?'● ส่งแล้ว':'● ยังไม่ส่ง'}</em></button>`}).join(''):'<p class="hint">ไม่พบสาขาที่ค้นหา</p>'};
+  const p=modal({title:'📋 เลือกสาขา',body:`<input id="pkQ" type="search" placeholder="🔍 พิมพ์รหัสหรือชื่อสาขา" autocomplete="off"><div class="pk-list" id="pkList"></div>`,ok:'ปิด',cancel:null,tone:'info'});
+  list();$('pkQ').oninput=list;setTimeout(()=>$('pkQ').focus(),60);
+  $('pkList').onclick=e=>{const b=e.target.closest('.pk-item');if(!b)return;chosen=b.dataset.c;closeModal(true)};
+  await p;
+  if(chosen){onPick(chosen);notify('ok','เลือกสาขา '+brLabel(chosen))}
+}
+
 /* ======================= ตั้งค่า ======================= */
 const SET_FIELDS=[['branch','รหัสสาขาเริ่มต้น'],['area','Area เริ่มต้น'],['manager','ผู้จัดการเริ่มต้น'],['laborMax','เตือน %ค่าแรง'],['cogMax','เตือน %COG'],['slaMax','Over SLA วิกฤต'],['usdRate','อัตรา USD'],['salesTarget','เป้ายอดขาย/สาขา/วัน'],['branches','รายชื่อสาขา']];
-function loadSettings(){const s=DB.settings;$('setBranch').value=s.branch;$('setArea').value=s.area;$('setManager').value=s.manager;$('setLaborMax').value=s.laborMax;$('setCogMax').value=s.cogMax;$('setSlaMax').value=s.slaMax;$('setRate').value=s.usdRate;$('setTarget').value=s.salesTarget;$('setBranches').value=s.branches.join(', ');clearErrors($('setForm'))}
+function loadSettings(){const s=DB.settings;$('setBranch').value=s.branch;$('setArea').value=s.area;$('setManager').value=s.manager;$('setLaborMax').value=s.laborMax;$('setCogMax').value=s.cogMax;$('setSlaMax').value=s.slaMax;$('setRate').value=s.usdRate;$('setTarget').value=s.salesTarget;clearErrors($('setForm'))}
 async function saveSettings(btn){
   await locked(btn,'กำลังบันทึก…',async()=>{
     clearErrors($('setForm'));const errs=[];
@@ -1256,7 +1500,7 @@ async function saveSettings(btn){
     {const m=checkNumEl($('setTarget'),{label:'เป้ายอดขาย'});if(m)errs.push([$('setTarget'),m])}
     if(!showErrors(errs))return;
     const n={branch:$('setBranch').value.trim().toUpperCase(),area:$('setArea').value.trim(),manager:$('setManager').value.trim(),laborMax:num($('setLaborMax').value),cogMax:num($('setCogMax').value),slaMax:num($('setSlaMax').value),usdRate:num($('setRate').value),salesTarget:num($('setTarget').value),
-      branches:[...new Set($('setBranches').value.split(/[,\n]/).map(s=>s.trim().toUpperCase()).filter(Boolean))]};
+      branches:DB.settings.branches};
     const ch=diff({...DB.settings,branches:DB.settings.branches.join(', ')},{...n,branches:n.branches.join(', ')},SET_FIELDS);
     if(!ch.length){notify('wait','ไม่มีข้อมูลที่เปลี่ยนแปลง');return}
     const ok=await modal({title:'✏️ ยืนยันแก้ไขการตั้งค่า',body:chgHTML(ch),ok:'ยืนยัน',tone:'wait'});
@@ -1316,7 +1560,7 @@ function doPrint(r){
 /* ======================= ฐานข้อมูลกลาง (Firebase Firestore) ======================= */
 /* ค่าเชื่อมต่อโปรเจกต์ Firebase ของบริษัท (ไม่ใช่ความลับ — ความปลอดภัยอยู่ที่การล็อกอิน + Firestore Rules) */
 const FB_DEFAULT={apiKey:'AIzaSyBJ9Fy918x90JTpTLBYDwXyLcDawoMvHEM',projectId:'job-daily-manager'};
-const ORG_SET=['laborMax','cogMax','slaMax','usdRate','salesTarget','branches'];
+const ORG_SET=['laborMax','cogMax','slaMax','usdRate','salesTarget','branches','branchInfo'];
 const FB_PAGE=300, FB_PUSH=100, FB_POLL=120000;
 const fbCfg=()=>{const P=PREFS.fb||{};return {apiKey:P.apiKey||FB_DEFAULT.apiKey,projectId:P.projectId||FB_DEFAULT.projectId,emu:P.emu||'',email:P.email||'',refreshToken:P.refreshToken||'',days:+P.days||90}};
 const syncOn=()=>{const c=fbCfg();return !!(c.apiKey&&c.projectId&&c.refreshToken)};
@@ -1522,7 +1766,7 @@ function afterRemoteApply(){
   const v=PREFS.view;
   if(v==='report'){if(!dirty)loadCurrent();else notify('wait','มีข้อมูลใหม่จากสาขาอื่น — ฟอร์มที่กำลังแก้ยังไม่ถูกเปลี่ยน')}
   else if(v==='waste'){renderWaste();selInfo()}
-  else ({history:renderHistory,dash:renderDash,ai:renderAI,audit:renderAudit,trash:renderTrash,settings:renderSyncInfo})[v]?.();
+  else ({history:renderHistory,dash:renderDash,ai:renderAI,audit:renderAudit,trash:renderTrash,branches:renderBranches,settings:renderSyncInfo})[v]?.();
 }
 function setSyncState(st){
   const p=$('syncPill'),c=fbCfg();
@@ -1623,7 +1867,7 @@ function show(v){
   document.querySelectorAll('.view').forEach(s=>s.classList.toggle('active',s.id==='view-'+v));
   document.body.classList.toggle('on-dash',v==='dash');
   $('selector').style.display=(v==='report'||v==='waste')?'':'none';
-  ({history:renderHistory,dash:renderDash,ai:renderAI,audit:renderAudit,trash:renderTrash,settings:()=>{loadSettings();loadSyncForm()}})[v]?.();
+  ({history:renderHistory,dash:renderDash,ai:renderAI,audit:renderAudit,trash:renderTrash,branches:renderBranches,settings:()=>{loadSettings();loadSyncForm()}})[v]?.();
   if(v==='waste'&&!$('w_rec').value)$('w_rec').value=DB.reports[curKey()]?.manager||DB.settings.manager||PREFS.user||'';
   PREFS.view=v;savePrefs();document.body.classList.remove('nav-open');window.scrollTo(0,0);
 }
@@ -1669,9 +1913,9 @@ async function init(){
   $('setTheme').onchange=e=>{PREFS.theme=e.target.value||undefined;savePrefs();applyTheme();notify('ok','เปลี่ยนธีมแล้ว')};
   $('btnUser').onclick=()=>askUser(false);
   // modal
-  $('mOk').onclick=()=>closeModal(true);$('mCancel').onclick=()=>closeModal(false);
+  $('mOk').onclick=()=>{if(modalCheck&&!modalCheck())return;closeModal(true)};$('mCancel').onclick=()=>closeModal(false);
   $('modalBg').addEventListener('click',e=>{if(e.target===$('modalBg')&&!$('mCancel').hidden)closeModal(false)});
-  document.addEventListener('keydown',e=>{if($('modalBg').hidden)return;if(e.key==='Escape'&&!$('mCancel').hidden)closeModal(false);if(e.key==='Enter'&&e.target.id==='userInput')closeModal(true)});
+  document.addEventListener('keydown',e=>{if($('modalBg').hidden)return;if(e.key==='Escape'&&!$('mCancel').hidden)closeModal(false);if(e.key==='Enter'&&e.target.id==='userInput')closeModal(true);if(e.key==='Enter'&&e.target.closest&&e.target.closest('#brForm')){e.preventDefault();$('mOk').click()}});
   // selector
   let prev={d:$('selDate').value,b:$('selBranch').value};
   const onSel=async()=>{if(!(await confirmLeave())){$('selDate').value=prev.d;$('selBranch').value=prev.b;return}
@@ -1704,6 +1948,17 @@ async function init(){
   // audit / trash
   ['auEntity','auAction'].forEach(id=>$(id).addEventListener('change',renderAudit));$('auSearch').oninput=renderAudit;
   delegate('trashTable',trashAction);
+  delegate('brTable',branchAction);
+  $('btnAddBranch').onclick=e=>addBranch(e.currentTarget);
+  $('brSearch').oninput=renderBranches;
+  $('btnImportBranch').onclick=()=>$('fileBranch').click();
+  $('fileBranch').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)importBranches($('btnImportBranch'),f)};
+  $('btnPickBranch').onclick=e=>pickBranch(e.currentTarget,c=>{$('selBranch').value=c;$('selBranch').dispatchEvent(new Event('change'))});
+  document.addEventListener('change',e=>{if(e.target.id==='impAll')document.querySelectorAll('.imp-list input:not(:disabled)').forEach(c=>c.checked=e.target.checked)});
+  $('btnGoBranches').onclick=()=>show('branches');
+  $('btnQuickBranch').onclick=async e=>{const typed=$('selBranch').value.trim().toUpperCase();
+    const c=await addBranch(e.currentTarget,typed&&!DB.settings.branches.includes(typed)?{code:typed}:{});
+    if(c){$('selBranch').value=c;$('selBranch').dispatchEvent(new Event('change'))}};
   $('btnEmptyTrash').onclick=e=>locked(e.currentTarget,'…',async()=>{
     if(!DB.trash.length)return notify('wait','ถังขยะว่างอยู่แล้ว');
     if(!(await modal({title:'⛔ ยืนยันล้างถังขยะ',body:`<p>ลบถาวร ${DB.trash.length} รายการ?</p><p class="txt-bad">ไม่สามารถกู้คืนได้อีก</p>`,ok:'ลบถาวรทั้งหมด',tone:'bad'})))return notify('wait','ยกเลิก');
