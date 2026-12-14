@@ -57,6 +57,14 @@ html[data-theme="dark"] .brand .logo{color:var(--brand)}
 .pill{display:inline-flex;align-items:center;gap:6px;font-size:13px;padding:6px 10px;border-radius:20px;border:1px solid var(--top-line);background:var(--top-btn);color:var(--top-ink);white-space:nowrap}
 .dot{width:9px;height:9px;border-radius:50%;background:var(--ok)}
 .dot.off{background:var(--wait)}
+#syncPill{cursor:pointer;font-weight:600}
+#syncPill[hidden]{display:none}
+#syncPill.s-ok{background:var(--ok-bg);color:var(--ok);border-color:var(--ok)}
+#syncPill.s-wait{background:var(--wait-bg);color:var(--wait);border-color:var(--wait)}
+#syncPill.s-bad{background:var(--bad-bg);color:var(--bad);border-color:var(--bad)}
+.sy-stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:12px}
+.sy-stat>div{background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.sy-stat .l{font-size:12px;color:var(--muted)}.sy-stat .v{font-weight:700;margin-top:2px;word-break:break-word}
 #btnUser{cursor:pointer}
 
 /* ============ ขนาดตัวอักษร (เล็ก / กลาง / ใหญ่) ============ */
@@ -92,7 +100,7 @@ main{flex:1;min-width:0;padding:18px;max-width:1150px;margin:0 auto}
   body.nav-collapsed #nav .lbl,body.nav-collapsed #nav .badge,body.nav-collapsed .ver{display:initial}
   body.nav-open .nav-scrim{display:block;position:fixed;inset:calc(58px / var(--z)) 0 0 0;background:var(--overlay);z-index:20}
   main{padding:10px}
-  .brand .ttl,.theme .lbl,#btnUser .uname,#netStatus span:last-child{display:none}
+  .brand .ttl,.theme .lbl,#btnUser .uname,#netStatus span:last-child,#syncPill .st-txt{display:none}
   .topbar{gap:6px;padding:0 8px}.top-right{gap:6px}.fs-seg button{min-width:32px;padding:0 6px}
 }
 
@@ -261,6 +269,7 @@ body.on-dash main{max-width:1560px}
   <button class="icon-btn" id="btnMenu" title="พับ / ขยายเมนู" aria-label="พับ / ขยายเมนู">☰</button>
   <div class="brand"><span class="logo">OKJ</span><span class="ttl">Ohkajhu · Job Daily Manager</span></div>
   <div class="top-right">
+    <button class="pill" id="syncPill" hidden title="ฐานข้อมูลกลาง — กดเพื่อซิงก์ตอนนี้"><span id="syncIc">☁️</span><span class="st-txt" id="syncTxt"></span></button>
     <span class="pill" id="netStatus" title="แอปทำงานได้แม้ไม่มีอินเทอร์เน็ต"><span class="dot"></span><span>ออนไลน์</span></span>
     <button class="pill" id="btnUser" title="เปลี่ยนชื่อผู้ใช้งาน">👤 <span class="uname" id="userName">-</span></button>
     <div class="fs-seg" id="fsSeg" role="group" aria-label="ขนาดตัวอักษร"><button data-fs="s" title="ตัวอักษรเล็ก" aria-label="ตัวอักษรเล็ก">ก</button><button data-fs="m" title="ตัวอักษรกลาง" aria-label="ตัวอักษรกลาง">ก</button><button data-fs="l" title="ตัวอักษรใหญ่" aria-label="ตัวอักษรใหญ่">ก</button></div>
@@ -458,6 +467,22 @@ body.on-dash main{max-width:1560px}
         </div>
         <div class="bar" style="margin-top:12px"><button class="btn primary" id="btnSaveSet">💾 บันทึกการตั้งค่า</button></div>
       </div>
+      <div class="card" id="syncCard">
+        <h2>☁️ ฐานข้อมูลกลาง — ทุกสาขาส่งข้อมูลเข้าที่เดียว</h2>
+        <p class="hint">ใช้ Google Sheets ของบริษัทเป็นฐานข้อมูลกลาง ทุกเครื่องที่ใส่ลิงก์และรหัสเดียวกันจะเห็นข้อมูลชุดเดียวกัน · ใช้งานออฟไลน์ได้ ข้อมูลจะรอส่งอัตโนมัติเมื่อกลับมาออนไลน์ · วิธีติดตั้งดูที่ <a href="https://github.com/anuchasingdeeokj-cloud/job-daily-manager/blob/main/backend/SETUP.md" target="_blank" rel="noopener">คู่มือติดตั้งฐานข้อมูลกลาง</a></p>
+        <div class="grid" id="syncForm">
+          <label class="f span2">ลิงก์ Web App (Google Apps Script) <span class="req">*</span><input id="syUrl" placeholder="https://script.google.com/macros/s/…/exec" autocomplete="off" spellcheck="false"></label>
+          <label class="f">รหัสเชื่อมต่อ (API key) <span class="req">*</span><input id="syKey" type="password" autocomplete="off" spellcheck="false"></label>
+          <label class="f">ดึงข้อมูลย้อนหลัง (วัน)<input id="syDays" type="number" min="7" max="730" step="1" inputmode="numeric"></label>
+        </div>
+        <div class="bar" style="margin-top:12px">
+          <button class="btn" id="btnSyTest">🔌 ทดสอบการเชื่อมต่อ</button>
+          <button class="btn primary" id="btnSySave">💾 บันทึกและเชื่อมต่อ</button>
+          <button class="btn" id="btnSyNow">🔄 ซิงก์ตอนนี้</button>
+          <button class="btn danger" id="btnSyOff">ยกเลิกการเชื่อมต่อ</button>
+        </div>
+        <div class="sy-stat" id="syInfo"></div>
+      </div>
       <div class="card">
         <h2>การแสดงผล</h2>
         <div class="grid">
@@ -489,8 +514,14 @@ body.on-dash main{max-width:1560px}
 
 <script>
 /* ======================= เวอร์ชัน / บันทึกการอัปเดต ======================= */
-const APP_VERSION='2.2.0';
+const APP_VERSION='2.3.0';
 const CHANGELOG=[
+  {v:'2.3.0', d:'14/12/2569', items:[
+    'ฐานข้อมูลกลาง (Google Sheets): ทุกสาขาส่งข้อมูลเข้าที่เดียว — ตั้งค่าที่หน้า “ตั้งค่า / สำรองข้อมูล”',
+    'ใช้งานออฟไลน์ได้เหมือนเดิม ข้อมูลรอส่งอัตโนมัติเมื่อกลับมาออนไลน์',
+    'ป้ายสถานะซิงก์มุมขวาบน: เขียว = ซิงก์แล้ว · ส้ม = รอส่ง · แดง = มีปัญหา (กดเพื่อซิงก์ทันที)',
+    'Dashboard ผู้บริหารเห็นข้อมูลทุกสาขาอัตโนมัติ และมีชีตอ่านง่ายใน Google Sheets',
+  ]},
   {v:'2.2.0', d:'14/12/2569', items:[
     'เพิ่มปุ่มปรับขนาดตัวอักษร เล็ก / กลาง / ใหญ่ ที่มุมขวาบน (และในหน้าตั้งค่า) — จำค่าที่เลือกไว้',
   ]},
@@ -566,6 +597,7 @@ let PREFS=readLS(PKEY)||{};
 function normalize(d){
   d=(d&&typeof d==='object')?d:{};
   d.reports=d.reports||{}; d.ai=d.ai||[]; d.trash=d.trash||[]; d.audit=d.audit||[];
+  d.sync=Object.assign({seen:{},outbox:{},since:0,initDone:false,lastOk:0,lastErr:''},d.sync||{});
   d.settings=Object.assign({branch:'',area:'',manager:'',laborMax:25,cogMax:35,slaMax:5,usdRate:35,salesTarget:0,branches:[]},d.settings||{});
   Object.values(d.reports).forEach(r=>{r.waste=(r.waste||[]).map(w=>w.id?w:{...w,id:uid()})});
   return d;
@@ -626,7 +658,9 @@ function diff(oldObj,newObj,fields){ // fields: [[key,label]]
 const chgHTML=(ch,max=12)=>ch.length?'<ul>'+ch.slice(0,max).map(c=>`<li class="chg"><b>${esc(c.f)}</b>: <del>${esc(c.from||'(ว่าง)')}</del> → <ins>${esc(c.to||'(ว่าง)')}</ins></li>`).join('')+(ch.length>max?`<li class="chg">…และอีก ${ch.length-max} รายการ</li>`:'')+'</ul>':'';
 /* ---------- บันทึกลงเครื่อง + แจ้งผล ---------- */
 function commit(okMsg){
+  collectChanges();
   const r=persist();
+  scheduleSync();
   if(r.ok) notify('ok',okMsg); else notify('bad','บันทึกลงเครื่องไม่สำเร็จ: '+r.err);
   refreshCommon(); return r.ok;
 }
@@ -634,7 +668,7 @@ function commit(okMsg){
 function toTrash(type,data,ctx,label){DB.trash.unshift({id:uid(),type,data:JSON.parse(JSON.stringify(data)),ctx,label,deletedAt:Date.now(),deletedBy:curUser()})}
 function purgeTrash(){
   const lim=Date.now()-TRASH_DAYS*864e5, old=DB.trash.filter(t=>t.deletedAt<lim);
-  if(old.length){DB.trash=DB.trash.filter(t=>t.deletedAt>=lim); old.forEach(t=>audit('ลบถาวร','ถังขยะ',t.label,[{f:'เหตุผล',from:'',to:`ครบ ${TRASH_DAYS} วันในถังขยะ`}])); persist();}
+  if(old.length){DB.trash=DB.trash.filter(t=>t.deletedAt>=lim); old.forEach(t=>audit('ลบถาวร','ถังขยะ',t.label,[{f:'เหตุผล',from:'',to:`ครบ ${TRASH_DAYS} วันในถังขยะ`}])); collectChanges(); persist();}
 }
 
 /* ---------- ตรวจข้อมูล ---------- */
@@ -1221,13 +1255,204 @@ function doPrint(r){
 }
 
 /* ======================= นำทาง / เริ่มต้น ======================= */
+/* ======================= ฐานข้อมูลกลาง (ซิงก์) ======================= */
+const ORG_SET=['laborMax','cogMax','slaMax','usdRate','salesTarget','branches'];
+const syncOn=()=>!!(PREFS.sync&&PREFS.sync.url&&PREFS.sync.key);
+function h32(str){let h=0x811c9dc5;for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0).toString(36)}
+function entities(){
+  const m={};
+  Object.entries(DB.reports).forEach(([k,r])=>m['report:'+k]={type:'report',id:k,date:r.date,branch:r.branch,data:r});
+  DB.ai.forEach(a=>m['ai:'+a.id]={type:'ai',id:a.id,date:a.date,data:a});
+  DB.trash.forEach(t=>m['trash:'+t.id]={type:'trash',id:t.id,date:isoOf(t.deletedAt),data:t});
+  DB.audit.forEach(a=>m['audit:'+a.id]={type:'audit',id:a.id,date:isoOf(a.ts),data:a});
+  const os={};ORG_SET.forEach(k=>os[k]=DB.settings[k]);m['settings:org']={type:'settings',id:'org',data:os};
+  return m;
+}
+/* หาสิ่งที่เปลี่ยนในเครื่อง (เทียบกับครั้งล่าสุดที่ซิงก์) แล้วใส่คิวรอส่ง */
+function collectChanges(){
+  if(!syncOn()||!DB.sync.initDone) return;
+  const S=DB.sync,m=entities(),now=Date.now(),who=curUser();
+  for(const [k,e] of Object.entries(m)){const hs=h32(JSON.stringify(e.data));
+    if(S.seen[k]!==hs){S.seen[k]=hs;S.outbox[k]={k,type:e.type,id:e.id,date:e.date||'',branch:e.branch||'',updatedAt:now,updatedBy:who,deleted:false}}}
+  for(const k of Object.keys(S.seen)) if(!m[k]&&!k.startsWith('audit:')){delete S.seen[k];
+    S.outbox[k]={k,type:k.slice(0,k.indexOf(':')),id:k.slice(k.indexOf(':')+1),updatedAt:now,updatedBy:who,deleted:true}}
+}
+/* แถวอ่านง่ายสำหรับชีตผู้บริหาร */
+function viewOf(type,data){
+  const n=v=>v===''||v==null||!isFinite(+v)?(v??''):+v;
+  if(type==='report'){const r=data,c=calc(r);
+    return {head:['วันที่','รหัสสาขา',...ALL_FIELDS.map(f=>f.l),'จำนวนของเสีย','แก้ไขล่าสุด','แก้ไขโดย'],
+      row:[r.date,r.branch,...ALL_FIELDS.map(f=>{if(f.k==='kds_flag')return !c.has_sla?'':(c.sla_bad?'วิกฤต':'ปกติ');if(f.c){const v=c[f.k];return isFinite(v)?Math.round(v*100)/100:''}return f.t==='num'?n(r[f.k]):(r[f.k]??'')}),(r.waste||[]).length,r.updatedAt?thDT(r.updatedAt):'',r.updatedBy||''],
+      wasteHead:['วันที่','รหัสสาขา',...W_FIELDS.map(x=>x[1])],
+      wasteRows:(r.waste||[]).map(w=>[r.date,r.branch,...W_FIELDS.map(([k])=>k==='qty'||k==='value'?n(w[k]):(w[k]??''))])};}
+  if(type==='ai'){const a=data;return {head:[...A_FIELDS.map(x=>x[1]),'เทียบเป็นบาท'],row:[...A_FIELDS.map(([k])=>k==='amount'||k==='rate'?n(a[k]):(a[k]??'')),Math.round(aiTHB(a)*100)/100]}}
+  return null;
+}
+async function api(action,payload,cfg){
+  const P=cfg||PREFS.sync,ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),45000);
+  try{
+    const r=await fetch(P.url,{method:'POST',body:JSON.stringify({action,key:P.key,...payload}),signal:ctl.signal,redirect:'follow'});
+    if(!r.ok) throw new Error('เซิร์ฟเวอร์ตอบกลับ '+r.status);
+    let j;try{j=await r.json()}catch(e){throw new Error('ลิงก์นี้ไม่ใช่ Web App ของระบบ หรือยังไม่ได้ตั้ง Who has access = Anyone')}
+    if(!j.ok) throw new Error(j.error||'ไม่ทราบสาเหตุ');
+    return j;
+  }catch(e){
+    if(e.name==='AbortError') throw new Error('หมดเวลาเชื่อมต่อ (45 วินาที)');
+    if(e instanceof TypeError) throw new Error('เชื่อมต่อไม่ได้ — ตรวจลิงก์ / อินเทอร์เน็ต / การ Deploy');
+    throw e;
+  }finally{clearTimeout(tm)}
+}
+function entityData(type,id){
+  if(type==='report')return DB.reports[id];
+  if(type==='ai')return DB.ai.find(x=>x.id===id);
+  if(type==='trash')return DB.trash.find(x=>x.id===id);
+  if(type==='audit')return DB.audit.find(x=>x.id===id);
+  if(type==='settings'){const o={};ORG_SET.forEach(k=>o[k]=DB.settings[k]);return o}
+}
+function setEntity(type,id,data){
+  if(type==='report'){DB.reports[id]=normalize({reports:{[id]:data}}).reports[id]}
+  else if(type==='ai'){const i=DB.ai.findIndex(x=>x.id===id);if(i>=0)DB.ai[i]=data;else DB.ai.push(data)}
+  else if(type==='trash'){const i=DB.trash.findIndex(x=>x.id===id);if(i>=0)DB.trash[i]=data;else DB.trash.push(data);DB.trash.sort((a,b)=>b.deletedAt-a.deletedAt)}
+  else if(type==='audit'){if(!DB.audit.some(x=>x.id===id)){DB.audit.push(data);DB.audit.sort((a,b)=>b.ts-a.ts);if(DB.audit.length>5000)DB.audit.length=5000}}
+  else if(type==='settings'){ORG_SET.forEach(k=>{if(data&&k in data)DB.settings[k]=data[k]})}
+}
+function removeEntity(type,id){
+  if(type==='report')delete DB.reports[id];
+  else if(type==='ai')DB.ai=DB.ai.filter(x=>x.id!==id);
+  else if(type==='trash')DB.trash=DB.trash.filter(x=>x.id!==id);
+}
+/* ใช้ข้อมูลจากฐานข้อมูลกลาง — คืนค่า true ถ้าข้อมูลในเครื่องเปลี่ยน */
+function applyRemote(rec){
+  const S=DB.sync,cur=entityData(rec.type,rec.id);
+  if(rec.deleted){delete S.seen[rec.k];if(cur&&rec.type!=='settings'&&rec.type!=='audit'){removeEntity(rec.type,rec.id);return true}return false}
+  if(rec.data==null) return false;
+  const h=h32(JSON.stringify(rec.data));
+  if(cur&&h32(JSON.stringify(cur))===h){S.seen[rec.k]=h;return false}
+  setEntity(rec.type,rec.id,rec.data);
+  S.seen[rec.k]=h32(JSON.stringify(entityData(rec.type,rec.id)));
+  return true;
+}
+let syncing=false,syncAgain=false,syncTimer=null;
+function scheduleSync(ms){if(!syncOn())return;clearTimeout(syncTimer);syncTimer=setTimeout(()=>syncNow(false),ms??1200)}
+async function syncNow(manual,depth=0){
+  if(!syncOn()){if(manual)notify('bad','ซิงก์ไม่ได้: ยังไม่ได้ตั้งค่าฐานข้อมูลกลาง (หน้าตั้งค่า)');return false}
+  if(syncing){syncAgain=true;return false}
+  if(!navigator.onLine){setSyncState();if(manual)notify('wait','ออฟไลน์ — ข้อมูลรอส่งอัตโนมัติเมื่อกลับมาออนไลน์');return false}
+  syncing=true;setSyncState('busy');
+  const S=DB.sync;let applied=0,more=false,ok=false;
+  try{
+    const first=!S.initDone;
+    if(!first) collectChanges();
+    const m=entities();
+    const all=first?[]:Object.values(S.outbox).map(c=>{if(c.deleted)return {...c,view:null};const e=m[c.k];return e?{...c,data:e.data,view:viewOf(c.type,e.data)}:null}).filter(Boolean);
+    const batch=all.slice(0,150);more=all.length>batch.length;
+    const res=await api('sync',{changes:batch,since:S.since,fromDate:shiftDate(todayISO(),-(+PREFS.sync.days||90))});
+    const sent=new Map(batch.map(c=>[c.k,c]));
+    const errs=[];
+    res.results.forEach(r=>{const c=sent.get(r.k),pend=S.outbox[r.k];
+      if(r.status==='error'){errs.push(r.error);return}
+      if(pend&&c&&pend.updatedAt===c.updatedAt) delete S.outbox[r.k];
+      if(r.status==='stale'&&r.record&&applyRemote(r.record)) applied++;});
+    res.records.forEach(rec=>{const pend=S.outbox[rec.k];
+      if(pend&&pend.updatedAt>rec.updatedAt) return;   // ในเครื่องใหม่กว่า — รอส่งรอบถัดไป
+      if(pend) delete S.outbox[rec.k];
+      if(applyRemote(rec)) applied++;});
+    S.since=res.since;S.lastOk=Date.now();S.lastErr=errs.length?errs[0]:'';
+    if(first){S.initDone=true;collectChanges();more=Object.keys(S.outbox).length>0}
+    persist();ok=true;
+    if(applied) afterRemoteApply();
+    if(errs.length&&manual) notify('bad','บางรายการส่งไม่สำเร็จ: '+errs[0]);
+  }catch(e){S.lastErr=e.message;persist();if(manual)notify('bad','ซิงก์ไม่สำเร็จ: '+e.message)}
+  finally{syncing=false;setSyncState()}
+  if(ok&&(more||syncAgain)&&depth<20){syncAgain=false;return syncNow(manual,depth+1)}
+  syncAgain=false;
+  if(ok&&manual&&!S.lastErr) notify('ok','ซิงก์สำเร็จ'+(applied?' · ได้รับข้อมูลใหม่ '+applied+' รายการ':''));
+  return ok;
+}
+function afterRemoteApply(){
+  refreshCommon();
+  const v=PREFS.view;
+  if(v==='report'){if(!dirty)loadCurrent();else notify('wait','มีข้อมูลใหม่จากสาขาอื่น — ฟอร์มที่กำลังแก้ยังไม่ถูกเปลี่ยน')}
+  else if(v==='waste'){renderWaste();selInfo()}
+  else ({history:renderHistory,dash:renderDash,ai:renderAI,audit:renderAudit,trash:renderTrash,settings:renderSyncInfo})[v]?.();
+}
+function setSyncState(st){
+  const p=$('syncPill');
+  if(!syncOn()){p.hidden=true;renderSyncInfo();return}
+  p.hidden=false;
+  const S=DB.sync,pend=Object.keys(S.outbox).length;let cls,ic,txt;
+  if(st==='busy'){cls='s-wait';ic='⏳';txt='กำลังซิงก์…'}
+  else if(!navigator.onLine){cls='s-wait';ic='📴';txt='ออฟไลน์'+(pend?` · รอส่ง ${pend}`:'')}
+  else if(S.lastErr){cls='s-bad';ic='⛔';txt='ซิงก์ไม่สำเร็จ'}
+  else if(pend||!S.initDone){cls='s-wait';ic='⏳';txt=`รอส่ง ${pend}`}
+  else{cls='s-ok';ic='☁️';txt='ซิงก์แล้ว '+(S.lastOk?new Date(S.lastOk).toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'}):'')}
+  p.className='pill '+cls;$('syncIc').textContent=ic;$('syncTxt').textContent=txt;
+  p.title=(S.lastErr?'ข้อผิดพลาดล่าสุด: '+S.lastErr+' — ':'')+'กดเพื่อซิงก์ตอนนี้';
+  renderSyncInfo();
+}
+function renderSyncInfo(){
+  if(!$('syInfo'))return;const S=DB.sync,on=syncOn(),pend=Object.keys(S.outbox).length;
+  const box=(l,v,c)=>`<div><div class="l">${l}</div><div class="v ${c||''}">${v}</div></div>`;
+  $('syInfo').innerHTML=box('สถานะ',on?(S.lastErr?'⛔ มีปัญหา':pend?'⏳ รอส่งข้อมูล':'☁️ เชื่อมต่อแล้ว'):'ยังไม่ได้เชื่อมต่อ',on?(S.lastErr?'txt-bad':pend?'txt-wait':'txt-ok'):'')+
+    box('ซิงก์สำเร็จล่าสุด',S.lastOk?thDT(S.lastOk):'-')+box('รอส่ง',fmt(pend)+' รายการ',pend?'txt-wait':'')+
+    (S.lastErr?box('ข้อผิดพลาดล่าสุด',esc(S.lastErr),'txt-bad'):'');
+}
+function loadSyncForm(){const P=PREFS.sync||{};$('syUrl').value=P.url||'';$('syKey').value=P.key||'';$('syDays').value=P.days||90;clearErrors($('syncForm'));renderSyncInfo()}
+function readSyncForm(){
+  clearErrors($('syncForm'));const errs=[],url=$('syUrl').value.trim(),key=$('syKey').value.trim();
+  if(!url) errs.push([$('syUrl'),'ลิงก์ Web App: ห้ามว่าง']);
+  else if(!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(url)) errs.push([$('syUrl'),'ลิงก์ต้องเป็นแบบ https://script.google.com/macros/s/…/exec']);
+  if(!key) errs.push([$('syKey'),'รหัสเชื่อมต่อ: ห้ามว่าง']);
+  const d=checkNumEl($('syDays'),{label:'ดึงข้อมูลย้อนหลัง',req:1,int:1,positive:1});
+  if(d) errs.push([$('syDays'),d]); else if(+$('syDays').value<7||+$('syDays').value>730) errs.push([$('syDays'),'ดึงข้อมูลย้อนหลัง: 7–730 วัน']);
+  return {errs,cfg:{url,key,days:+$('syDays').value||90}};
+}
+async function syncTest(btn){
+  await locked(btn,'กำลังทดสอบ…',async()=>{
+    const {errs,cfg}=readSyncForm();if(!showErrors(errs))return;
+    if(!navigator.onLine)return notify('bad','ทดสอบไม่ได้: ออฟไลน์อยู่');
+    try{const r=await api('ping',{},cfg);notify('ok',`เชื่อมต่อสำเร็จ: ${r.sheet} (${fmt(r.records)} รายการ)`)}
+    catch(e){notify('bad','เชื่อมต่อไม่สำเร็จ: '+e.message)}
+  });
+}
+async function syncSave(btn){
+  await locked(btn,'กำลังเชื่อมต่อ…',async()=>{
+    const {errs,cfg}=readSyncForm();if(!showErrors(errs))return;
+    if(!navigator.onLine)return notify('bad','เชื่อมต่อไม่ได้: ออฟไลน์อยู่ — ลองใหม่เมื่อมีอินเทอร์เน็ต');
+    let info;try{info=await api('ping',{},cfg)}catch(e){return notify('bad','เชื่อมต่อไม่สำเร็จ: '+e.message)}
+    const same=syncOn()&&PREFS.sync.url===cfg.url&&PREFS.sync.key===cfg.key;
+    const nR=Object.keys(DB.reports).length;
+    const ok=await modal({title:same?'✏️ ยืนยันแก้ไขการเชื่อมต่อ':'☁️ ยืนยันเชื่อมต่อฐานข้อมูลกลาง',
+      body:`<p>ฐานข้อมูล: <b>${esc(info.sheet)}</b> (มีข้อมูล ${fmt(info.records)} รายการ)</p><ul>${same?'':`<li>ดึงข้อมูลของทุกสาขาย้อนหลัง ${cfg.days} วันมาที่เครื่องนี้</li><li>ส่งข้อมูลในเครื่องนี้ (รายงาน ${fmt(nR)} รายการ) ขึ้นฐานข้อมูลกลาง — ถ้าวัน/สาขาเดียวกันมีในฐานข้อมูลกลางแล้ว จะใช้ของฐานข้อมูลกลาง</li>`}<li>ข้อมูลจะซิงก์อัตโนมัติทุกครั้งที่บันทึก และทุก 1 นาที</li></ul>`,
+      ok:same?'ยืนยันแก้ไข':'เชื่อมต่อ',tone:'info'});
+    if(!ok)return notify('wait','ยกเลิก — ยังไม่ได้เชื่อมต่อ');
+    if(!same) DB.sync={seen:{},outbox:{},since:0,initDone:false,lastOk:0,lastErr:''};
+    PREFS.sync=cfg;savePrefs();
+    audit(same?'แก้ไข':'สร้าง','ตั้งค่า','เชื่อมต่อฐานข้อมูลกลาง',[{f:'ฐานข้อมูล',from:'',to:info.sheet},{f:'ย้อนหลัง (วัน)',from:'',to:String(cfg.days)}]);
+    persist();setSyncState();
+    if(await syncNow(false)) notify('ok','เชื่อมต่อฐานข้อมูลกลางสำเร็จ — ซิงก์ข้อมูลแล้ว');
+    else notify('bad','บันทึกการเชื่อมต่อแล้ว แต่ซิงก์ครั้งแรกไม่สำเร็จ: '+(DB.sync.lastErr||'ไม่ทราบสาเหตุ'));
+  });
+}
+async function syncOff(btn){
+  await locked(btn,'…',async()=>{
+    if(!syncOn())return notify('wait','ยังไม่ได้เชื่อมต่ออยู่แล้ว');
+    const pend=Object.keys(DB.sync.outbox).length;
+    const ok=await modal({title:'⚠️ ยืนยันยกเลิกการเชื่อมต่อ',body:`<p>เครื่องนี้จะหยุดส่ง/รับข้อมูลกับฐานข้อมูลกลาง ข้อมูลในเครื่องยังอยู่ครบ</p>${pend?`<p class="txt-bad">มีข้อมูลรอส่ง ${pend} รายการที่จะยังไม่ถูกส่งขึ้นฐานข้อมูลกลาง</p>`:''}`,ok:'ยกเลิกการเชื่อมต่อ',cancel:'กลับ',tone:'bad'});
+    if(!ok)return notify('wait','ยังเชื่อมต่ออยู่เหมือนเดิม');
+    PREFS.sync=null;savePrefs();DB.sync={seen:{},outbox:{},since:0,initDone:false,lastOk:0,lastErr:''};
+    audit('ลบ','ตั้งค่า','ยกเลิกการเชื่อมต่อฐานข้อมูลกลาง',[]);persist();setSyncState();loadSyncForm();
+    notify('ok','ยกเลิกการเชื่อมต่อแล้ว — ข้อมูลในเครื่องยังอยู่ครบ');
+  });
+}
+
 function show(v){
   if(!document.getElementById('view-'+v)) v='report';
   document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===v));
   document.querySelectorAll('.view').forEach(s=>s.classList.toggle('active',s.id==='view-'+v));
   document.body.classList.toggle('on-dash',v==='dash');
   $('selector').style.display=(v==='report'||v==='waste')?'':'none';
-  ({history:renderHistory,dash:renderDash,ai:renderAI,audit:renderAudit,trash:renderTrash,settings:loadSettings})[v]?.();
+  ({history:renderHistory,dash:renderDash,ai:renderAI,audit:renderAudit,trash:renderTrash,settings:()=>{loadSettings();loadSyncForm()}})[v]?.();
   if(v==='waste'&&!$('w_rec').value)$('w_rec').value=DB.reports[curKey()]?.manager||DB.settings.manager||PREFS.user||'';
   PREFS.view=v;savePrefs();document.body.classList.remove('nav-open');window.scrollTo(0,0);
 }
@@ -1246,7 +1471,7 @@ async function init(){
   buildForm();wrapLabels();
   $('w_unit').innerHTML='<option value="">— เลือกหน่วย —</option>'+UNITS.map(u=>`<option>${u}</option>`).join('');
   $('verLbl').textContent='เวอร์ชัน '+APP_VERSION;
-  applyTheme();applyFont();netStatus();addEventListener('online',()=>{netStatus();notify('ok','กลับมาออนไลน์แล้ว')});addEventListener('offline',()=>{netStatus();notify('wait','ออฟไลน์ — ยังใช้งานและบันทึกในเครื่องได้ตามปกติ')});
+  applyTheme();applyFont();netStatus();addEventListener('online',()=>{netStatus();setSyncState();notify('ok','กลับมาออนไลน์แล้ว'+(syncOn()?' — กำลังส่งข้อมูลที่รอไว้':''));scheduleSync(300)});addEventListener('offline',()=>{netStatus();setSyncState();notify('wait','ออฟไลน์ — ยังใช้งานและบันทึกในเครื่องได้ตามปกติ'+(syncOn()?' ข้อมูลจะรอส่งอัตโนมัติ':''))});
   if(PREFS.navCollapsed) document.body.classList.add('nav-collapsed');
   $('userName').textContent=PREFS.user||'ยังไม่ระบุชื่อ';
   purgeTrash();
@@ -1307,7 +1532,7 @@ async function init(){
     DB.trash.forEach(t=>audit('ลบถาวร','ถังขยะ',t.label,[]));DB.trash=[];commit('ล้างถังขยะแล้ว');renderTrash()});
   // settings / backup
   $('btnSaveSet').onclick=e=>saveSettings(e.currentTarget);
-  $('btnBackup').onclick=()=>{try{download(`OKJ_daily_backup_${todayISO()}.json`,JSON.stringify(DB,null,1),'application/json');notify('ok','ดาวน์โหลดไฟล์สำรองแล้ว')}catch(err){notify('bad','สำรองไม่สำเร็จ: '+err.message)}};
+  $('btnBackup').onclick=()=>{try{download(`OKJ_daily_backup_${todayISO()}.json`,JSON.stringify({...DB,sync:undefined},null,1),'application/json');notify('ok','ดาวน์โหลดไฟล์สำรองแล้ว')}catch(err){notify('bad','สำรองไม่สำเร็จ: '+err.message)}};
   $('fileRestore').onchange=e=>{const file=e.target.files[0];if(!file)return;e.target.value='';const rd=new FileReader();
     rd.onerror=()=>notify('bad','กู้คืนไม่สำเร็จ: อ่านไฟล์ไม่ได้');
     rd.onload=async()=>{let d;try{d=JSON.parse(rd.result);if(!d||!d.reports)throw new Error('ไม่ใช่ไฟล์สำรองของแอปนี้')}catch(err){return notify('bad','กู้คืนไม่สำเร็จ: ไฟล์ไม่ถูกต้อง ('+err.message+')')}
@@ -1320,10 +1545,19 @@ async function init(){
     rd.readAsText(file)};
   $('btnWipe').onclick=e=>locked(e.currentTarget,'…',async()=>{
     const n=Object.keys(DB.reports).length+DB.ai.length;if(!n)return notify('wait','ไม่มีข้อมูลให้ลบ');
-    if(!(await modal({title:'🗑️ ยืนยันย้ายข้อมูลทั้งหมดไปถังขยะ',body:`<p>ย้ายรายงาน ${Object.keys(DB.reports).length} รายการ และค่าใช้จ่าย AI ${DB.ai.length} รายการ ไปถังขยะ?</p><p class="hint">กู้คืนได้ภายใน ${TRASH_DAYS} วัน</p>`,ok:'ย้ายไปถังขยะ',tone:'bad'})))return notify('wait','ยกเลิก');
+    if(!(await modal({title:'🗑️ ยืนยันย้ายข้อมูลทั้งหมดไปถังขยะ',body:`<p>ย้ายรายงาน ${Object.keys(DB.reports).length} รายการ และค่าใช้จ่าย AI ${DB.ai.length} รายการ ไปถังขยะ?</p><p class="hint">กู้คืนได้ภายใน ${TRASH_DAYS} วัน</p>${syncOn()?'<p class="txt-bad">⚠️ เชื่อมต่อฐานข้อมูลกลางอยู่ — ข้อมูลของทุกสาขาในฐานข้อมูลกลางจะถูกย้ายไปถังขยะด้วย</p>':''}`,ok:'ย้ายไปถังขยะ',tone:'bad'})))return notify('wait','ยกเลิก');
     Object.entries(DB.reports).forEach(([k,r])=>toTrash('report',r,{key:k},`รายงาน ${thDate(r.date)} ${r.branch}`));DB.ai.forEach(a=>toTrash('ai',a,null,`ค่าใช้จ่าย AI ${thDate(a.date)} ${a.service} ${fmt(aiTHB(a),2)} บาท`));
     DB.reports={};DB.ai=[];audit('ลบ','ตั้งค่า','ย้ายข้อมูลทั้งหมดไปถังขยะ',[{f:'จำนวน',from:'',to:String(n)}]);commit('ย้ายข้อมูลทั้งหมดไปถังขยะแล้ว');loadCurrent()});
   addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
+  $('syncPill').onclick=()=>{if(syncing)return notify('wait','กำลังซิงก์อยู่…');syncNow(true)};
+  $('btnSyTest').onclick=e=>syncTest(e.currentTarget);
+  $('btnSySave').onclick=e=>syncSave(e.currentTarget);
+  $('btnSyNow').onclick=e=>locked(e.currentTarget,'กำลังซิงก์…',()=>syncNow(true));
+  $('btnSyOff').onclick=e=>syncOff(e.currentTarget);
+  $('syncForm').addEventListener('input',e=>{e.target.classList.remove('invalid');const n=e.target.nextElementSibling;if(n&&n.classList.contains('err'))n.remove()});
+  setInterval(()=>{if(document.visibilityState==='visible')syncNow(false)},60000);
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')scheduleSync(500)});
+  setSyncState();scheduleSync(800);
   addEventListener('resize',()=>{if($('view-dash').classList.contains('active'))renderDash();if($('view-ai').classList.contains('active'))renderAI()});
 
   show(PREFS.view||'report');
