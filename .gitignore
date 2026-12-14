@@ -8,3 +8,4 @@ firebase-debug*
 !firebase.json
 !firestore.indexes.json
 !manifest.webmanifest
+!line-bot/appsscript.json

@@ -17,7 +17,8 @@
       "firebase.json",
       "firestore.rules",
       "firestore.indexes.json",
-      "tools/**"
+      "tools/**",
+      "line-bot/**"
     ],
     "headers": [
       {

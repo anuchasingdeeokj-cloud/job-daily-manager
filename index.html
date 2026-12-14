@@ -28,7 +28,7 @@ html[data-theme="light"]{color-scheme:light;
   --bg:#faf7e9;--surface:#fffef5;--surface-2:#f3f0dc;--ink:#122011;--muted:#525145;--line:#e1dcc5;
   --input-bg:#fffef5;--input-line:#c9c3a6;--placeholder:#6e6c5c;--focus:#2f5e3b;--calc-bg:#f6f3e2;
   --brand:#194424;--brand-ink:#fffef5;--brand-soft:#dce3d5;--brand-hover:#2f5e3b;--accent:#825522;
-  --top-bg:#194424;--top-ink:#fffef5;--top-line:#2f5e3b;--top-btn:#1f351e;
+  --line-green:#06c755;--line-green-ink:#03210e;--top-bg:#194424;--top-ink:#fffef5;--top-line:#2f5e3b;--top-btn:#1f351e;
   --side-bg:#fffef5;--side-ink:#1f351e;--side-hover:#eeebd4;--side-active-bg:#dce3d5;--side-active-ink:#194424;
   --on-ok:#fffef5;--wait:#9a4a00;--wait-bg:#fff1dc;--ok:#1d6b33;--ok-bg:#e3f1d9;--bad:#b3261e;--bad-bg:#fde6e3;
   --tag1-bg:#ffe9d1;--tag1-ink:#8a4300;--tag2-bg:#f4e7d5;--tag2-ink:#714512;--tag3-bg:#dce3d5;--tag3-ink:#194424;--tag4-bg:#eef3d2;--tag4-ink:#4d5e0c;
@@ -41,7 +41,7 @@ html[data-theme="dark"]{color-scheme:dark;
   --bg:#0a120c;--surface:#111c14;--surface-2:#16241a;--ink:#f3f0dc;--muted:#a9b39c;--line:#22332a;
   --input-bg:#0c150e;--input-line:#34473a;--placeholder:#879180;--focus:#9ebd21;--calc-bg:#16241a;
   --brand:#9ebd21;--brand-ink:#0f1a07;--brand-soft:#1e2c12;--brand-hover:#b3d136;--accent:#d8b88f;
-  --top-bg:#0d1710;--top-ink:#f3f0dc;--top-line:#22332a;--top-btn:#16241a;
+  --line-green:#06c755;--line-green-ink:#03210e;--top-bg:#0d1710;--top-ink:#f3f0dc;--top-line:#22332a;--top-btn:#16241a;
   --side-bg:#0d1710;--side-ink:#d5dccb;--side-hover:#16241a;--side-active-bg:#1e2c12;--side-active-ink:#b9d64a;
   --on-ok:#0a120c;--wait:#ffa94d;--wait-bg:#3a2410;--ok:#7fd65a;--ok-bg:#12301a;--bad:#ff7a6e;--bad-bg:#3b1714;
   --tag1-bg:#3a2410;--tag1-ink:#ffb870;--tag2-bg:#33261a;--tag2-ink:#e2c39c;--tag3-bg:#173523;--tag3-ink:#a7d7a0;--tag4-bg:#24300c;--tag4-ink:#c9e36a;
@@ -90,6 +90,9 @@ button.st-cell:hover,button.st-cell:focus-visible{outline:2px solid var(--focus)
 .st-m .ds{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .chip{border:1px solid var(--bad);background:var(--bad-bg);color:var(--bad);border-radius:999px;padding:4px 10px;font:inherit;font-size:13px;cursor:pointer;min-height:32px}
 .badge.wait{background:var(--wait);color:var(--surface)}
+.btn.line{background:var(--line-green);color:var(--line-green-ink);border-color:var(--line-green)}
+.btn.line:hover{filter:brightness(1.08)}
+.line-pre{white-space:pre-wrap;background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;max-height:40vh;overflow:auto;font:inherit;font-size:14px;margin:8px 0 0}
 @media (pointer:coarse){.st-cell{width:40px;height:40px}.chip{min-height:40px}}
 @media (max-width:900px){.st-kpis{grid-template-columns:1fr 1fr}}
 @media (max-width:600px){.st-tbl .st-br{min-width:96px;max-width:110px}.st-k .v{font-size:20px}.st-bar .sp{display:none}.st-bar .btn{flex:1 1 100%}}
@@ -547,7 +550,8 @@ body.on-dash main{max-width:1560px}
           <select id="sArea" data-remember aria-label="Area" hidden></select>
           <label class="chk"><input type="checkbox" id="sOnlyMiss"> เฉพาะสาขาที่ยังขาดส่ง</label>
           <span class="sp"></span>
-          <button class="btn" id="btnStCopy">📋 คัดลอกรายชื่อที่ยังไม่ส่งวันนี้</button>
+          <button class="btn line" id="btnStLine">💬 ส่งเข้าไลน์</button>
+          <button class="btn" id="btnStCopy">📋 คัดลอกรายชื่อ</button>
           <button class="btn" id="btnStCSV">⬇️ ส่งออก Excel</button>
         </div>
         <div class="st-legend"><span><i class="st-cell ok">✓</i>ส่งแล้ว</span><span><i class="st-cell late">ล</i>ส่งย้อนหลัง (ช้ากว่า 1 วัน)</span><span><i class="st-cell wait">…</i>รอส่ง (วันนี้)</span><span><i class="st-cell miss">✕</i>ไม่ส่ง</span><span class="hint">แตะช่องเพื่อเปิดรายงาน / กรอกย้อนหลัง</span></div>
@@ -649,8 +653,12 @@ body.on-dash main{max-width:1560px}
 
 <script>
 /* ======================= เวอร์ชัน / บันทึกการอัปเดต ======================= */
-const APP_VERSION='2.7.0';
+const APP_VERSION='2.8.0';
 const CHANGELOG=[
+  {v:'2.8.0', d:'15/12/2569', items:[
+    'ปุ่ม 💬 ส่งเข้าไลน์ — ส่งรายชื่อสาขาที่ยังไม่ส่งรายงานวันนี้เข้ากลุ่มไลน์ได้ทันที (หน้า ✅ สถานะส่งรายงาน และแจ้งเตือนใน Dashboard)',
+    'บอทไลน์แจ้งเตือนอัตโนมัติทุกวัน (ติดตั้งเพิ่ม — ดูคู่มือ line-bot/SETUP.md)',
+  ]},
   {v:'2.7.0', d:'15/12/2569', items:[
     'หน้าใหม่ “✅ สถานะส่งรายงาน”: ตารางสาขา × วัน — ✓ ส่งแล้ว · ล ส่งย้อนหลัง · … รอส่ง · ✕ ไม่ส่ง',
     'สรุปอัตราการส่ง, จำนวนครั้งที่ไม่ส่ง, รายการวันที่ไม่ส่งแยกตามสาขา — แตะเพื่อเปิด/กรอกย้อนหลังได้ทันที',
@@ -1173,7 +1181,7 @@ function renderDash(){
   const lst=a=>a.slice(0,3).map(esc).join('<br>')+(a.length>3?`<br>…และอีก ${a.length-3}`:'');
   const out=[];
   if(from<=t&&(!to||to>=t)){const list=(br?[br]:(st.branches.length?st.branches:knownBranches())).filter(b=>!DB.reports[rkey(t,b)]);
-    if(list.length) out.push(['wait',`📝 ยังไม่ส่งรายงานวันนี้ (${list.length} สาขา)`,esc(list.slice(0,12).join(', '))+(list.length>12?` …และอีก ${list.length-12}`:'')+`<br><button class="btn sm" data-go="status" style="margin-top:6px">✅ ดูสถานะการส่งทั้งหมด</button>`])}
+    if(list.length) out.push(['wait',`📝 ยังไม่ส่งรายงานวันนี้ (${list.length} สาขา)`,esc(list.slice(0,12).join(', '))+(list.length>12?` …และอีก ${list.length-12}`:'')+`<br><span class="bar" style="margin-top:6px"><button class="btn sm" data-go="status">✅ ดูสถานะทั้งหมด</button><button class="btn sm line" data-go="line">💬 ส่งเข้าไลน์</button></span>`])}
   if(al.labor.length) out.push(['bad',`⛔ %ค่าแรงเกินเกณฑ์ (${al.labor.length})`,lst(al.labor)]);
   if(al.cog.length) out.push(['bad',`⛔ %COG เกินเกณฑ์ (${al.cog.length})`,lst(al.cog)]);
   if(al.sla.length) out.push(['bad',`⛔ KDS วิกฤต (${al.sla.length})`,lst(al.sla)]);
@@ -1350,6 +1358,7 @@ async function trashAction(act,id,btn){
 }
 
 /* ======================= สถานะการส่งรายงาน ======================= */
+const APP_URL='https://job-daily-manager.web.app';
 const ST_MAX_DAYS=62,TH_WD=['อา','จ','อ','พ','พฤ','ศ','ส'];
 const wdOf=iso=>new Date(iso+'T00:00:00').getDay();
 /* สถานะของสาขา c วันที่ d: ok = ส่งแล้ว · late = ส่งย้อนหลัง · wait = วันนี้ยังไม่ส่ง · miss = ไม่ส่ง */
@@ -1427,11 +1436,30 @@ async function stOpen(c,d){
   $('selDate').value=d;$('selBranch').value=c;rememberSel();loadCurrent();show('report');
   notify(DB.reports[rkey(d,c)]?'ok':'wait',DB.reports[rkey(d,c)]?`เปิดรายงาน ${brLabel(c)} วันที่ ${thDate(d)}`:`${brLabel(c)} ยังไม่มีรายงานวันที่ ${thDate(d)} — กรอกย้อนหลังได้เลย`);
 }
+function stTodayText(){
+  const t=todayISO(),all=knownBranches(),list=all.filter(c=>!DB.reports[rkey(t,c)]);
+  if(!all.length)return {list,txt:''};
+  const txt=list.length?`📝 สาขาที่ยังไม่ส่งรายงานประจำวัน ${thDate(t)} (${list.length}/${all.length} สาขา)\n`+list.map((c,i)=>`${i+1}. ${brLabel(c)}`).join('\n')+`\n\nกรุณาส่งรายงานที่ ${APP_URL}`
+    :`✅ ทุกสาขาส่งรายงานประจำวัน ${thDate(t)} ครบแล้ว (${all.length} สาขา)`;
+  return {list,txt};
+}
+async function stLine(btn){
+  await locked(btn,'…',async()=>{
+    const {list,txt}=stTodayText();
+    if(!txt)return notify('bad','ส่งไม่ได้: ยังไม่มีรายชื่อสาขา — เพิ่มที่หน้า 🏪 สาขา');
+    const ok=await modal({title:'💬 ส่งเข้าไลน์',body:`<p>จะเปิดไลน์พร้อมข้อความนี้ — เลือกกลุ่มหรือคนที่จะส่งได้เลย</p><pre class="line-pre">${esc(txt)}</pre>`,ok:'เปิดไลน์',tone:list.length?'wait':'ok'});
+    if(!ok)return notify('wait','ยกเลิก — ยังไม่ได้ส่งเข้าไลน์');
+    const w=window.open('https://line.me/R/share?text='+encodeURIComponent(txt),'_blank','noopener');
+    if(w===null)location.href='https://line.me/R/share?text='+encodeURIComponent(txt);
+    audit('ส่งไลน์','สถานะส่งรายงาน',`ยังไม่ส่ง ${list.length} สาขา`,[]);persist();
+    notify('ok','เปิดไลน์แล้ว — เลือกกลุ่มแล้วกดส่ง');
+  });
+}
 async function stCopyToday(btn){
   await locked(btn,'…',async()=>{
-    const t=todayISO(),list=knownBranches().filter(c=>!DB.reports[rkey(t,c)]);
+    const {list,txt}=stTodayText();
+    if(!txt)return notify('bad','คัดลอกไม่ได้: ยังไม่มีรายชื่อสาขา');
     if(!list.length)return notify('ok','ทุกสาขาส่งรายงานวันนี้ครบแล้ว — ไม่มีรายชื่อให้คัดลอก');
-    const txt=`📝 สาขาที่ยังไม่ส่งรายงานประจำวัน ${thDate(t)} (${list.length} สาขา)\n`+list.map((c,i)=>`${i+1}. ${brLabel(c)}`).join('\n');
     try{await navigator.clipboard.writeText(txt);notify('ok',`คัดลอกรายชื่อ ${list.length} สาขาแล้ว — วางในไลน์กลุ่มได้เลย`)}
     catch(e){await modal({title:'📋 รายชื่อสาขาที่ยังไม่ส่งวันนี้',body:`<p class="hint">คัดลอกอัตโนมัติไม่ได้ — กดค้างที่ข้อความแล้วคัดลอกเอง</p><textarea readonly style="width:100%;min-height:200px">${esc(txt)}</textarea>`,ok:'ปิด',cancel:null});notify('wait','คัดลอกอัตโนมัติไม่ได้ — แสดงข้อความให้คัดลอกเองแล้ว')}
   });
@@ -2118,8 +2146,8 @@ async function init(){
   ['sFrom','sTo','sArea'].forEach(id=>$(id).addEventListener('change',renderStatus));$('sSearch').oninput=renderStatus;
   $('sOnlyMiss').onchange=e=>{PREFS.f=PREFS.f||{};PREFS.f.sOnlyMiss=e.target.checked;savePrefs();renderStatus()};
   ['stTable','stMiss'].forEach(id=>$(id).addEventListener('click',e=>{const b=e.target.closest('button[data-d]');if(b)stOpen(b.dataset.c,b.dataset.d)}));
-  $('btnStCopy').onclick=e=>stCopyToday(e.currentTarget);$('btnStCSV').onclick=exportStatus;
-  $('exAlerts').addEventListener('click',e=>{if(e.target.closest('[data-go="status"]'))show('status')});
+  $('btnStCopy').onclick=e=>stCopyToday(e.currentTarget);$('btnStLine').onclick=e=>stLine(e.currentTarget);$('btnStCSV').onclick=exportStatus;
+  $('exAlerts').addEventListener('click',e=>{if(e.target.closest('[data-go="status"]'))show('status');const l=e.target.closest('[data-go="line"]');if(l)stLine(l)});
   $('btnAddBranch').onclick=e=>addBranch(e.currentTarget);
   $('brSearch').oninput=renderBranches;
   $('btnImportBranch').onclick=()=>$('fileBranch').click();
