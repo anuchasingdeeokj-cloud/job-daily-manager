@@ -63,6 +63,36 @@ button{font:inherit}
 #btnInstall{width:100%;margin:0 0 8px}
 .br-bar input{flex:1 1 240px;width:auto;min-width:0}
 .br-new{font-size:12px}
+.st-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:14px 0}
+.st-k{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:var(--shadow)}
+.st-k .l{color:var(--muted);font-size:13px}.st-k .v{font-size:24px;font-weight:800;margin:2px 0}.st-k .s{color:var(--muted);font-size:12px}
+.st-bar{align-items:center}.st-bar input[type=search]{flex:1 1 200px;width:auto;min-width:0}.st-bar select{width:auto}.st-bar .sp{flex:1}
+.chk{display:inline-flex;align-items:center;gap:8px;min-height:44px;cursor:pointer;white-space:nowrap}.chk input{width:20px;height:20px;min-height:0}
+.st-legend{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;margin:12px 0 8px;font-size:13px}
+.st-legend span{display:inline-flex;align-items:center;gap:6px}.st-legend .st-cell{width:24px;height:24px;font-size:12px;cursor:default}
+.st-wrap{overflow:auto;max-height:70vh;border:1px solid var(--line);border-radius:10px}
+.st-tbl{border-collapse:separate;border-spacing:0;width:max-content;min-width:100%}
+.st-tbl th,.st-tbl td{padding:3px;border-bottom:1px solid var(--line);text-align:center;background:var(--surface)}
+.st-tbl tr:first-child th{position:sticky;top:0;z-index:2;font-size:12px;font-weight:600;color:var(--muted)}
+.st-tbl .st-br{position:sticky;left:0;z-index:1;text-align:left;padding:4px 10px;min-width:150px;max-width:190px;border-right:1px solid var(--line)}
+.st-tbl tr:first-child .st-br{z-index:3}
+.st-tbl .st-br small{display:block;color:var(--muted);font-weight:400;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.st-tbl .st-d span{display:block;font-size:11px}.st-tbl .st-d.we{color:var(--accent)}.st-tbl .st-d.today{color:var(--brand);font-weight:800}
+.st-tbl .n{padding:4px 8px;font-variant-numeric:tabular-nums}
+.st-tbl .st-foot th,.st-tbl .st-foot td{position:sticky;bottom:0;background:var(--surface-2);font-weight:700;font-size:13px}
+.st-cell{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:8px;border:1px solid transparent;font:inherit;font-weight:800;font-size:14px;cursor:pointer;font-style:normal}
+.st-cell.ok{background:var(--ok-bg);color:var(--ok)}.st-cell.late,.st-cell.wait{background:var(--wait-bg);color:var(--wait)}.st-cell.miss{background:var(--bad-bg);color:var(--bad)}
+.st-cell.wait{border-style:dashed;border-color:var(--wait)}
+button.st-cell:hover,button.st-cell:focus-visible{outline:2px solid var(--focus);outline-offset:1px}
+.st-miss{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px}
+.st-m{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--surface-2)}
+.st-m .h{display:flex;gap:6px;align-items:baseline;flex-wrap:wrap}.st-m .h span{margin-left:auto;font-weight:700;font-size:13px}
+.st-m .ds{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{border:1px solid var(--bad);background:var(--bad-bg);color:var(--bad);border-radius:999px;padding:4px 10px;font:inherit;font-size:13px;cursor:pointer;min-height:32px}
+.badge.wait{background:var(--wait);color:var(--surface)}
+@media (pointer:coarse){.st-cell{width:40px;height:40px}.chip{min-height:40px}}
+@media (max-width:900px){.st-kpis{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.st-tbl .st-br{min-width:96px;max-width:110px}.st-k .v{font-size:20px}.st-bar .sp{display:none}.st-bar .btn{flex:1 1 100%}}
 .imp-all{display:flex;gap:8px;align-items:center;margin:6px 0 8px;font-weight:600}
 .imp-list{max-height:min(52vh,460px);overflow:auto;border:1px solid var(--line);border-radius:10px}
 .imp-row{display:grid;grid-template-columns:auto 70px 1fr auto;gap:10px;align-items:center;padding:8px 12px;border-bottom:1px solid var(--line);cursor:pointer}
@@ -337,6 +367,7 @@ body.on-dash main{max-width:1560px}
       <button data-view="waste"><span class="ic">🥬</span><span class="lbl">บันทึกของเสีย</span></button>
       <button data-view="history"><span class="ic">📚</span><span class="lbl">ประวัติรายงาน</span></button>
       <button data-view="dash"><span class="ic">📊</span><span class="lbl">Dashboard ผู้บริหาร</span></button>
+      <button data-view="status"><span class="ic">✅</span><span class="lbl">สถานะส่งรายงาน</span><span class="badge wait" id="stBadge" hidden></span></button>
       <button data-view="branches"><span class="ic">🏪</span><span class="lbl">สาขา</span></button>
       <button data-view="ai"><span class="ic">🤖</span><span class="lbl">สรุปค่าใช้จ่าย AI</span></button>
       <button data-view="audit"><span class="ic">🕘</span><span class="lbl">ประวัติการแก้ไข</span></button>
@@ -497,6 +528,37 @@ body.on-dash main{max-width:1560px}
     </section>
 
     <!-- ถังขยะ -->
+    <section class="view" id="view-status">
+      <div class="ex-head">
+        <div>
+          <h1 class="page-title" style="margin:0">✅ สถานะส่งรายงาน <small>สาขาไหนส่งแล้ว / ไม่ส่งวันไหน</small></h1>
+          <div class="hint" id="stSub"></div>
+        </div>
+        <div class="ex-filters">
+          <div class="seg" id="stQuick"><button data-q="7">7 วัน</button><button data-q="14">14 วัน</button><button data-q="month">เดือนนี้</button><button data-q="30">30 วัน</button></div>
+          <input type="date" id="sFrom" data-remember aria-label="ตั้งแต่วันที่">
+          <input type="date" id="sTo" data-remember aria-label="ถึงวันที่">
+        </div>
+      </div>
+      <div class="st-kpis" id="stKpi"></div>
+      <div class="card">
+        <div class="bar st-bar">
+          <input id="sSearch" type="search" placeholder="🔍 ค้นหาสาขา" aria-label="ค้นหาสาขา">
+          <select id="sArea" data-remember aria-label="Area" hidden></select>
+          <label class="chk"><input type="checkbox" id="sOnlyMiss"> เฉพาะสาขาที่ยังขาดส่ง</label>
+          <span class="sp"></span>
+          <button class="btn" id="btnStCopy">📋 คัดลอกรายชื่อที่ยังไม่ส่งวันนี้</button>
+          <button class="btn" id="btnStCSV">⬇️ ส่งออก Excel</button>
+        </div>
+        <div class="st-legend"><span><i class="st-cell ok">✓</i>ส่งแล้ว</span><span><i class="st-cell late">ล</i>ส่งย้อนหลัง (ช้ากว่า 1 วัน)</span><span><i class="st-cell wait">…</i>รอส่ง (วันนี้)</span><span><i class="st-cell miss">✕</i>ไม่ส่ง</span><span class="hint">แตะช่องเพื่อเปิดรายงาน / กรอกย้อนหลัง</span></div>
+        <div class="st-wrap"><table id="stTable" class="st-tbl"></table></div>
+      </div>
+      <div class="card">
+        <h2>📌 วันที่ไม่ส่งรายงาน แยกตามสาขา</h2>
+        <div id="stMiss" class="st-miss"></div>
+      </div>
+    </section>
+
     <section class="view" id="view-branches">
       <h1 class="page-title">🏪 สาขา <small>รายชื่อสาขาที่ใช้ในรายงาน · ซิงก์ไปทุกเครื่อง</small></h1>
       <div class="card">
@@ -587,8 +649,14 @@ body.on-dash main{max-width:1560px}
 
 <script>
 /* ======================= เวอร์ชัน / บันทึกการอัปเดต ======================= */
-const APP_VERSION='2.6.0';
+const APP_VERSION='2.7.0';
 const CHANGELOG=[
+  {v:'2.7.0', d:'15/12/2569', items:[
+    'หน้าใหม่ “✅ สถานะส่งรายงาน”: ตารางสาขา × วัน — ✓ ส่งแล้ว · ล ส่งย้อนหลัง · … รอส่ง · ✕ ไม่ส่ง',
+    'สรุปอัตราการส่ง, จำนวนครั้งที่ไม่ส่ง, รายการวันที่ไม่ส่งแยกตามสาขา — แตะเพื่อเปิด/กรอกย้อนหลังได้ทันที',
+    'ปุ่มคัดลอกรายชื่อสาขาที่ยังไม่ส่งวันนี้ (วางในไลน์กลุ่มได้) และส่งออก Excel',
+    'ป้ายตัวเลขที่เมนูบอกจำนวนสาขาที่ยังไม่ส่งวันนี้',
+  ]},
   {v:'2.6.0', d:'14/12/2569', items:[
     'หน้าใหม่ “🏪 สาขา”: ปุ่ม ➕ เพิ่มสาขา / แก้ไข / ลบ (ถังขยะ 30 วัน) พร้อมชื่อสาขา, Area, ผู้จัดการ, อีเมลเข้าสู่ระบบ',
     'ปุ่ม 📥 นำเข้าสาขาจาก Excel (.xlsx / .csv) — ดูตัวอย่างและติ๊กเลือกสาขาที่จะนำเข้าได้',
@@ -1105,7 +1173,7 @@ function renderDash(){
   const lst=a=>a.slice(0,3).map(esc).join('<br>')+(a.length>3?`<br>…และอีก ${a.length-3}`:'');
   const out=[];
   if(from<=t&&(!to||to>=t)){const list=(br?[br]:(st.branches.length?st.branches:knownBranches())).filter(b=>!DB.reports[rkey(t,b)]);
-    if(list.length) out.push(['wait',`📝 ยังไม่ส่งรายงานวันนี้ (${list.length} สาขา)`,esc(list.join(', '))])}
+    if(list.length) out.push(['wait',`📝 ยังไม่ส่งรายงานวันนี้ (${list.length} สาขา)`,esc(list.slice(0,12).join(', '))+(list.length>12?` …และอีก ${list.length-12}`:'')+`<br><button class="btn sm" data-go="status" style="margin-top:6px">✅ ดูสถานะการส่งทั้งหมด</button>`])}
   if(al.labor.length) out.push(['bad',`⛔ %ค่าแรงเกินเกณฑ์ (${al.labor.length})`,lst(al.labor)]);
   if(al.cog.length) out.push(['bad',`⛔ %COG เกินเกณฑ์ (${al.cog.length})`,lst(al.cog)]);
   if(al.sla.length) out.push(['bad',`⛔ KDS วิกฤต (${al.sla.length})`,lst(al.sla)]);
@@ -1279,6 +1347,101 @@ async function trashAction(act,id,btn){
     DB.trash=DB.trash.filter(x=>x.id!==id);audit('กู้คืน',TYPE_NAME[t.type],t.label,[]);
     commit('กู้คืนสำเร็จ');renderTrash();loadCurrent();
   });
+}
+
+/* ======================= สถานะการส่งรายงาน ======================= */
+const ST_MAX_DAYS=62,TH_WD=['อา','จ','อ','พ','พฤ','ศ','ส'];
+const wdOf=iso=>new Date(iso+'T00:00:00').getDay();
+/* สถานะของสาขา c วันที่ d: ok = ส่งแล้ว · late = ส่งย้อนหลัง · wait = วันนี้ยังไม่ส่ง · miss = ไม่ส่ง */
+function stCell(c,d,t){
+  const r=DB.reports[rkey(d,c)];
+  if(!r) return d>=t?'wait':'miss';
+  if(r.createdAt&&isoOf(r.createdAt)>shiftDate(d,1)) return 'late';   // ส่งช้ากว่า 1 วัน
+  return 'ok';
+}
+const ST_META={ok:['✓','ส่งแล้ว','ok'],late:['ล','ส่งย้อนหลัง','wait'],wait:['…','รอส่ง (วันนี้)','wait'],miss:['✕','ไม่ส่ง','bad']};
+function stDays(){
+  const t=todayISO();let f=$('sFrom').value||shiftDate(t,-6),z=$('sTo').value||t;
+  if(z>t)z=t;if(f>z)[f,z]=[z,f];
+  const days=[];for(let d=f;d<=z&&days.length<ST_MAX_DAYS;d=shiftDate(d,1))days.push(d);
+  return {f,z:days[days.length-1]||z,days,cut:days.length>=ST_MAX_DAYS&&days[days.length-1]<z};
+}
+function stBranches(){
+  const area=$('sArea').value,q=($('sSearch').value||'').trim().toLowerCase();
+  return knownBranches().filter(c=>{const i=brInfo(c)||{};
+    if(area&&(i.area||'')!==area)return false;
+    return !q||[c,i.name,i.salesName,i.area,i.manager].some(v=>(v||'').toLowerCase().includes(q))});
+}
+function stCompute(){
+  const t=todayISO(),{f,z,days,cut}=stDays(),brs=stBranches();
+  const rows=brs.map(c=>{const cells=days.map(d=>stCell(c,d,t));const n=k=>cells.filter(x=>x===k).length;
+    const due=cells.filter(x=>x!=='wait').length;   // วันที่ครบกำหนดแล้ว (ไม่รวมวันนี้ที่ยังไม่ส่ง)
+    return {c,cells,ok:n('ok'),late:n('late'),miss:n('miss'),wait:n('wait'),due,pct:due?(n('ok')+n('late'))/due*100:NaN,missDays:days.filter((d,i)=>cells[i]==='miss')}});
+  return {t,f,z,days,cut,rows};
+}
+function renderStatus(){
+  if(!$('stTable'))return;
+  const S=stCompute(),{t,days,rows}=S,only=$('sOnlyMiss').checked;
+  const qmap={'7':[shiftDate(t,-6),t],'14':[shiftDate(t,-13),t],month:[t.slice(0,8)+'01',t],'30':[shiftDate(t,-29),t]};
+  document.querySelectorAll('#stQuick button').forEach(b=>{const[a,z]=qmap[b.dataset.q];b.classList.toggle('on',a===$('sFrom').value&&z===$('sTo').value)});
+  // area list
+  const areas=[...new Set(knownBranches().map(c=>(brInfo(c)||{}).area).filter(Boolean))].sort(),av=$('sArea').value;
+  $('sArea').innerHTML='<option value="">ทุก Area</option>'+areas.map(a=>`<option>${esc(a)}</option>`).join('');$('sArea').value=areas.includes(av)?av:'';
+  $('sArea').hidden=!areas.length;
+  // KPI
+  const all=knownBranches(),sentToday=all.filter(c=>DB.reports[rkey(t,c)]).length;
+  const due=rows.reduce((a,r)=>a+r.due,0),done=rows.reduce((a,r)=>a+r.ok+r.late,0),miss=rows.reduce((a,r)=>a+r.miss,0),late=rows.reduce((a,r)=>a+r.late,0);
+  const full=rows.filter(r=>r.due&&!r.miss).length;
+  const pct=due?done/due*100:NaN,tone=v=>!isFinite(v)?'':v>=95?'txt-ok':v>=80?'txt-wait':'txt-bad';
+  $('stKpi').innerHTML=[
+    ['วันนี้ส่งแล้ว',`${fmt(sentToday)}/${fmt(all.length)}`,sentToday===all.length&&all.length?'txt-ok':'txt-wait',all.length-sentToday?`ยังไม่ส่ง ${fmt(all.length-sentToday)} สาขา`:'ครบทุกสาขา'],
+    ['อัตราการส่ง',isFinite(pct)?fmt(pct,1)+'%':'-',tone(pct),`${fmt(done)} จาก ${fmt(due)} รายงานที่ครบกำหนด`],
+    ['ไม่ส่ง',fmt(miss)+' ครั้ง',miss?'txt-bad':'txt-ok',`ส่งย้อนหลัง ${fmt(late)} ครั้ง`],
+    ['ส่งครบทุกวัน',`${fmt(full)}/${fmt(rows.length)}`,full===rows.length&&rows.length?'txt-ok':'txt-wait','สาขาในช่วงที่เลือก'],
+  ].map(([l,v,c,s])=>`<div class="st-k"><div class="l">${l}</div><div class="v ${c}">${v}</div><div class="s">${s}</div></div>`).join('');
+  $('stSub').innerHTML=`${thDate(S.f)} – ${thDate(S.z)} · ${fmt(days.length)} วัน · ${fmt(rows.length)} สาขา`+(S.cut?` · <span class="txt-wait">แสดงได้สูงสุด ${ST_MAX_DAYS} วัน</span>`:'');
+  // matrix
+  const shown=only?rows.filter(r=>r.miss||r.wait):rows;
+  if(!all.length){$('stTable').innerHTML='<tr><td class="empty">ยังไม่มีสาขา — เพิ่มที่หน้า 🏪 สาขา</td></tr>';$('stMiss').innerHTML='';return}
+  if(!shown.length){$('stTable').innerHTML=`<tr><td class="empty">${only?'🎉 ทุกสาขาส่งรายงานครบในช่วงที่เลือก':'ไม่พบสาขาที่ค้นหา'}</td></tr>`}
+  else{
+    const head=`<tr><th class="st-br">สาขา</th>${days.map(d=>{const w=wdOf(d);return `<th class="st-d ${w===0||w===6?'we':''} ${d===t?'today':''}"><span>${TH_WD[w]}</span>${+d.slice(8)}</th>`}).join('')}<th class="n">ส่ง</th><th class="n">ไม่ส่ง</th><th class="n">%</th></tr>`;
+    const body=shown.map(r=>{const i=brInfo(r.c)||{};
+      return `<tr><th class="st-br" scope="row"><b>${esc(r.c)}</b><small>${esc(i.name||'')}</small></th>${r.cells.map((s,k)=>{const[sym,lbl,cl]=ST_META[s];
+        return `<td class="st-c"><button class="st-cell ${s}" data-c="${esc(r.c)}" data-d="${days[k]}" title="${esc(r.c)} · ${thDate(days[k])} — ${lbl}" aria-label="${esc(r.c)} ${thDate(days[k])} ${lbl}">${sym}</button></td>`}).join('')}
+        <td class="n">${fmt(r.ok+r.late)}</td><td class="n ${r.miss?'txt-bad':''}">${fmt(r.miss)}</td><td class="n ${tone(r.pct)}">${isFinite(r.pct)?fmt(r.pct,0):'-'}</td></tr>`}).join('');
+    const foot=`<tr class="st-foot"><th class="st-br">ส่งแล้ว</th>${days.map((d,k)=>{const n=rows.filter(r=>r.cells[k]==='ok'||r.cells[k]==='late').length;return `<td class="st-c n ${n===rows.length?'txt-ok':d<t?'txt-bad':'txt-wait'}">${n}</td>`}).join('')}<td colspan="3" class="hint">จาก ${fmt(rows.length)} สาขา</td></tr>`;
+    $('stTable').innerHTML=head+body+foot;
+  }
+  // missing list
+  const ms=rows.filter(r=>r.miss).sort((a,b)=>b.miss-a.miss||a.c.localeCompare(b.c));
+  $('stMiss').innerHTML=ms.length?ms.map(r=>{const i=brInfo(r.c)||{};
+    return `<div class="st-m"><div class="h"><b>${esc(r.c)}</b> ${esc(i.name||'')}<span class="txt-bad">ไม่ส่ง ${fmt(r.miss)} วัน</span></div>
+      <div class="ds">${r.missDays.map(d=>`<button class="chip bad" data-c="${esc(r.c)}" data-d="${d}" title="เปิดรายงานวันนี้เพื่อกรอกย้อนหลัง">${TH_WD[wdOf(d)]} ${thDate(d)}</button>`).join('')}</div></div>`}).join('')
+    :'<p class="txt-ok" style="margin:0">✅ ไม่มีสาขาที่ขาดส่งในช่วงที่เลือก</p>';
+}
+function stQuick(q){const t=todayISO();const f={'7':shiftDate(t,-6),'14':shiftDate(t,-13),month:t.slice(0,8)+'01','30':shiftDate(t,-29)}[q];
+  $('sFrom').value=f;$('sTo').value=t;PREFS.f=PREFS.f||{};PREFS.f.sFrom=f;PREFS.f.sTo=t;savePrefs();renderStatus()}
+async function stOpen(c,d){
+  if(!(await confirmLeave()))return;
+  $('selDate').value=d;$('selBranch').value=c;rememberSel();loadCurrent();show('report');
+  notify(DB.reports[rkey(d,c)]?'ok':'wait',DB.reports[rkey(d,c)]?`เปิดรายงาน ${brLabel(c)} วันที่ ${thDate(d)}`:`${brLabel(c)} ยังไม่มีรายงานวันที่ ${thDate(d)} — กรอกย้อนหลังได้เลย`);
+}
+async function stCopyToday(btn){
+  await locked(btn,'…',async()=>{
+    const t=todayISO(),list=knownBranches().filter(c=>!DB.reports[rkey(t,c)]);
+    if(!list.length)return notify('ok','ทุกสาขาส่งรายงานวันนี้ครบแล้ว — ไม่มีรายชื่อให้คัดลอก');
+    const txt=`📝 สาขาที่ยังไม่ส่งรายงานประจำวัน ${thDate(t)} (${list.length} สาขา)\n`+list.map((c,i)=>`${i+1}. ${brLabel(c)}`).join('\n');
+    try{await navigator.clipboard.writeText(txt);notify('ok',`คัดลอกรายชื่อ ${list.length} สาขาแล้ว — วางในไลน์กลุ่มได้เลย`)}
+    catch(e){await modal({title:'📋 รายชื่อสาขาที่ยังไม่ส่งวันนี้',body:`<p class="hint">คัดลอกอัตโนมัติไม่ได้ — กดค้างที่ข้อความแล้วคัดลอกเอง</p><textarea readonly style="width:100%;min-height:200px">${esc(txt)}</textarea>`,ok:'ปิด',cancel:null});notify('wait','คัดลอกอัตโนมัติไม่ได้ — แสดงข้อความให้คัดลอกเองแล้ว')}
+  });
+}
+function exportStatus(){
+  const S=stCompute();
+  if(!S.rows.length)return notify('bad','ส่งออกไม่สำเร็จ: ไม่มีสาขาในช่วงที่เลือก');
+  const out=[['รหัสสาขา','ชื่อสาขา','Area',...S.days.map(thDate),'ส่งแล้ว','ส่งย้อนหลัง','ไม่ส่ง','% ส่ง','วันที่ไม่ส่ง']];
+  S.rows.forEach(r=>{const i=brInfo(r.c)||{};out.push([r.c,i.name||'',i.area||'',...r.cells.map(s=>ST_META[s][1]),r.ok,r.late,r.miss,isFinite(r.pct)?Math.round(r.pct*10)/10:'',r.missDays.map(thDate).join(' ')])});
+  download(`สถานะส่งรายงาน_${S.f}_${S.z}.csv`,toCSV(out),'text/csv;charset=utf-8');notify('ok',`ส่งออกสถานะ ${S.rows.length} สาขาแล้ว`);
 }
 
 /* ======================= สาขา ======================= */
@@ -1766,7 +1929,7 @@ function afterRemoteApply(){
   const v=PREFS.view;
   if(v==='report'){if(!dirty)loadCurrent();else notify('wait','มีข้อมูลใหม่จากสาขาอื่น — ฟอร์มที่กำลังแก้ยังไม่ถูกเปลี่ยน')}
   else if(v==='waste'){renderWaste();selInfo()}
-  else ({history:renderHistory,dash:renderDash,ai:renderAI,audit:renderAudit,trash:renderTrash,branches:renderBranches,settings:renderSyncInfo})[v]?.();
+  else ({history:renderHistory,dash:renderDash,ai:renderAI,audit:renderAudit,trash:renderTrash,branches:renderBranches,status:renderStatus,settings:renderSyncInfo})[v]?.();
 }
 function setSyncState(st){
   const p=$('syncPill'),c=fbCfg();
@@ -1867,7 +2030,7 @@ function show(v){
   document.querySelectorAll('.view').forEach(s=>s.classList.toggle('active',s.id==='view-'+v));
   document.body.classList.toggle('on-dash',v==='dash');
   $('selector').style.display=(v==='report'||v==='waste')?'':'none';
-  ({history:renderHistory,dash:renderDash,ai:renderAI,audit:renderAudit,trash:renderTrash,branches:renderBranches,settings:()=>{loadSettings();loadSyncForm()}})[v]?.();
+  ({history:renderHistory,dash:renderDash,ai:renderAI,audit:renderAudit,trash:renderTrash,branches:renderBranches,status:renderStatus,settings:()=>{loadSettings();loadSyncForm()}})[v]?.();
   if(v==='waste'&&!$('w_rec').value)$('w_rec').value=DB.reports[curKey()]?.manager||DB.settings.manager||PREFS.user||'';
   PREFS.view=v;savePrefs();document.body.classList.remove('nav-open');window.scrollTo(0,0);
 }
@@ -1878,7 +2041,8 @@ function labelTable(t){
   t.querySelectorAll('tr').forEach(tr=>{if(tr===head)return;let c=0;[...tr.children].forEach(td=>{const n=+td.colSpan||1;if(td.tagName==='TD')td.dataset.label=n>1?'':(labels[c]||'');c+=n})});
 }
 function watchTables(){document.querySelectorAll('table.resp').forEach(t=>{labelTable(t);new MutationObserver(()=>labelTable(t)).observe(t,{childList:true,subtree:true})})}
-function refreshCommon(){refreshLists();renderTrash()}
+function refreshCommon(){refreshLists();renderTrash();stBadge()}
+function stBadge(){const t=todayISO(),all=knownBranches(),n=all.filter(c=>!DB.reports[rkey(t,c)]).length,b=$('stBadge');if(!b)return;b.hidden=!n;b.textContent=n;b.title=n?`ยังไม่ส่งรายงานวันนี้ ${n} สาขา`:''}
 function rememberSel(){PREFS.branch=$('selBranch').value.trim().toUpperCase();savePrefs()}
 function showUpdatePopup(){
   if(PREFS.seenVersion===APP_VERSION) return Promise.resolve();
@@ -1900,6 +2064,7 @@ async function init(){
   const t=todayISO(),m1=t.slice(0,8)+'01',f=PREFS.f||{};
   $('selDate').value=t;$('selBranch').value=PREFS.branch||DB.settings.branch||'';
   ['hFrom','dFrom'].forEach(id=>$(id).value=f[id]||m1);['hTo','dTo'].forEach(id=>$(id).value=f[id]||t);
+  $('sFrom').value=f.sFrom||shiftDate(t,-6);$('sTo').value=f.sTo||t;$('sOnlyMiss').checked=!!f.sOnlyMiss;
   ['auEntity','auAction'].forEach(id=>$(id).value=f[id]||'');
   refreshCommon();loadCurrent();resetAiForm();
 
@@ -1949,6 +2114,12 @@ async function init(){
   ['auEntity','auAction'].forEach(id=>$(id).addEventListener('change',renderAudit));$('auSearch').oninput=renderAudit;
   delegate('trashTable',trashAction);
   delegate('brTable',branchAction);
+  $('stQuick').onclick=e=>{const b=e.target.closest('button[data-q]');if(b)stQuick(b.dataset.q)};
+  ['sFrom','sTo','sArea'].forEach(id=>$(id).addEventListener('change',renderStatus));$('sSearch').oninput=renderStatus;
+  $('sOnlyMiss').onchange=e=>{PREFS.f=PREFS.f||{};PREFS.f.sOnlyMiss=e.target.checked;savePrefs();renderStatus()};
+  ['stTable','stMiss'].forEach(id=>$(id).addEventListener('click',e=>{const b=e.target.closest('button[data-d]');if(b)stOpen(b.dataset.c,b.dataset.d)}));
+  $('btnStCopy').onclick=e=>stCopyToday(e.currentTarget);$('btnStCSV').onclick=exportStatus;
+  $('exAlerts').addEventListener('click',e=>{if(e.target.closest('[data-go="status"]'))show('status')});
   $('btnAddBranch').onclick=e=>addBranch(e.currentTarget);
   $('brSearch').oninput=renderBranches;
   $('btnImportBranch').onclick=()=>$('fileBranch').click();
