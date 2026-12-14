@@ -1,0 +1,4 @@
+*.json
+!package.json
+.claude/
+Thumbs.db
