@@ -7,3 +7,4 @@ firebase-debug*
 .firebase/
 !firebase.json
 !firestore.indexes.json
+!manifest.webmanifest

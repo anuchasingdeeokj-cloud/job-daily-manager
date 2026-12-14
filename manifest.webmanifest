@@ -1,0 +1,27 @@
+{
+  "name": "Job Daily Manager — To P'Zoll",
+  "short_name": "Job Daily",
+  "description": "รายงานประจำวันผู้จัดการร้าน Ohkajhu: ยอดขาย ของเสีย Dashboard ผู้บริหาร",
+  "lang": "th",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#0D2614",
+  "theme_color": "#194424",
+  "categories": ["business", "productivity"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ],
+  "shortcuts": [
+    { "name": "รายงานประจำวัน", "short_name": "รายงาน", "url": "./?view=report", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "บันทึกของเสีย", "short_name": "ของเสีย", "url": "./?view=waste", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Dashboard ผู้บริหาร", "short_name": "Dashboard", "url": "./?view=dash", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}

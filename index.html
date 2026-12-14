@@ -3,6 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Job Daily Manager — รายงานประจำวันผู้จัดการร้าน Ohkajhu · To P'Zoll">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="theme-color" content="#194424">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Job Daily">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>รายงานประจำวัน ผู้จัดการร้าน</title>
 <script>
 /* ตั้งธีมก่อนวาดหน้า: ค่าที่ผู้ใช้เลือก > ค่าของเครื่อง (มือถือ/คอม) */
@@ -49,8 +59,9 @@ button{font:inherit}
 /* ============ Top bar ============ */
 .topbar{position:sticky;top:0;z-index:30;height:58px;display:flex;align-items:center;gap:10px;padding:0 14px;background:var(--top-bg);color:var(--top-ink);border-bottom:1px solid var(--top-line)}
 .brand{display:flex;align-items:center;gap:10px;font-weight:600;white-space:nowrap;overflow:hidden}
-.brand .logo{border:1.5px solid currentColor;border-radius:6px;padding:1px 7px;font-size:13px;letter-spacing:1px}
-html[data-theme="dark"] .brand .logo{color:var(--brand)}
+.brand .app-ic{width:34px;height:34px;border-radius:9px;flex:0 0 auto;box-shadow:var(--shadow)}
+#btnInstall{width:100%;margin:0 0 8px}
+#btnInstall[hidden]{display:none}
 .top-right{margin-left:auto;display:flex;align-items:center;gap:8px}
 .icon-btn{min-height:42px;min-width:42px;border:1px solid var(--top-line);background:var(--top-btn);color:var(--top-ink);border-radius:10px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 12px}
 .icon-btn:hover{filter:brightness(1.12)}
@@ -167,7 +178,7 @@ html[data-theme="dark"] .kpi .v.bad{color:var(--bad)}
 .hint{font-size:12px;color:var(--muted)}
 .meter{height:10px;background:var(--chart);border-radius:4px;min-width:2px}
 .chart{width:100%;height:230px;display:block}
-.chart .bar-r{fill:var(--chart)}.chart .gl{stroke:var(--grid)}.chart .tx{fill:var(--muted);font-size:11px}
+.chart .bar-r{fill:var(--chart)}.chart .gl{stroke:var(--grid)}.chart .tx{fill:var(--muted);font-size:12px}
 
 /* ============ Dashboard ผู้บริหาร ============ */
 body.on-dash main{max-width:1560px}
@@ -214,7 +225,7 @@ body.on-dash main{max-width:1560px}
 .sdot.wait{background:var(--wait)}.sdot.bad{background:var(--bad)}
 .chart .t-area{fill:var(--brand-soft)}.chart .t-line{stroke:var(--c1);fill:none;stroke-width:2.5}
 .chart .t-pt{fill:var(--c3);stroke:var(--surface);stroke-width:1.5}.chart .t-avg{stroke:var(--c5);stroke-dasharray:5 4;stroke-width:1.5}
-.chart .t-badge{fill:var(--ok)}.chart .t-badge-tx{fill:var(--on-ok);font-size:12px;font-weight:700}.chart .t-avg-tx{fill:var(--accent);font-size:11px;font-weight:600}
+.chart .t-badge{fill:var(--ok)}.chart .t-badge-tx{fill:var(--on-ok);font-size:12px;font-weight:700}.chart .t-avg-tx{fill:var(--accent);font-size:12px;font-weight:600}
 .hr{margin:4px 0 11px}.hrl{display:flex;justify-content:space-between;gap:8px;font-size:13px}
 .hr .trk{height:8px;background:var(--track);border-radius:4px;margin-top:5px;overflow:hidden}
 .hr .fill{height:100%;background:var(--c1);border-radius:4px}
@@ -255,6 +266,32 @@ body.on-dash main{max-width:1560px}
 @keyframes tin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 #printArea{display:none}
 @media (max-width:640px){label.f.span2{grid-column:auto}}
+/* ---- จอสัมผัส (มือถือ / iPad): ปุ่มอย่างน้อย 44px ---- */
+@media (pointer:coarse){
+  .btn.sm{min-height:44px;padding:0 14px}
+  #btnUser,#syncPill{min-height:44px;min-width:44px;justify-content:center}
+  details.adv summary{min-height:44px;display:flex;align-items:center}
+  td.act .btn+.btn{margin-left:6px}
+}
+/* ---- ตารางเป็นการ์ดบนมือถือ / iPad แนวตั้ง ---- */
+@media (max-width:820px){
+  .tbl-wrap:has(table.resp){overflow:visible}
+  table.resp,table.resp tbody,table.resp tr,table.resp td{display:block;width:100%}
+  table.resp tr:has(> th){display:none}
+  table.resp tr{border:1px solid var(--line);border-radius:12px;padding:6px 14px;margin-bottom:10px;background:var(--surface-2)}
+  table.resp td{border:0;padding:7px 0;display:flex;justify-content:space-between;align-items:baseline;gap:14px;text-align:right;min-height:0;white-space:normal;word-break:break-word}
+  table.resp td+td{border-top:1px dashed var(--line)}
+  table.resp td::before{content:attr(data-label);color:var(--muted);font-size:13px;font-weight:600;text-align:left;flex:0 0 38%}
+  table.resp td[data-label=""]::before,table.resp td.empty::before{content:none}
+  table.resp td.empty{justify-content:center;text-align:center}
+  table.resp td.act{justify-content:flex-end;flex-wrap:wrap;gap:8px;padding-top:10px}
+  table.resp td.act::before{content:none}
+  table.resp td.act .btn{flex:1 1 auto}
+}
+/* ---- Dashboard: iPad แนวตั้ง = คอลัมน์เดียว, แผงที่เหลือเดี่ยวขยายเต็มแถว ---- */
+@media (max-width:1280px){.ex-row.r3>:last-child:nth-child(odd),.ex-row.r3b>:last-child:nth-child(odd){grid-column:1/-1}}
+@media (max-width:900px){.ex-row.r3,.ex-row.r3b,.ex-row.r2{grid-template-columns:1fr}}
+@media (max-width:760px){.ex-head .page-title small{display:block;margin:4px 0 0;font-size:13px}}
 @media print{
   .topbar,#sidebar,main,#toasts,.modal-bg,.nav-scrim{display:none!important}
   body{background:var(--bg)}
@@ -270,7 +307,7 @@ body.on-dash main{max-width:1560px}
 <body>
 <header class="topbar">
   <button class="icon-btn" id="btnMenu" title="พับ / ขยายเมนู" aria-label="พับ / ขยายเมนู">☰</button>
-  <div class="brand"><span class="logo">OKJ</span><span class="ttl">Ohkajhu · Job Daily Manager</span></div>
+  <div class="brand"><img class="app-ic" src="icons/favicon.svg" alt="" width="34" height="34"><span class="ttl">Ohkajhu · Job Daily Manager</span></div>
   <div class="top-right">
     <button class="pill" id="syncPill" hidden title="ฐานข้อมูลกลาง — กดเพื่อซิงก์ตอนนี้"><span id="syncIc">☁️</span><span class="st-txt" id="syncTxt"></span></button>
     <span class="pill" id="netStatus" title="แอปทำงานได้แม้ไม่มีอินเทอร์เน็ต"><span class="dot"></span><span>ออนไลน์</span></span>
@@ -292,6 +329,7 @@ body.on-dash main{max-width:1560px}
       <button data-view="trash"><span class="ic">🗑️</span><span class="lbl">ถังขยะ</span><span class="badge" id="trashBadge" hidden></span></button>
       <button data-view="settings"><span class="ic">⚙️</span><span class="lbl">ตั้งค่า / สำรองข้อมูล</span></button>
     </nav>
+    <button class="btn primary" id="btnInstall" hidden>📲 ติดตั้งแอปบนเครื่องนี้</button>
     <div class="ver" id="verLbl"></div>
   </aside>
   <div class="nav-scrim" id="scrim"></div>
@@ -346,7 +384,7 @@ body.on-dash main{max-width:1560px}
           <span class="hint">ระบุประเภทเป็นวัตถุดิบทุกประเภท ผัก เนื้อสัตว์ ซอส วัสดุสิ้นเปลือง บรรจุภัณฑ์ ยูนิฟอร์ม</span>
         </div>
       </div>
-      <div class="card"><h2>รายการของเสียของวันนี้</h2><div class="tbl-wrap"><table id="wasteTable"></table></div></div>
+      <div class="card"><h2>รายการของเสียของวันนี้</h2><div class="tbl-wrap"><table id="wasteTable" class="resp"></table></div></div>
     </section>
 
     <!-- ประวัติรายงาน -->
@@ -361,7 +399,7 @@ body.on-dash main{max-width:1560px}
         </div>
         <div class="bar" style="margin-top:12px"><button class="btn" id="btnExpRep">⬇️ ส่งออก Excel (รายงาน)</button><button class="btn" id="btnExpWaste">⬇️ ส่งออก Excel (ของเสีย)</button></div>
       </div>
-      <div class="card"><div class="tbl-wrap"><table id="histTable"></table></div></div>
+      <div class="card"><div class="tbl-wrap"><table id="histTable" class="resp"></table></div></div>
     </section>
 
     <!-- Dashboard ผู้บริหาร -->
@@ -429,7 +467,7 @@ body.on-dash main{max-width:1560px}
       <div class="kpis" id="aiKpis"></div>
       <div class="card"><h2>รายเดือน (บาท)</h2><svg class="chart" id="aiChart"></svg></div>
       <div class="card"><h2>แยกตามบริการ</h2><div class="tbl-wrap"><table id="aiSvcTable"></table></div></div>
-      <div class="card"><h2>รายการทั้งหมด</h2><div class="tbl-wrap"><table id="aiTable"></table></div></div>
+      <div class="card"><h2>รายการทั้งหมด</h2><div class="tbl-wrap"><table id="aiTable" class="resp"></table></div></div>
     </section>
 
     <!-- ประวัติการแก้ไข -->
@@ -440,7 +478,7 @@ body.on-dash main{max-width:1560px}
         <label class="f">การกระทำ<select id="auAction" data-remember><option value="">ทั้งหมด</option><option>สร้าง</option><option>แก้ไข</option><option>ลบ</option><option>กู้คืน</option><option>ลบถาวร</option><option>นำเข้า</option></select></label>
         <label class="f span2">ค้นหา<input id="auSearch" placeholder="ชื่อผู้ใช้ / รายการ / ข้อความ"></label>
       </div></div>
-      <div class="card"><div class="tbl-wrap"><table id="auditTable"></table></div></div>
+      <div class="card"><div class="tbl-wrap"><table id="auditTable" class="resp"></table></div></div>
     </section>
 
     <!-- ถังขยะ -->
@@ -449,7 +487,7 @@ body.on-dash main{max-width:1560px}
       <div class="card">
         <div class="bar"><button class="btn danger" id="btnEmptyTrash">ล้างถังขยะทั้งหมด</button><span class="hint">กด “กู้คืน” เพื่อนำข้อมูลกลับไปที่เดิม</span></div>
       </div>
-      <div class="card"><div class="tbl-wrap"><table id="trashTable"></table></div></div>
+      <div class="card"><div class="tbl-wrap"><table id="trashTable" class="resp"></table></div></div>
     </section>
 
     <!-- ตั้งค่า -->
@@ -524,8 +562,13 @@ body.on-dash main{max-width:1560px}
 
 <script>
 /* ======================= เวอร์ชัน / บันทึกการอัปเดต ======================= */
-const APP_VERSION='2.4.0';
+const APP_VERSION='2.5.0';
 const CHANGELOG=[
+  {v:'2.5.0', d:'14/12/2569', items:[
+    'ติดตั้งเป็นแอปบนมือถือ / iPad / คอมได้ (ปุ่ม “ติดตั้งแอปบนเครื่องนี้” ที่เมนูซ้าย) เปิดได้แม้ไม่มีอินเทอร์เน็ต',
+    'ไอคอนใหม่ Job Daily — To P\'Zoll โทน Ohkajhu',
+    'ปรับหน้าจอให้พอดีมือถือ / iPad / จอคอม: ตารางเป็นการ์ดบนมือถือ, ปุ่มใหญ่ขึ้นบนจอสัมผัส, Dashboard จัดคอลัมน์ตามขนาดจอ',
+  ]},
   {v:'2.4.0', d:'14/12/2569', items:[
     'เปลี่ยนฐานข้อมูลกลางเป็น Firebase (Firestore) — เข้าสู่ระบบด้วยอีเมล/รหัสผ่านที่ผู้ดูแลสร้างให้แต่ละสาขา',
     'ประวัติการแก้ไขบันทึกบัญชีผู้ใช้จริง และฐานข้อมูลกันไม่ให้ข้อมูลเก่าทับข้อมูลใหม่',
@@ -1552,6 +1595,28 @@ async function syncOff(btn){
   });
 }
 
+/* ======================= แอปบนเครื่อง (PWA) ======================= */
+let installEvt=null;
+const isStandalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const isIOS=()=>/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+function refreshInstallBtn(){$('btnInstall').hidden=isStandalone()||!(installEvt||isIOS())}
+function setupPWA(){
+  if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){
+    navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(e=>console.warn('SW',e));
+  }
+  addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvt=e;refreshInstallBtn()});
+  addEventListener('appinstalled',()=>{installEvt=null;refreshInstallBtn();notify('ok','ติดตั้งแอปเรียบร้อย — เปิดได้จากหน้าจอหลัก')});
+  $('btnInstall').onclick=e=>locked(e.currentTarget,'กำลังเปิด…',async()=>{
+    if(installEvt){
+      installEvt.prompt();const r=await installEvt.userChoice;installEvt=null;refreshInstallBtn();
+      if(r.outcome==='accepted')notify('ok','กำลังติดตั้งแอป…');else notify('wait','ยกเลิกการติดตั้ง — กดปุ่มนี้ได้อีกครั้งเมื่อพร้อม');
+    }else if(isIOS()){
+      await modal({title:'📲 ติดตั้งบน iPhone / iPad',body:'<ol><li>เปิดหน้านี้ด้วย <b>Safari</b></li><li>กดปุ่ม <b>แชร์</b> (สี่เหลี่ยมมีลูกศรชี้ขึ้น ⬆️)</li><li>เลือก <b>“เพิ่มไปยังหน้าจอโฮม”</b> แล้วกด <b>เพิ่ม</b></li></ol><p class="hint">ไอคอน Job Daily จะอยู่บนหน้าจอโฮม เปิดได้แม้ไม่มีอินเทอร์เน็ต</p>',ok:'เข้าใจแล้ว',cancel:null,tone:'info'});
+    }else notify('wait','เบราว์เซอร์นี้ยังไม่พร้อมติดตั้ง — ลองเปิดด้วย Chrome หรือ Edge');
+  });
+  refreshInstallBtn();
+}
+
 function show(v){
   if(!document.getElementById('view-'+v)) v='report';
   document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===v));
@@ -1562,6 +1627,13 @@ function show(v){
   if(v==='waste'&&!$('w_rec').value)$('w_rec').value=DB.reports[curKey()]?.manager||DB.settings.manager||PREFS.user||'';
   PREFS.view=v;savePrefs();document.body.classList.remove('nav-open');window.scrollTo(0,0);
 }
+/* ใส่ป้ายหัวคอลัมน์ให้แต่ละช่อง (ใช้ตอนแสดงตารางเป็นการ์ดบนมือถือ) */
+function labelTable(t){
+  const head=t.querySelector('tr:has(> th)');if(!head)return;
+  const labels=[];[...head.children].forEach(th=>{const n=+th.colSpan||1;for(let i=0;i<n;i++)labels.push(th.textContent.trim())});
+  t.querySelectorAll('tr').forEach(tr=>{if(tr===head)return;let c=0;[...tr.children].forEach(td=>{const n=+td.colSpan||1;if(td.tagName==='TD')td.dataset.label=n>1?'':(labels[c]||'');c+=n})});
+}
+function watchTables(){document.querySelectorAll('table.resp').forEach(t=>{labelTable(t);new MutationObserver(()=>labelTable(t)).observe(t,{childList:true,subtree:true})})}
 function refreshCommon(){refreshLists();renderTrash()}
 function rememberSel(){PREFS.branch=$('selBranch').value.trim().toUpperCase();savePrefs()}
 function showUpdatePopup(){
@@ -1663,10 +1735,13 @@ async function init(){
   $('syPass').addEventListener('keydown',e=>{if(e.key==='Enter')$('btnSyLogin').click()});
   setInterval(()=>{if(document.visibilityState==='visible')syncNow(false)},FB_POLL);
   document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')scheduleSync(500)});
-  setSyncState();scheduleSync(800);
+  setSyncState();scheduleSync(800);watchTables();
   addEventListener('resize',()=>{if($('view-dash').classList.contains('active'))renderDash();if($('view-ai').classList.contains('active'))renderAI()});
 
-  show(PREFS.view||'report');
+  setupPWA();
+  const qv=new URLSearchParams(location.search).get('view');
+  if(qv&&location.search)history.replaceState(null,'',location.pathname);
+  show(qv||PREFS.view||'report');
   if(!readLS(PKEY)&&!(()=>{try{localStorage.setItem('__t','1');localStorage.removeItem('__t');return true}catch(e){return false}})()) notify('bad','เบราว์เซอร์นี้เก็บข้อมูลถาวรไม่ได้ — ข้อมูลจะหายเมื่อปิดหน้า กรุณาเปิดด้วย Chrome หรือ Edge',8000);
   await showUpdatePopup();
   if(!PREFS.user) await askUser(true);

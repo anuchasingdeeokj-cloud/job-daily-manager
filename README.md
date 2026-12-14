@@ -4,6 +4,11 @@ Web App รายงานประจำวันผู้จัดการร
 
 **ลิงก์ใช้งาน:** https://job-daily-manager.web.app (Firebase Hosting) · สำรอง: https://anuchasingdeeokj-cloud.github.io/job-daily-manager/
 
+## ติดตั้งเป็นแอป (PWA)
+- Android / คอม (Chrome, Edge): กดปุ่ม **📲 ติดตั้งแอปบนเครื่องนี้** ที่เมนูซ้าย
+- iPhone / iPad: เปิดด้วย Safari → ปุ่มแชร์ → **เพิ่มไปยังหน้าจอโฮม**
+- เปิดได้แม้ไม่มีอินเทอร์เน็ต (`sw.js` เก็บหน้าแอปไว้ในเครื่อง) · ไอคอนอยู่ใน `icons/` สร้างใหม่ด้วย `node tools/render-icons.js`
+
 ## หน้าในแอป
 - รายงานประจำวัน — ยอดขาย, บิล, Per bill/Per head, Void, Complain, Man power, %ค่าแรง, %COG, KDS, การซ่อม ฯลฯ
 - บันทึกของเสีย (FM-OPK-05)
