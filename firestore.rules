@@ -1,0 +1,38 @@
+rules_version = '2';
+// Ohkajhu Job Daily Manager — กฎความปลอดภัยฐานข้อมูลกลาง
+// - อ่าน/เขียนได้เฉพาะผู้ใช้ที่ผู้ดูแลสร้างบัญชีให้ (ล็อกอินอีเมล/รหัสผ่าน)
+// - ทุกการเขียนต้องระบุอีเมลของผู้เขียนตรงกับบัญชีที่ล็อกอิน (ประวัติ "ใครแก้" ปลอมไม่ได้)
+// - ข้อมูลเก่าเขียนทับข้อมูลที่ใหม่กว่าไม่ได้
+// - ห้ามลบเอกสารจริง (การลบในแอป = ทำเครื่องหมาย deleted + ถังขยะ 30 วัน)
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null && request.auth.token.email != null
+        && request.auth.token.firebase.sign_in_provider == 'password';
+    }
+    function valid() {
+      let d = request.resource.data;
+      return d.keys().hasOnly(['k', 'type', 'id', 'date', 'branch', 'updatedAt', 'updatedBy', 'email', 'deleted', 'rev', 'json'])
+        && d.k is string && d.k.size() < 300 && d.k == d.type + ':' + d.id
+        && d.type in ['report', 'ai', 'trash', 'audit', 'settings']
+        && d.id is string && d.date is string && d.branch is string
+        && d.updatedAt is int && d.updatedBy is string && d.updatedBy.size() < 200
+        && d.email == request.auth.token.email
+        && d.deleted is bool
+        && d.rev == request.time
+        && d.json is string && d.json.size() < 900000;
+    }
+    match /records/{key} {
+      allow read: if signedIn();
+      allow create: if signedIn() && valid();
+      allow update: if signedIn() && valid()
+        && request.resource.data.updatedAt >= resource.data.updatedAt
+        && request.resource.data.k == resource.data.k
+        && (resource.data.type != 'audit' || request.resource.data.json == resource.data.json);
+      allow delete: if false;
+    }
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
