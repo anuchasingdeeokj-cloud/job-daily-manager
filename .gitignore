@@ -5,3 +5,5 @@ Thumbs.db
 *.log
 firebase-debug*
 .firebase/
+!firebase.json
+!firestore.indexes.json
