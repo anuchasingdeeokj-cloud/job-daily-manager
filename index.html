@@ -550,7 +550,7 @@ body.on-dash main{max-width:1560px}
           <select id="sArea" data-remember aria-label="Area" hidden></select>
           <label class="chk"><input type="checkbox" id="sOnlyMiss"> เฉพาะสาขาที่ยังขาดส่ง</label>
           <span class="sp"></span>
-          <button class="btn line" id="btnStLine">💬 ส่งเข้าไลน์</button>
+          <button class="btn line" id="btnStLine" hidden>💬 ส่งเข้าไลน์</button>
           <button class="btn" id="btnStCopy">📋 คัดลอกรายชื่อ</button>
           <button class="btn" id="btnStCSV">⬇️ ส่งออก Excel</button>
         </div>
@@ -653,8 +653,9 @@ body.on-dash main{max-width:1560px}
 
 <script>
 /* ======================= เวอร์ชัน / บันทึกการอัปเดต ======================= */
-const APP_VERSION='2.8.0';
+const APP_VERSION='2.8.1';
 const CHANGELOG=[
+  {v:'2.8.1', d:'15/12/2569', items:['พักปุ่ม 💬 ส่งเข้าไลน์ไว้ก่อน — ใช้ 📋 คัดลอกรายชื่อ แทนได้']},
   {v:'2.8.0', d:'15/12/2569', items:[
     'ปุ่ม 💬 ส่งเข้าไลน์ — ส่งรายชื่อสาขาที่ยังไม่ส่งรายงานวันนี้เข้ากลุ่มไลน์ได้ทันที (หน้า ✅ สถานะส่งรายงาน และแจ้งเตือนใน Dashboard)',
     'บอทไลน์แจ้งเตือนอัตโนมัติทุกวัน (ติดตั้งเพิ่ม — ดูคู่มือ line-bot/SETUP.md)',
@@ -1181,7 +1182,7 @@ function renderDash(){
   const lst=a=>a.slice(0,3).map(esc).join('<br>')+(a.length>3?`<br>…และอีก ${a.length-3}`:'');
   const out=[];
   if(from<=t&&(!to||to>=t)){const list=(br?[br]:(st.branches.length?st.branches:knownBranches())).filter(b=>!DB.reports[rkey(t,b)]);
-    if(list.length) out.push(['wait',`📝 ยังไม่ส่งรายงานวันนี้ (${list.length} สาขา)`,esc(list.slice(0,12).join(', '))+(list.length>12?` …และอีก ${list.length-12}`:'')+`<br><span class="bar" style="margin-top:6px"><button class="btn sm" data-go="status">✅ ดูสถานะทั้งหมด</button><button class="btn sm line" data-go="line">💬 ส่งเข้าไลน์</button></span>`])}
+    if(list.length) out.push(['wait',`📝 ยังไม่ส่งรายงานวันนี้ (${list.length} สาขา)`,esc(list.slice(0,12).join(', '))+(list.length>12?` …และอีก ${list.length-12}`:'')+`<br><span class="bar" style="margin-top:6px"><button class="btn sm" data-go="status">✅ ดูสถานะทั้งหมด</button>${FEAT_LINE_SHARE?'<button class="btn sm line" data-go="line">💬 ส่งเข้าไลน์</button>':''}</span>`])}
   if(al.labor.length) out.push(['bad',`⛔ %ค่าแรงเกินเกณฑ์ (${al.labor.length})`,lst(al.labor)]);
   if(al.cog.length) out.push(['bad',`⛔ %COG เกินเกณฑ์ (${al.cog.length})`,lst(al.cog)]);
   if(al.sla.length) out.push(['bad',`⛔ KDS วิกฤต (${al.sla.length})`,lst(al.sla)]);
@@ -1359,6 +1360,8 @@ async function trashAction(act,id,btn){
 
 /* ======================= สถานะการส่งรายงาน ======================= */
 const APP_URL='https://job-daily-manager.web.app';
+/* ปุ่ม 💬 ส่งเข้าไลน์ — พักไว้ก่อน (เปลี่ยนเป็น true เพื่อเปิดใช้) */
+const FEAT_LINE_SHARE=false;
 const ST_MAX_DAYS=62,TH_WD=['อา','จ','อ','พ','พฤ','ศ','ส'];
 const wdOf=iso=>new Date(iso+'T00:00:00').getDay();
 /* สถานะของสาขา c วันที่ d: ok = ส่งแล้ว · late = ส่งย้อนหลัง · wait = วันนี้ยังไม่ส่ง · miss = ไม่ส่ง */
@@ -1444,6 +1447,7 @@ function stTodayText(){
   return {list,txt};
 }
 async function stLine(btn){
+  if(!FEAT_LINE_SHARE)return;
   await locked(btn,'…',async()=>{
     const {list,txt}=stTodayText();
     if(!txt)return notify('bad','ส่งไม่ได้: ยังไม่มีรายชื่อสาขา — เพิ่มที่หน้า 🏪 สาขา');
@@ -2146,7 +2150,7 @@ async function init(){
   ['sFrom','sTo','sArea'].forEach(id=>$(id).addEventListener('change',renderStatus));$('sSearch').oninput=renderStatus;
   $('sOnlyMiss').onchange=e=>{PREFS.f=PREFS.f||{};PREFS.f.sOnlyMiss=e.target.checked;savePrefs();renderStatus()};
   ['stTable','stMiss'].forEach(id=>$(id).addEventListener('click',e=>{const b=e.target.closest('button[data-d]');if(b)stOpen(b.dataset.c,b.dataset.d)}));
-  $('btnStCopy').onclick=e=>stCopyToday(e.currentTarget);$('btnStLine').onclick=e=>stLine(e.currentTarget);$('btnStCSV').onclick=exportStatus;
+  $('btnStCopy').onclick=e=>stCopyToday(e.currentTarget);$('btnStLine').hidden=!FEAT_LINE_SHARE;$('btnStLine').onclick=e=>stLine(e.currentTarget);$('btnStCSV').onclick=exportStatus;
   $('exAlerts').addEventListener('click',e=>{if(e.target.closest('[data-go="status"]'))show('status');const l=e.target.closest('[data-go="line"]');if(l)stLine(l)});
   $('btnAddBranch').onclick=e=>addBranch(e.currentTarget);
   $('brSearch').oninput=renderBranches;
