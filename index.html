@@ -12,29 +12,32 @@ document.documentElement.setAttribute('data-theme',t);})();
 </script>
 <style>
 /* ============ ตัวแปรสี (ใช้ชุดเดียวทั้งแอป) ============ */
+/* โทนแบรนด์ Ohkajhu: เขียวป่า #194424 · เขียวเสจ #506E4F · ครีม #FFFEF5 · น้ำตาล #A26C2E · เขียวมะนาว #9EBD21 · ส้ม #FE871A · เหลือง #FFDA19 */
 html[data-theme="light"]{color-scheme:light;
-  --bg:#f5f2ec;--surface:#ffffff;--surface-2:#faf7f1;--ink:#1f1b16;--muted:#5f574b;--line:#e3dccf;
-  --input-bg:#ffffff;--input-line:#c7bdad;--placeholder:#776e62;--focus:#9e1b23;--calc-bg:#faf7f1;
-  --brand:#9e1b23;--brand-ink:#ffffff;--brand-soft:#f6e4e5;--brand-hover:#b3232c;
-  --top-bg:#9e1b23;--top-ink:#ffffff;--top-line:#c2525a;--top-btn:#8a171e;
-  --side-bg:#ffffff;--side-ink:#3a342c;--side-hover:#f5f0e8;--side-active-bg:#f6e4e5;--side-active-ink:#9e1b23;
-  --wait:#a14806;--wait-bg:#fff1df;--ok:#11703a;--ok-bg:#e5f5ea;--bad:#b91c1c;--bad-bg:#fde8e8;
-  --tag1-bg:#fdebd3;--tag1-ink:#8a4b08;--tag2-bg:#e0edfb;--tag2-ink:#1d4f8a;--tag3-bg:#e6f3ea;--tag3-ink:#1f6a3c;--tag4-bg:#efe9f8;--tag4-ink:#5b3a94;
-  --chart:#9e1b23;--grid:#ece6db;
-  --overlay:rgba(20,16,12,.5);--shadow:0 6px 24px rgba(40,30,20,.10);
-  --toast-bg:#1f1b16;--toast-ink:#ffffff;
+  --bg:#faf7e9;--surface:#fffef5;--surface-2:#f3f0dc;--ink:#122011;--muted:#525145;--line:#e1dcc5;
+  --input-bg:#fffef5;--input-line:#c9c3a6;--placeholder:#6e6c5c;--focus:#2f5e3b;--calc-bg:#f6f3e2;
+  --brand:#194424;--brand-ink:#fffef5;--brand-soft:#dce3d5;--brand-hover:#2f5e3b;--accent:#825522;
+  --top-bg:#194424;--top-ink:#fffef5;--top-line:#2f5e3b;--top-btn:#1f351e;
+  --side-bg:#fffef5;--side-ink:#1f351e;--side-hover:#eeebd4;--side-active-bg:#dce3d5;--side-active-ink:#194424;
+  --on-ok:#fffef5;--wait:#9a4a00;--wait-bg:#fff1dc;--ok:#1d6b33;--ok-bg:#e3f1d9;--bad:#b3261e;--bad-bg:#fde6e3;
+  --tag1-bg:#ffe9d1;--tag1-ink:#8a4300;--tag2-bg:#f4e7d5;--tag2-ink:#714512;--tag3-bg:#dce3d5;--tag3-ink:#194424;--tag4-bg:#eef3d2;--tag4-ink:#4d5e0c;
+  --chart:#2f5e3b;--grid:#e9e5cf;--track:#e9e5cf;
+  --c1:#2f5e3b;--c2:#9ebd21;--c3:#fe871a;--c4:#a26c2e;--c5:#ffda19;--c6:#728962;
+  --overlay:rgba(18,32,17,.5);--shadow:0 6px 24px rgba(25,68,36,.10);
+  --toast-bg:#122011;--toast-ink:#fffef5;
 }
 html[data-theme="dark"]{color-scheme:dark;
-  --bg:#0c0d10;--surface:#15171c;--surface-2:#1b1e24;--ink:#efe9dd;--muted:#aaa296;--line:#2b2e35;
-  --input-bg:#0f1115;--input-line:#41444d;--placeholder:#8c857a;--focus:#d6b36d;--calc-bg:#1b1e24;
-  --brand:#d6b36d;--brand-ink:#16120a;--brand-soft:#2a2419;--brand-hover:#e6c88b;
-  --top-bg:#111216;--top-ink:#efe9dd;--top-line:#3a3427;--top-btn:#1c1d22;
-  --side-bg:#111216;--side-ink:#d2cabb;--side-hover:#1c1d22;--side-active-bg:#2a2419;--side-active-ink:#e6c88b;
-  --wait:#f6a93b;--wait-bg:#36260c;--ok:#5ad68a;--ok-bg:#0f2b1b;--bad:#ff8080;--bad-bg:#3a1517;
-  --tag1-bg:#3a2a12;--tag1-ink:#f3c27a;--tag2-bg:#14283d;--tag2-ink:#9ccaf6;--tag3-bg:#15301f;--tag3-ink:#8fe0ac;--tag4-bg:#2a2140;--tag4-ink:#c7b3f2;
-  --chart:#d6b36d;--grid:#25272d;
+  --bg:#0a120c;--surface:#111c14;--surface-2:#16241a;--ink:#f3f0dc;--muted:#a9b39c;--line:#22332a;
+  --input-bg:#0c150e;--input-line:#34473a;--placeholder:#879180;--focus:#9ebd21;--calc-bg:#16241a;
+  --brand:#9ebd21;--brand-ink:#0f1a07;--brand-soft:#1e2c12;--brand-hover:#b3d136;--accent:#d8b88f;
+  --top-bg:#0d1710;--top-ink:#f3f0dc;--top-line:#22332a;--top-btn:#16241a;
+  --side-bg:#0d1710;--side-ink:#d5dccb;--side-hover:#16241a;--side-active-bg:#1e2c12;--side-active-ink:#b9d64a;
+  --on-ok:#0a120c;--wait:#ffa94d;--wait-bg:#3a2410;--ok:#7fd65a;--ok-bg:#12301a;--bad:#ff7a6e;--bad-bg:#3b1714;
+  --tag1-bg:#3a2410;--tag1-ink:#ffb870;--tag2-bg:#33261a;--tag2-ink:#e2c39c;--tag3-bg:#173523;--tag3-ink:#a7d7a0;--tag4-bg:#24300c;--tag4-ink:#c9e36a;
+  --chart:#9ebd21;--grid:#1d2b21;--track:#1d2b21;
+  --c1:#9ebd21;--c2:#5fa776;--c3:#fe871a;--c4:#c49d70;--c5:#ffda19;--c6:#e1dcc5;
   --overlay:rgba(0,0,0,.66);--shadow:0 10px 34px rgba(0,0,0,.5);
-  --toast-bg:#efe9dd;--toast-ink:#121214;
+  --toast-bg:#f3f0dc;--toast-ink:#0a120c;
 }
 @media print{html[data-theme]{--bg:#fff;--surface:#fff;--ink:#000;--muted:#333;--line:#888;color-scheme:light}}
 
@@ -140,6 +143,73 @@ html[data-theme="dark"] .kpi .v.bad{color:var(--bad)}
 .meter{height:10px;background:var(--chart);border-radius:4px;min-width:2px}
 .chart{width:100%;height:230px;display:block}
 .chart .bar-r{fill:var(--chart)}.chart .gl{stroke:var(--grid)}.chart .tx{fill:var(--muted);font-size:11px}
+
+/* ============ Dashboard ผู้บริหาร ============ */
+body.on-dash main{max-width:1560px}
+.ex-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.ex-filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.ex-filters input,.ex-filters select{width:auto;min-width:140px}
+.seg{display:inline-flex;border:1px solid var(--input-line);border-radius:10px;overflow:hidden}
+.seg button{border:0;background:var(--surface);color:var(--ink);padding:0 14px;min-height:44px;cursor:pointer}
+.seg button+button{border-left:1px solid var(--input-line)}
+.seg button:hover{background:var(--surface-2)}
+.seg button.on{background:var(--brand);color:var(--brand-ink);font-weight:600}
+.ex-kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-bottom:12px}
+.xk{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;gap:12px;align-items:center;box-shadow:var(--shadow);min-width:0}
+.xk .l{font-size:12px;color:var(--muted)}.xk .v{font-size:22px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1.25}.xk .s{font-size:12px}
+.ring{flex:0 0 62px;width:62px;height:62px}
+.ring .trk{stroke:var(--track)}.ring .val{stroke:var(--c1)}
+.ring.ok .val{stroke:var(--ok)}.ring.wait .val{stroke:var(--wait)}.ring.bad .val{stroke:var(--bad)}
+.ring text{fill:var(--ink);font-size:12.5px;font-weight:700}
+.ex-row{display:grid;gap:12px;margin-bottom:12px}
+.ex-row.r3{grid-template-columns:1.1fr 1fr 1.1fr}
+.ex-row.r3b{grid-template-columns:1.15fr 1.2fr 1fr}
+.ex-row.r2{grid-template-columns:1fr 1fr}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:var(--shadow);min-width:0}
+.ph{display:flex;justify-content:space-between;gap:8px;font-weight:600;margin-bottom:10px;font-size:14px;color:var(--ink)}
+.ph .pr{font-size:12px;color:var(--accent);font-weight:600;text-align:right}
+.hb{display:grid;grid-template-columns:minmax(54px,auto) 1fr minmax(118px,auto);gap:10px;align-items:center;margin:9px 0;font-size:13px}
+.hb .hl{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:150px}
+.hb .trk{height:12px;background:var(--track);border-radius:6px;overflow:hidden}
+.hb .fill{height:100%;border-radius:6px;background:linear-gradient(90deg,var(--c6),var(--c1))}
+.hb .fill.bad{background:linear-gradient(90deg,var(--c5),var(--c3))}
+.hb .r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.donut-wrap{display:flex;gap:16px;align-items:center;flex-wrap:wrap;justify-content:center}
+#exDonut{width:160px;height:160px;flex:0 0 160px}
+#exDonut .trk-c{stroke:var(--track)}#exDonut .dc1{fill:var(--ink);font-size:24px;font-weight:700}#exDonut .dc2{fill:var(--accent);font-size:12px;font-weight:600}
+.legend{flex:1;min-width:170px}
+.lg{display:flex;align-items:center;gap:8px;font-size:13px;padding:6px 0;border-bottom:1px dashed var(--line)}
+.lg:last-child{border-bottom:0}
+.lg .sw{width:10px;height:10px;border-radius:50%;flex:0 0 10px}.lg .v{margin-left:auto;font-weight:700;font-variant-numeric:tabular-nums}.lg .p{color:var(--muted);min-width:46px;text-align:right}
+.sw-c1{background:var(--c1)}.sw-c2{background:var(--c2)}.sw-c3{background:var(--c3)}.sw-c4{background:var(--c4)}.sw-c5{background:var(--c5)}.sw-c6{background:var(--c6)}
+.fl-c1{fill:var(--c1)}.fl-c2{fill:var(--c2)}.fl-c3{fill:var(--c3)}.fl-c4{fill:var(--c4)}.fl-c5{fill:var(--c5)}.fl-c6{fill:var(--c6)}
+.sk-c1{stroke:var(--c1)}.sk-c2{stroke:var(--c2)}.sk-c3{stroke:var(--c3)}.sk-c4{stroke:var(--c4)}.sk-c5{stroke:var(--c5)}.sk-c6{stroke:var(--c6)}
+.ex-tbl th,.ex-tbl td{padding:7px 6px;font-size:13px}
+.sdot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;background:var(--ok);vertical-align:middle}
+.sdot.wait{background:var(--wait)}.sdot.bad{background:var(--bad)}
+.chart .t-area{fill:var(--brand-soft)}.chart .t-line{stroke:var(--c1);fill:none;stroke-width:2.5}
+.chart .t-pt{fill:var(--c3);stroke:var(--surface);stroke-width:1.5}.chart .t-avg{stroke:var(--c5);stroke-dasharray:5 4;stroke-width:1.5}
+.chart .t-badge{fill:var(--ok)}.chart .t-badge-tx{fill:var(--on-ok);font-size:12px;font-weight:700}.chart .t-avg-tx{fill:var(--accent);font-size:11px;font-weight:600}
+.hr{margin:4px 0 11px}.hrl{display:flex;justify-content:space-between;gap:8px;font-size:13px}
+.hr .trk{height:8px;background:var(--track);border-radius:4px;margin-top:5px;overflow:hidden}
+.hr .fill{height:100%;background:var(--c1);border-radius:4px}
+.f-ok{background:var(--ok)!important}.f-wait{background:var(--wait)!important}.f-bad{background:var(--bad)!important}
+#exAlerts{max-height:330px;overflow:auto}
+.alert{border:1px solid;border-radius:10px;padding:9px 12px;margin-top:9px;font-size:13px}
+.alert.ok{border-color:var(--ok);background:var(--ok-bg);color:var(--ok)}
+.alert.wait{border-color:var(--wait);background:var(--wait-bg);color:var(--wait)}
+.alert.bad{border-color:var(--bad);background:var(--bad-bg);color:var(--bad)}
+.alert .t{font-weight:700}.alert .d{color:var(--ink);margin-top:3px;font-size:12.5px;word-break:break-word}
+.ex-strip{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);margin-bottom:6px;overflow:hidden}
+.sc{display:flex;gap:12px;align-items:center;padding:14px 16px;border-right:1px solid var(--line);min-width:0}
+.sc:last-child{border-right:0}
+.sc .ico{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:2px solid var(--c1);color:var(--c1);font-weight:700;flex:0 0 40px;font-size:14px}
+.sc .ico.wait{border-color:var(--wait);color:var(--wait)}.sc .ico.acc{border-color:var(--accent);color:var(--accent)}
+.sc .l{font-size:12px;color:var(--muted)}.sc .v{font-size:17px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sc .s{font-size:12px;color:var(--accent);overflow:hidden;text-overflow:ellipsis}
+.ex-foot{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);padding:6px 2px;flex-wrap:wrap;gap:6px}
+@media (max-width:1500px){.ex-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:1280px){.ex-row.r3,.ex-row.r3b{grid-template-columns:1fr 1fr}.ex-strip{grid-template-columns:repeat(3,minmax(0,1fr))}.sc:nth-child(3n){border-right:0}.sc{border-bottom:1px solid var(--line)}}
+@media (max-width:760px){.ex-kpis{grid-template-columns:1fr 1fr}.ex-row.r3,.ex-row.r3b,.ex-row.r2{grid-template-columns:1fr}.ex-strip{grid-template-columns:1fr 1fr}.sc:nth-child(3n){border-right:1px solid var(--line)}.sc:nth-child(2n){border-right:0}.xk{flex-direction:column;align-items:flex-start}.ex-filters{width:100%}.ex-filters input,.ex-filters select{min-width:0;flex:1 1 140px}.seg{width:100%}.seg button{flex:1}}
 .chg{font-size:12px;color:var(--muted)}
 .chg b{color:var(--ink);font-weight:600}
 .chg del{color:var(--bad)}.chg ins{color:var(--ok);text-decoration:none}
@@ -177,7 +247,7 @@ html[data-theme="dark"] .kpi .v.bad{color:var(--bad)}
 <body>
 <header class="topbar">
   <button class="icon-btn" id="btnMenu" title="พับ / ขยายเมนู" aria-label="พับ / ขยายเมนู">☰</button>
-  <div class="brand"><span class="logo">OKJ</span><span class="ttl">Job Daily Manager</span></div>
+  <div class="brand"><span class="logo">OKJ</span><span class="ttl">Ohkajhu · Job Daily Manager</span></div>
   <div class="top-right">
     <span class="pill" id="netStatus" title="แอปทำงานได้แม้ไม่มีอินเทอร์เน็ต"><span class="dot"></span><span>ออนไลน์</span></span>
     <button class="pill" id="btnUser" title="เปลี่ยนชื่อผู้ใช้งาน">👤 <span class="uname" id="userName">-</span></button>
@@ -191,7 +261,7 @@ html[data-theme="dark"] .kpi .v.bad{color:var(--bad)}
       <button data-view="report"><span class="ic">📋</span><span class="lbl">รายงานประจำวัน</span></button>
       <button data-view="waste"><span class="ic">🥬</span><span class="lbl">บันทึกของเสีย</span></button>
       <button data-view="history"><span class="ic">📚</span><span class="lbl">ประวัติรายงาน</span></button>
-      <button data-view="dash"><span class="ic">📊</span><span class="lbl">สรุปภาพรวม</span></button>
+      <button data-view="dash"><span class="ic">📊</span><span class="lbl">Dashboard ผู้บริหาร</span></button>
       <button data-view="ai"><span class="ic">🤖</span><span class="lbl">สรุปค่าใช้จ่าย AI</span></button>
       <button data-view="audit"><span class="ic">🕘</span><span class="lbl">ประวัติการแก้ไข</span></button>
       <button data-view="trash"><span class="ic">🗑️</span><span class="lbl">ถังขยะ</span><span class="badge" id="trashBadge" hidden></span></button>
@@ -269,18 +339,38 @@ html[data-theme="dark"] .kpi .v.bad{color:var(--bad)}
       <div class="card"><div class="tbl-wrap"><table id="histTable"></table></div></div>
     </section>
 
-    <!-- สรุปภาพรวม -->
+    <!-- Dashboard ผู้บริหาร -->
     <section class="view" id="view-dash">
-      <h1 class="page-title">📊 สรุปภาพรวม</h1>
-      <div class="card"><div class="grid">
-        <label class="f">ตั้งแต่วันที่<input type="date" id="dFrom" data-remember></label>
-        <label class="f">ถึงวันที่<input type="date" id="dTo" data-remember></label>
-        <label class="f">สาขา<select id="dBranch" data-remember></select></label>
-      </div></div>
-      <div class="kpis" id="kpis"></div>
-      <div class="card"><h2>ยอดขายรายวัน (บาท)</h2><svg class="chart" id="chart"></svg></div>
-      <div class="card"><h2>ยอดขายแยกช่องทาง</h2><div class="tbl-wrap"><table id="chanTable"></table></div></div>
-      <div class="card"><h2>ของเสียที่เกิดบ่อย</h2><div class="tbl-wrap"><table id="topWaste"></table></div></div>
+      <div class="ex-head">
+        <div>
+          <h1 class="page-title" style="margin:0">📊 Dashboard ผู้บริหาร <small>Ohkajhu · ภาพรวมทุกสาขา</small></h1>
+          <div class="hint" id="exSub"></div>
+        </div>
+        <div class="ex-filters">
+          <div class="seg" id="exQuick"><button data-q="today">วันนี้</button><button data-q="7">7 วัน</button><button data-q="month">เดือนนี้</button><button data-q="30">30 วัน</button></div>
+          <input type="date" id="dFrom" data-remember aria-label="ตั้งแต่วันที่">
+          <input type="date" id="dTo" data-remember aria-label="ถึงวันที่">
+          <select id="dBranch" data-remember aria-label="สาขา"></select>
+        </div>
+      </div>
+      <div class="ex-kpis" id="exKpis"></div>
+      <div class="ex-row r3">
+        <div class="panel"><div class="ph"><span>ยอดขายรายสาขา</span><span class="pr" id="exBranchNote"></span></div><div id="exBranchBars"></div></div>
+        <div class="panel"><div class="ph"><span>สัดส่วนช่องทางขาย</span><span class="pr" id="exChanNote"></span></div><div class="donut-wrap"><svg id="exDonut" viewBox="0 0 160 160"></svg><div id="exChanLegend" class="legend"></div></div></div>
+        <div class="panel"><div class="ph"><span>ยอดขายรายวัน แยกช่องทาง</span><span class="pr" id="exDayNote"></span></div><svg id="exStack" class="chart"></svg><div class="hint" id="exStackFoot"></div></div>
+      </div>
+      <div class="ex-row r3b">
+        <div class="panel"><div class="ph"><span>ตารางสาขา</span><span class="pr">เรียงตามยอดขาย</span></div><div class="tbl-wrap"><table class="ex-tbl" id="exBranchTbl"></table></div>
+          <div class="hint" style="margin-top:8px"><span class="sdot"></span>ปกติ &nbsp; <span class="sdot wait"></span>มี Complain &nbsp; <span class="sdot bad"></span>เกินเกณฑ์ / SLA วิกฤต</div></div>
+        <div class="panel"><div class="ph"><span>แนวโน้มยอดขายรวม</span><span class="pr" id="exTrendNote"></span></div><svg id="exTrend" class="chart"></svg></div>
+        <div class="panel"><div class="ph"><span>สุขภาพธุรกิจ & แจ้งเตือน</span></div><div id="exHealth"></div><div id="exAlerts"></div></div>
+      </div>
+      <div class="ex-row r2">
+        <div class="panel"><div class="ph"><span>ของเสียที่เกิดบ่อย</span><span class="pr" id="exWasteNote"></span></div><div id="exWaste"></div></div>
+        <div class="panel"><div class="ph"><span>Complain แยกฝ่าย</span><span class="pr" id="exCmpNote"></span></div><div id="exCmp"></div></div>
+      </div>
+      <div class="ex-strip" id="exStrip"></div>
+      <div class="ex-foot"><span>Ohkajhu Job Daily Manager v<span id="exVer"></span> · Dashboard ผู้บริหาร</span><span id="exAsOf"></span></div>
     </section>
 
     <!-- สรุปค่าใช้จ่าย AI -->
@@ -350,6 +440,7 @@ html[data-theme="dark"] .kpi .v.bad{color:var(--bad)}
           <label class="f">เตือน %COG เมื่อเกิน<input type="number" step="any" min="0" id="setCogMax"></label>
           <label class="f">Over SLA % วิกฤตเมื่อเกิน<input type="number" step="any" min="0" id="setSlaMax"></label>
           <label class="f">อัตราแลกเปลี่ยน USD เริ่มต้น<input type="number" step="any" min="0" id="setRate"></label>
+          <label class="f">เป้ายอดขาย ต่อสาขา ต่อวัน (บาท · 0 = ไม่ตั้ง)<input type="number" step="any" min="0" id="setTarget"></label>
           <label class="f full">รายชื่อสาขา (คั่นด้วย , หรือขึ้นบรรทัดใหม่) — ใช้เป็นตัวเลือก<textarea id="setBranches" placeholder="S01, S02, S03"></textarea></label>
         </div>
         <div class="bar" style="margin-top:12px"><button class="btn primary" id="btnSaveSet">💾 บันทึกการตั้งค่า</button></div>
@@ -384,8 +475,14 @@ html[data-theme="dark"] .kpi .v.bad{color:var(--bad)}
 
 <script>
 /* ======================= เวอร์ชัน / บันทึกการอัปเดต ======================= */
-const APP_VERSION='2.0.0';
+const APP_VERSION='2.1.0';
 const CHANGELOG=[
+  {v:'2.1.0', d:'14/12/2569', items:[
+    'ปรับโทนสีทั้งแอปตามแบรนด์ Ohkajhu (เขียวป่า · ครีม · น้ำตาล · เขียวมะนาว)',
+    'เปลี่ยน “สรุปภาพรวม” เป็น Dashboard ผู้บริหาร: KPI วงแหวน, ยอดขายรายสาขา, สัดส่วนช่องทาง, ยอดขายรายวัน, แนวโน้ม, ตารางสาขา, แจ้งเตือน',
+    'แจ้งเตือนสาขาที่ยังไม่ส่งรายงานวันนี้ / %ค่าแรง-%COG เกินเกณฑ์ / KDS วิกฤต / ขอความช่วยเหลือ / แจ้งซ่อม',
+    'ตั้งเป้ายอดขายต่อสาขาต่อวันได้ที่หน้าตั้งค่า',
+  ]},
   {v:'2.0.0', d:'14/12/2569', items:[
     'เพิ่มโหมดมืด (ปุ่มมุมขวาบน) — เริ่มต้นตามการตั้งค่าเครื่อง และจำค่าที่เลือก',
     'เมนูด้านซ้ายพับเก็บได้ (ปุ่ม ☰)',
@@ -452,7 +549,7 @@ let PREFS=readLS(PKEY)||{};
 function normalize(d){
   d=(d&&typeof d==='object')?d:{};
   d.reports=d.reports||{}; d.ai=d.ai||[]; d.trash=d.trash||[]; d.audit=d.audit||[];
-  d.settings=Object.assign({branch:'',area:'',manager:'',laborMax:25,cogMax:35,slaMax:5,usdRate:35,branches:[]},d.settings||{});
+  d.settings=Object.assign({branch:'',area:'',manager:'',laborMax:25,cogMax:35,slaMax:5,usdRate:35,salesTarget:0,branches:[]},d.settings||{});
   Object.values(d.reports).forEach(r=>{r.waste=(r.waste||[]).map(w=>w.id?w:{...w,id:uid()})});
   return d;
 }
@@ -766,24 +863,155 @@ async function historyAction(act,key,btn){
   });
 }
 
-/* ======================= สรุปภาพรวม ======================= */
+/* ======================= Dashboard ผู้บริหาร ======================= */
+const CH=[['s_dine','Dine-in','c1'],['s_take','Take-away','c2'],['s_grab','Grabfood','c3'],['s_lineman','Line man','c4'],['s_other','Other Partner','c5']];
+const EMPTY='<div class="empty">ไม่มีข้อมูลในช่วงที่เลือก</div>';
+const pctLbl=v=>isFinite(v)?fmt(v,v>=100?0:1)+'%':'-';
+const dm=iso=>thDate(iso).split('/').slice(0,2).join('/');
+function ring(pct,cls,label){const r=25,c=2*Math.PI*r,p=Math.max(0,Math.min(100,isFinite(pct)?pct:0));
+  return `<svg class="ring ${cls||''}" viewBox="0 0 62 62"><circle class="trk" cx="31" cy="31" r="${r}" fill="none" stroke-width="7"/><circle class="val" cx="31" cy="31" r="${r}" fill="none" stroke-width="7" stroke-linecap="round" stroke-dasharray="${(c*p/100).toFixed(2)} ${c.toFixed(2)}" transform="rotate(-90 31 31)"/><text x="31" y="35.5" text-anchor="middle">${label}</text></svg>`}
+function hbar(label,val,max,right,cls){const w=max?Math.max(1.5,val/max*100):0;
+  return `<div class="hb"><span class="hl" title="${esc(label)}">${esc(label)}</span><div class="trk"><div class="fill ${cls||''}" style="width:${w}%"></div></div><span class="r">${right}</span></div>`}
+function setQuick(q){const t=todayISO();let f=t;if(q==='7')f=shiftDate(t,-6);else if(q==='30')f=shiftDate(t,-29);else if(q==='month')f=t.slice(0,8)+'01';
+  $('dFrom').value=f;$('dTo').value=t;PREFS.f=PREFS.f||{};PREFS.f.dFrom=f;PREFS.f.dTo=t;savePrefs();renderDash()}
+
 function renderDash(){
-  const rows=filtered($('dFrom').value,$('dTo').value,$('dBranch').value),st=DB.settings;
-  let S=0,B=0,L=0,C=0,CP=0,W=0,WV=0,G=0,SD=0,BD=0;const ch={s_dine:0,s_take:0,s_grab:0,s_lineman:0,s_other:0},byDate={},wc={};
-  rows.forEach(r=>{const c=calc(r);S+=c.s_total;B+=c.b_total;L+=c.l_total;C+=num(r.cog);CP+=c.c_total;G+=num(r.guests);SD+=num(r.s_dine);BD+=num(r.b_dine);
-    Object.keys(ch).forEach(k=>ch[k]+=num(r[k]));byDate[r.date]=(byDate[r.date]||0)+c.s_total;
-    (r.waste||[]).forEach(w=>{W++;WV+=num(w.value);const k=(w.item||'').trim();wc[k]=wc[k]||{n:0,v:0,cat:w.cat,causes:new Set()};wc[k].n++;wc[k].v+=num(w.value);if(w.cause)wc[k].causes.add(w.cause)})});
-  const lp=S?L/S*100:NaN,cp=S?C/S*100:NaN,k=(l,v,bad)=>`<div class="kpi"><div class="l">${l}</div><div class="v ${bad?'bad':''}">${v}</div></div>`;
-  $('kpis').innerHTML=k('จำนวนรายงาน',fmt(rows.length))+k('ยอดขายรวม (บาท)',fmt(S))+k('จำนวนบิลรวม',fmt(B))+k('Per bill Dine-in',BD?fmt(SD/BD,2):'-')+k('Per head Dine-in',G?fmt(SD/G,2):'-')+
-    k('%ค่าแรง',isFinite(lp)?fmt(lp,2)+'%':'-',lp>num(st.laborMax))+k('%COG',isFinite(cp)?fmt(cp,2)+'%':'-',cp>num(st.cogMax))+k('Complain รวม',fmt(CP),CP>0)+k('รายการของเสีย',fmt(W))+k('มูลค่าของเสีย (บาท)',fmt(WV,2));
-  const names={s_dine:'Dine-in',s_take:'Take-away',s_grab:'Grabfood',s_lineman:'Line man',s_other:'Other Partner'};
-  $('chanTable').innerHTML=`<tr><th>ช่องทาง</th><th class="n">ยอดขาย</th><th class="n">สัดส่วน</th><th style="width:40%"></th></tr>`+
-    Object.entries(ch).map(([kk,v])=>`<tr><td>${names[kk]}</td><td class="n">${fmt(v,2)}</td><td class="n">${S?fmt(v/S*100,1)+'%':'-'}</td><td><div class="meter" style="width:${S?v/S*100:0}%"></div></td></tr>`).join('');
-  const tw=Object.entries(wc).sort((a,b)=>b[1].n-a[1].n).slice(0,10);
-  $('topWaste').innerHTML=tw.length?`<tr><th>รายการ</th><th>ประเภท</th><th class="n">จำนวนครั้ง</th><th class="n">มูลค่ารวม</th><th>สาเหตุที่พบ</th></tr>`+
-    tw.map(([n,o])=>`<tr><td>${esc(n)}</td><td>${esc(o.cat)}</td><td class="n">${o.n}</td><td class="n">${o.v?fmt(o.v,2):'-'}</td><td>${esc([...o.causes].join(', '))}</td></tr>`).join(''):'<tr><td class="empty">ไม่มีข้อมูลของเสีย</td></tr>';
-  drawBars($('chart'),Object.entries(byDate).sort((a,b)=>a[0].localeCompare(b[0])).map(([d,v])=>[thDate(d).split('/').slice(0,2).join('/'),v,thDate(d)]));
+  const from=$('dFrom').value,to=$('dTo').value,br=$('dBranch').value,rows=filtered(from,to,br),st=DB.settings,lim={l:num(st.laborMax),c:num(st.cogMax)};
+  const t=todayISO(),qmap={today:[t,t],'7':[shiftDate(t,-6),t],month:[t.slice(0,8)+'01',t],'30':[shiftDate(t,-29),t]};
+  document.querySelectorAll('#exQuick button').forEach(b=>{const[a,z]=qmap[b.dataset.q];b.classList.toggle('on',a===from&&z===to)});
+  let S=0,B=0,L=0,C=0,CP=0,W=0,WV=0,G=0,SD=0,BD=0,ST=0,BT=0,VC=0,VA=0,ON=0,ONn=0,zeroC=0;
+  const ch={},byDate={},byBr={},wc={},cmp={Service:0,Bar:0,Kitchen:0,Other:0},al={labor:[],cog:[],sla:[],stock:[],support:[],repair:[]};
+  CH.forEach(([k])=>ch[k]=0);
+  rows.forEach(r=>{const c=calc(r),tag=`${r.branch} ${dm(r.date)}`;
+    S+=c.s_total;B+=c.b_total;L+=c.l_total;C+=num(r.cog);CP+=c.c_total;G+=num(r.guests);SD+=num(r.s_dine);BD+=num(r.b_dine);ST+=num(r.s_take);BT+=num(r.b_take);VC+=num(r.void_cnt);VA+=num(r.void_amt);
+    if(!c.c_total)zeroC++;
+    if(r.kds_ontime!==''&&r.kds_ontime!=null){ON+=num(r.kds_ontime);ONn++}
+    cmp.Service+=num(r.c_service);cmp.Bar+=num(r.c_bar);cmp.Kitchen+=num(r.c_kitchen);cmp.Other+=num(r.c_other);
+    const d=byDate[r.date]=byDate[r.date]||{t:0};CH.forEach(([k])=>{ch[k]+=num(r[k]);d[k]=(d[k]||0)+num(r[k])});d.t+=c.s_total;
+    const b=byBr[r.branch]=byBr[r.branch]||{s:0,l:0,cog:0,cp:0,w:0,wv:0,n:0,sla:0};b.s+=c.s_total;b.l+=c.l_total;b.cog+=num(r.cog);b.cp+=c.c_total;b.n++;if(c.sla_bad)b.sla++;
+    if(c.l_pct>lim.l)al.labor.push(`${tag} (${fmt(c.l_pct,1)}%)`);
+    if(c.cog_pct>lim.c)al.cog.push(`${tag} (${fmt(c.cog_pct,1)}%)`);
+    if(c.sla_bad)al.sla.push(`${tag} (Over SLA ${fmt(num(r.kds_over),1)}%)`);
+    if(r.out_stock||r.menu_closed)al.stock.push(`${tag}: ${[r.out_stock,r.menu_closed].filter(Boolean).join(' / ')}`);
+    if(r.support)al.support.push(`${tag}: ${r.support}`);
+    if(r.repair)al.repair.push(`${tag}: ${r.repair}`);
+    (r.waste||[]).forEach(w=>{W++;WV+=num(w.value);b.w++;b.wv+=num(w.value);const k=(w.item||'').trim();wc[k]=wc[k]||{n:0,v:0};wc[k].n++;wc[k].v+=num(w.value)})});
+  const lp=S?L/S*100:NaN,cp=S?C/S*100:NaN,on=ONn?ON/ONn:NaN,target=num(st.salesTarget)*rows.length,tp=target?S/target*100:NaN;
+  const brs=Object.entries(byBr).sort((a,b)=>b[1].s-a[1].s),dates=Object.keys(byDate).sort();
+
+  $('exSub').textContent=`${from?thDate(from):'เริ่มต้น'} – ${to?thDate(to):'ล่าสุด'} • ${br||'ทุกสาขา'} • ${fmt(rows.length)} รายงาน • ${brs.length} สาขา`;
+  $('exVer').textContent=APP_VERSION;$('exAsOf').textContent='ข้อมูล ณ '+thDT(Date.now());
+
+  /* --- KPI 6 ช่อง --- */
+  const xk=(rg,l,v,s)=>`<div class="xk">${rg}<div style="min-width:0"><div class="l">${l}</div><div class="v">${v}</div><div class="s">${s}</div></div></div>`;
+  const lc=isFinite(lp)?(lp>lim.l?'bad':'ok'):'',cc=isFinite(cp)?(cp>lim.c?'bad':'ok'):'',oc=isFinite(on)?(on>=90?'ok':on>=80?'wait':'bad'):'';
+  $('exKpis').innerHTML=
+    xk(ring(tp,isFinite(tp)?(tp>=100?'ok':'wait'):'',isFinite(tp)?pctLbl(tp):'฿'),'ยอดขายรวม (บาท)',fmt(S),
+      target?`<span class="${tp>=100?'txt-ok':'txt-wait'}">เป้า ${fmt(target)} · ${tp>=100?'ถึงเป้า':'ต่ำกว่าเป้า'}</span>`:'<span class="hint">ตั้งเป้ายอดขายได้ที่หน้าตั้งค่า</span>')+
+    xk(ring(B?BD/B*100:NaN,'',B?pctLbl(BD/B*100):'-'),'จำนวนบิล',fmt(B),`<span class="hint">Dine-in ${fmt(BD)} บิล · Per bill ${BD?fmt(SD/BD):'-'}</span>`)+
+    xk(ring(isFinite(lp)?lp/lim.l*100:NaN,lc,pctLbl(lp)),'%ค่าแรง',`฿${fmt(L)}`,`<span class="${lc?'txt-'+lc:'hint'}">เกณฑ์ ≤ ${fmt(lim.l,1)}%${al.labor.length?` · เกิน ${al.labor.length} ครั้ง`:''}</span>`)+
+    xk(ring(isFinite(cp)?cp/lim.c*100:NaN,cc,pctLbl(cp)),'%COG',`฿${fmt(C)}`,`<span class="${cc?'txt-'+cc:'hint'}">เกณฑ์ ≤ ${fmt(lim.c,1)}%${al.cog.length?` · เกิน ${al.cog.length} ครั้ง`:''}</span>`)+
+    xk(ring(on,oc,pctLbl(on)),'KDS Ontime เฉลี่ย',al.sla.length?`<span class="txt-bad">${al.sla.length} วิกฤต</span>`:(ONn?'<span class="txt-ok">ปกติ</span>':'-'),`<span class="hint">Over SLA เกิน ${fmt(num(st.slaMax),1)}% = วิกฤต</span>`)+
+    xk(ring(rows.length?zeroC/rows.length*100:NaN,rows.length?(CP?'wait':'ok'):'',rows.length?pctLbl(zeroC/rows.length*100):'-'),'Complain (ครั้ง)',fmt(CP),`<span class="hint">วงแหวน = วันที่ไม่มี Complain · ${B?fmt(CP/B*1000,1):'-'} / 1,000 บิล</span>`);
+
+  /* --- ยอดขายรายสาขา --- */
+  const maxB=brs.length?brs[0][1].s:0,tgt1=num(st.salesTarget);
+  $('exBranchBars').innerHTML=brs.length?brs.slice(0,10).map(([b,o])=>{const tg=tgt1*o.n,below=tg&&o.s<tg;
+    return hbar(b,o.s,maxB,`${fmt(o.s)} <span class="${tg?(below?'txt-wait':'txt-ok'):'hint'}">${tg?(below?'ต่ำกว่าเป้า':'ถึงเป้า'):pctLbl(S?o.s/S*100:NaN)}</span>`,below?'bad':'')}).join(''):EMPTY;
+  $('exBranchNote').textContent=brs.length>10?`แสดง 10 จาก ${brs.length} สาขา`:`${brs.length} สาขา`;
+
+  /* --- โดนัทช่องทาง --- */
+  const parts=CH.map(([k,l,c])=>({l,c,v:ch[k]})),top=[...parts].sort((a,b)=>b.v-a.v)[0];
+  donut($('exDonut'),parts,S?pctLbl(top.v/S*100):'-',S?top.l:'ไม่มีข้อมูล');
+  $('exChanLegend').innerHTML=parts.map(p=>`<div class="lg"><span class="sw sw-${p.c}"></span><span>${p.l}</span><span class="v">${fmt(p.v)}</span><span class="p">${pctLbl(S?p.v/S*100:NaN)}</span></div>`).join('');
+  $('exChanNote').textContent=`Delivery ${pctLbl(S?(ch.s_grab+ch.s_lineman+ch.s_other)/S*100:NaN)}`;
+
+  /* --- ยอดขายรายวันแยกช่องทาง --- */
+  const best=dates.length?dates.reduce((a,d)=>byDate[d].t>byDate[a].t?d:a,dates[0]):null;
+  drawStack($('exStack'),dates,byDate);
+  $('exDayNote').textContent=best?`ขายดีสุด ${dm(best)} · ฿${fmt(byDate[best].t)}`:'';
+  $('exStackFoot').textContent=dates.length?`เฉลี่ย ฿${fmt(S/dates.length)} ต่อวัน (${dates.length} วัน)`:'';
+
+  /* --- ตารางสาขา --- */
+  $('exBranchTbl').innerHTML=brs.length?`<tr><th>สาขา</th><th class="n">ยอดขาย</th><th class="n">%ค่าแรง</th><th class="n">%COG</th><th class="n">Complain</th><th class="n">ของเสีย</th></tr>`+
+    brs.map(([b,o])=>{const l=o.s?o.l/o.s*100:NaN,g=o.s?o.cog/o.s*100:NaN,bad=l>lim.l||g>lim.c||o.sla>0,wait=!bad&&o.cp>0;
+      return `<tr><td style="white-space:nowrap"><span class="sdot ${bad?'bad':wait?'wait':''}"></span>${esc(b)}</td><td class="n">${fmt(o.s)}</td><td class="n ${l>lim.l?'txt-bad':''}">${pctLbl(l)}</td><td class="n ${g>lim.c?'txt-bad':''}">${pctLbl(g)}</td><td class="n ${o.cp?'txt-wait':''}">${o.cp}</td><td class="n">${o.w}${o.wv?`<br><span class="hint">฿${fmt(o.wv)}</span>`:''}</td></tr>`}).join(''):`<tr><td>${EMPTY}</td></tr>`;
+
+  /* --- แนวโน้ม --- */
+  drawTrend($('exTrend'),dates.map(d=>[dm(d),byDate[d].t,thDate(d)]));
+  if(dates.length>1){const a=byDate[dates[0]].t,z=byDate[dates[dates.length-1]].t,chg=a?(z-a)/a*100:NaN;$('exTrendNote').innerHTML=isFinite(chg)?`<span class="${chg>=0?'txt-ok':'txt-bad'}">${chg>=0?'▲':'▼'} ${fmt(Math.abs(chg),1)}%</span> วันแรก→วันล่าสุด`:''}else $('exTrendNote').textContent='';
+
+  /* --- สุขภาพธุรกิจ --- */
+  const hrow=(l,w,cls,txt)=>`<div class="hr"><div class="hrl"><span>${l}</span><span class="txt-${cls||'ok'}">${txt}</span></div><div class="trk"><div class="fill ${cls?'f-'+cls:''}" style="width:${Math.max(0,Math.min(100,isFinite(w)?w:0))}%"></div></div></div>`;
+  $('exHealth').innerHTML=
+    (target?hrow('ความคืบหน้าเป้ายอดขาย',tp,tp>=100?'ok':'wait',pctLbl(tp)):'')+
+    hrow(`%ค่าแรง (เกณฑ์ ${fmt(lim.l,1)}%)`,isFinite(lp)?lp/lim.l*100:0,lc,pctLbl(lp))+
+    hrow(`%COG (เกณฑ์ ${fmt(lim.c,1)}%)`,isFinite(cp)?cp/lim.c*100:0,cc,pctLbl(cp))+
+    hrow('KDS Ontime เฉลี่ย',on,oc,pctLbl(on));
+
+  /* --- แจ้งเตือน --- */
+  const lst=a=>a.slice(0,3).map(esc).join('<br>')+(a.length>3?`<br>…และอีก ${a.length-3}`:'');
+  const out=[];
+  if(from<=t&&(!to||to>=t)){const list=(br?[br]:(st.branches.length?st.branches:knownBranches())).filter(b=>!DB.reports[rkey(t,b)]);
+    if(list.length) out.push(['wait',`📝 ยังไม่ส่งรายงานวันนี้ (${list.length} สาขา)`,esc(list.join(', '))])}
+  if(al.labor.length) out.push(['bad',`⛔ %ค่าแรงเกินเกณฑ์ (${al.labor.length})`,lst(al.labor)]);
+  if(al.cog.length) out.push(['bad',`⛔ %COG เกินเกณฑ์ (${al.cog.length})`,lst(al.cog)]);
+  if(al.sla.length) out.push(['bad',`⛔ KDS วิกฤต (${al.sla.length})`,lst(al.sla)]);
+  if(al.support.length) out.push(['wait',`🙋 สาขาขอความช่วยเหลือ (${al.support.length})`,lst(al.support)]);
+  if(al.repair.length) out.push(['wait',`🔧 แจ้งซ่อม (${al.repair.length})`,lst(al.repair)]);
+  if(al.stock.length) out.push(['wait',`🥬 วัตถุดิบหมด / ปิดเมนู (${al.stock.length})`,lst(al.stock)]);
+  if(!out.length) out.push(['ok','✅ ทุกสาขาอยู่ในเกณฑ์',rows.length?'ไม่พบประเด็นที่ต้องติดตาม':'ยังไม่มีรายงานในช่วงที่เลือก']);
+  $('exAlerts').innerHTML=out.map(([c,ti,d])=>`<div class="alert ${c}"><div class="t">${ti}</div><div class="d">${d}</div></div>`).join('');
+
+  /* --- ของเสีย & Complain --- */
+  const tw=Object.entries(wc).sort((a,b)=>b[1].n-a[1].n||b[1].v-a[1].v).slice(0,6),mw=tw.length?tw[0][1].n:0;
+  $('exWaste').innerHTML=tw.length?tw.map(([n,o])=>hbar(n,o.n,mw,`${o.n} ครั้ง${o.v?` <span class="hint">฿${fmt(o.v)}</span>`:''}`,'bad')).join(''):EMPTY;
+  $('exWasteNote').textContent=W?`${fmt(W)} รายการ · ฿${fmt(WV)}`:'';
+  const ce=Object.entries(cmp),mc=Math.max(...ce.map(e=>e[1]));
+  $('exCmp').innerHTML=CP?ce.map(([n,v])=>hbar(n,v,mc,`${v} ครั้ง <span class="hint">${pctLbl(v/CP*100)}</span>`,v?'bad':'')).join(''):'<div class="alert ok"><div class="t">✅ ไม่มี Complain ในช่วงที่เลือก</div></div>';
+  $('exCmpNote').textContent=CP?`รวม ${fmt(CP)} ครั้ง`:'';
+
+  /* --- แถบสรุปล่าง --- */
+  const topW=tw[0],mon=t.slice(0,7),aiM=DB.ai.filter(a=>(a.date||'').startsWith(mon)).reduce((s,a)=>s+aiTHB(a),0);
+  const sc=(ico,l,v,s,cls)=>`<div class="sc"><div class="ico ${cls||''}">${ico}</div><div style="min-width:0"><div class="l">${l}</div><div class="v">${v}</div><div class="s">${s}</div></div></div>`;
+  $('exStrip').innerHTML=
+    sc('★','สาขายอดขายสูงสุด',brs.length?esc(brs[0][0]):'-',brs.length?'฿'+fmt(brs[0][1].s):'&nbsp;')+
+    sc('↑','วันขายดีที่สุด',best?thDate(best):'-',best?'฿'+fmt(byDate[best].t):'&nbsp;')+
+    sc('฿','Per head Dine-in',G?fmt(SD/G):'-',`Per bill Take-away ${BT?fmt(ST/BT):'-'}`,'acc')+
+    sc('!','ของเสีย',`${fmt(W)} รายการ`,`฿${fmt(WV)}${topW?' · '+esc(topW[0]):''}`,W?'wait':'')+
+    sc('V','Void Bill',`${fmt(VC)} บิล`,`฿${fmt(VA)}`,VC?'wait':'')+
+    sc('AI','ค่าใช้จ่าย AI เดือนนี้','฿'+fmt(aiM),`${TH_MONTH[+mon.slice(5)-1]} ${+mon.slice(0,4)+543}`,'acc');
 }
+function donut(svg,parts,center,sub){
+  const r=58,c=2*Math.PI*r,tot=parts.reduce((a,p)=>a+p.v,0);let off=0,g=`<circle class="trk-c" cx="80" cy="80" r="${r}" fill="none" stroke-width="20"/>`;
+  if(tot)parts.forEach(p=>{const len=c*p.v/tot;if(len>0){g+=`<circle class="sk-${p.c}" cx="80" cy="80" r="${r}" fill="none" stroke-width="20" stroke-dasharray="${Math.max(len-(parts.filter(x=>x.v).length>1?2:0),.1).toFixed(2)} ${c.toFixed(2)}" stroke-dashoffset="${(-off).toFixed(2)}" transform="rotate(-90 80 80)"><title>${esc(p.l)}: ${fmt(p.v)} บาท</title></circle>`;off+=len}});
+  svg.innerHTML=g+`<text class="dc1" x="80" y="82" text-anchor="middle">${center}</text><text class="dc2" x="80" y="102" text-anchor="middle">${esc(sub)}</text>`;
+}
+function drawStack(svg,dates,byDate){
+  const W=svg.clientWidth||600,H=230,pl=54,pb=26,pt=10;svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  if(!dates.length){svg.innerHTML=`<text class="tx" x="${W/2}" y="${H/2}" text-anchor="middle">ไม่มีข้อมูล</text>`;return}
+  const max=Math.max(...dates.map(d=>byDate[d].t))||1,bw=(W-pl-6)/dates.length,rw=Math.min(bw*.68,34),step=Math.ceil(dates.length/10);let g='';
+  for(let i=0;i<=4;i++){const y=pt+(H-pt-pb)*(1-i/4);g+=`<line class="gl" x1="${pl}" x2="${W-4}" y1="${y}" y2="${y}"/><text class="tx" x="${pl-6}" y="${y+4}" text-anchor="end">${fmtK(max*i/4)}</text>`}
+  dates.forEach((d,i)=>{let y=H-pb;const x=pl+i*bw+(bw-rw)/2;
+    CH.forEach(([k,l,c])=>{const v=byDate[d][k]||0,h=(H-pt-pb)*v/max;if(h>0){y-=h;g+=`<rect class="fl-${c}" x="${x}" y="${y}" width="${rw}" height="${h}"><title>${thDate(d)} ${l}: ${fmt(v)} บาท</title></rect>`}});
+    if(i%step===0)g+=`<text class="tx" x="${x+rw/2}" y="${H-8}" text-anchor="middle">${dm(d)}</text>`});
+  svg.innerHTML=g;
+}
+function drawTrend(svg,pts){
+  const W=svg.clientWidth||600,H=230,pl=54,pb=26,pt=30,pr=14;svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  if(!pts.length){svg.innerHTML=`<text class="tx" x="${W/2}" y="${H/2}" text-anchor="middle">ไม่มีข้อมูล</text>`;return}
+  const vals=pts.map(p=>p[1]),max=Math.max(...vals)*1.08||1,avg=vals.reduce((a,b)=>a+b,0)/vals.length,n=pts.length;
+  const X=i=>n===1?(pl+W-pr)/2:pl+i*(W-pl-pr)/(n-1),Y=v=>pt+(H-pt-pb)*(1-v/max),step=Math.ceil(n/10);let g='';
+  for(let i=0;i<=4;i++){const y=pt+(H-pt-pb)*(1-i/4);g+=`<line class="gl" x1="${pl}" x2="${W-pr}" y1="${y}" y2="${y}"/><text class="tx" x="${pl-6}" y="${y+4}" text-anchor="end">${fmtK(max*i/4)}</text>`}
+  const line=pts.map((p,i)=>`${i?'L':'M'}${X(i).toFixed(1)},${Y(p[1]).toFixed(1)}`).join(' ');
+  if(n>1)g+=`<path class="t-area" d="${line} L${X(n-1).toFixed(1)},${H-pb} L${X(0).toFixed(1)},${H-pb} Z"/><path class="t-line" d="${line}"/>`;
+  g+=`<line class="t-avg" x1="${pl}" x2="${W-pr}" y1="${Y(avg)}" y2="${Y(avg)}"/><text class="t-avg-tx" x="${W-pr}" y="${Y(avg)-5}" text-anchor="end">เฉลี่ย ${fmtK(avg)}</text>`;
+  pts.forEach((p,i)=>{g+=`<circle class="t-pt" cx="${X(i)}" cy="${Y(p[1])}" r="4"><title>${esc(p[2])}: ${fmt(p[1])} บาท</title></circle>`;if(i%step===0)g+=`<text class="tx" x="${X(i)}" y="${H-8}" text-anchor="middle">${esc(p[0])}</text>`});
+  const mi=vals.indexOf(Math.max(...vals)),lab=`สูงสุด ${fmt(vals[mi])}`,bw=lab.length*7+16,bx=Math.min(Math.max(X(mi)-bw/2,pl),W-pr-bw);
+  g+=`<rect class="t-badge" x="${bx}" y="${Math.max(2,Y(vals[mi])-30)}" width="${bw}" height="22" rx="6"/><text class="t-badge-tx" x="${bx+bw/2}" y="${Math.max(2,Y(vals[mi])-30)+15}" text-anchor="middle">${lab}</text>`;
+  svg.innerHTML=g;
+}
+const fmtK=v=>v>=1e6?fmt(v/1e6,1)+'M':v>=1e3?fmt(v/1e3,v>=1e4?0:1)+'k':fmt(v);
 function drawBars(svg,data){
   const W=svg.clientWidth||800,H=230,pl=64,pb=28,pt=10;svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
   if(!data.length||!data.some(d=>d[1])){svg.innerHTML=`<text class="tx" x="${W/2}" y="${H/2}" text-anchor="middle">ไม่มีข้อมูล</text>`;return}
@@ -900,14 +1128,15 @@ async function trashAction(act,id,btn){
 }
 
 /* ======================= ตั้งค่า ======================= */
-const SET_FIELDS=[['branch','รหัสสาขาเริ่มต้น'],['area','Area เริ่มต้น'],['manager','ผู้จัดการเริ่มต้น'],['laborMax','เตือน %ค่าแรง'],['cogMax','เตือน %COG'],['slaMax','Over SLA วิกฤต'],['usdRate','อัตรา USD'],['branches','รายชื่อสาขา']];
-function loadSettings(){const s=DB.settings;$('setBranch').value=s.branch;$('setArea').value=s.area;$('setManager').value=s.manager;$('setLaborMax').value=s.laborMax;$('setCogMax').value=s.cogMax;$('setSlaMax').value=s.slaMax;$('setRate').value=s.usdRate;$('setBranches').value=s.branches.join(', ');clearErrors($('setForm'))}
+const SET_FIELDS=[['branch','รหัสสาขาเริ่มต้น'],['area','Area เริ่มต้น'],['manager','ผู้จัดการเริ่มต้น'],['laborMax','เตือน %ค่าแรง'],['cogMax','เตือน %COG'],['slaMax','Over SLA วิกฤต'],['usdRate','อัตรา USD'],['salesTarget','เป้ายอดขาย/สาขา/วัน'],['branches','รายชื่อสาขา']];
+function loadSettings(){const s=DB.settings;$('setBranch').value=s.branch;$('setArea').value=s.area;$('setManager').value=s.manager;$('setLaborMax').value=s.laborMax;$('setCogMax').value=s.cogMax;$('setSlaMax').value=s.slaMax;$('setRate').value=s.usdRate;$('setTarget').value=s.salesTarget;$('setBranches').value=s.branches.join(', ');clearErrors($('setForm'))}
 async function saveSettings(btn){
   await locked(btn,'กำลังบันทึก…',async()=>{
     clearErrors($('setForm'));const errs=[];
     [['setLaborMax','เตือน %ค่าแรง',1],['setCogMax','เตือน %COG',1],['setSlaMax','Over SLA',1],['setRate','อัตรา USD',0]].forEach(([id,l,pct])=>{const m=checkNumEl($(id),{label:l,req:1,pct,positive:1});if(m)errs.push([$(id),m])});
+    {const m=checkNumEl($('setTarget'),{label:'เป้ายอดขาย'});if(m)errs.push([$('setTarget'),m])}
     if(!showErrors(errs))return;
-    const n={branch:$('setBranch').value.trim().toUpperCase(),area:$('setArea').value.trim(),manager:$('setManager').value.trim(),laborMax:num($('setLaborMax').value),cogMax:num($('setCogMax').value),slaMax:num($('setSlaMax').value),usdRate:num($('setRate').value),
+    const n={branch:$('setBranch').value.trim().toUpperCase(),area:$('setArea').value.trim(),manager:$('setManager').value.trim(),laborMax:num($('setLaborMax').value),cogMax:num($('setCogMax').value),slaMax:num($('setSlaMax').value),usdRate:num($('setRate').value),salesTarget:num($('setTarget').value),
       branches:[...new Set($('setBranches').value.split(/[,\n]/).map(s=>s.trim().toUpperCase()).filter(Boolean))]};
     const ch=diff({...DB.settings,branches:DB.settings.branches.join(', ')},{...n,branches:n.branches.join(', ')},SET_FIELDS);
     if(!ch.length){notify('wait','ไม่มีข้อมูลที่เปลี่ยนแปลง');return}
@@ -969,6 +1198,7 @@ function show(v){
   if(!document.getElementById('view-'+v)) v='report';
   document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===v));
   document.querySelectorAll('.view').forEach(s=>s.classList.toggle('active',s.id==='view-'+v));
+  document.body.classList.toggle('on-dash',v==='dash');
   $('selector').style.display=(v==='report'||v==='waste')?'':'none';
   ({history:renderHistory,dash:renderDash,ai:renderAI,audit:renderAudit,trash:renderTrash,settings:loadSettings})[v]?.();
   if(v==='waste'&&!$('w_rec').value)$('w_rec').value=DB.reports[curKey()]?.manager||DB.settings.manager||PREFS.user||'';
@@ -1030,6 +1260,7 @@ async function init(){
   // history / dash
   ['hFrom','hTo','hBranch'].forEach(id=>$(id).addEventListener('change',renderHistory));$('hSearch').oninput=renderHistory;
   ['dFrom','dTo','dBranch'].forEach(id=>$(id).addEventListener('change',renderDash));
+  $('exQuick').onclick=e=>{const b=e.target.closest('button[data-q]');if(b)setQuick(b.dataset.q)};
   delegate('histTable',historyAction);
   $('btnExpRep').onclick=exportReports;$('btnExpWaste').onclick=exportWaste;
   // AI
