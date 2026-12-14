@@ -2,6 +2,8 @@
 
 Web App รายงานประจำวันผู้จัดการร้าน — ไฟล์เดียว `index.html` เปิดด้วย Chrome / Edge ได้ทันที ใช้งานออฟไลน์ได้
 
+**ลิงก์ใช้งาน:** https://anuchasingdeeokj-cloud.github.io/job-daily-manager/ (อัปเดตอัตโนมัติเมื่อ push ขึ้น `main`)
+
 ## หน้าในแอป
 - รายงานประจำวัน — ยอดขาย, บิล, Per bill/Per head, Void, Complain, Man power, %ค่าแรง, %COG, KDS, การซ่อม ฯลฯ
 - บันทึกของเสีย (FM-OPK-05)
