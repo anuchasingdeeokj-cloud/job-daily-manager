@@ -90,6 +90,24 @@ button.st-cell:hover,button.st-cell:focus-visible{outline:2px solid var(--focus)
 .st-m .ds{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .chip{border:1px solid var(--bad);background:var(--bad-bg);color:var(--bad);border-radius:999px;padding:4px 10px;font:inherit;font-size:13px;cursor:pointer;min-height:32px}
 .badge.wait{background:var(--wait);color:var(--surface)}
+/* สิทธิ์ผู้ใช้ */
+body:is([data-role="exec"],[data-role="none"]) :is(#btnSave,#btnClear,#btnWasteAdd,#btnWasteCancel,#histTable [data-act="del"],#wasteTable [data-act],#trashTable [data-act="restore"]),
+body:is([data-role="exec"],[data-role="branch"],[data-role="none"]) :is(#btnAiAdd,#btnAiCancel,#aiTable [data-act],#btnAddBranch,#btnImportBranch,#brTable [data-act],#btnQuickBranch,#btnEmptyTrash,#trashTable [data-act="purge"],#btnWipe,#lblRestore,#btnGoBranches){display:none!important}
+.role-ban{margin:0 0 12px;padding:10px 14px;border-radius:12px;font-weight:600;border:1px solid}
+.role-ban.ok{background:var(--ok-bg);color:var(--ok);border-color:var(--ok)}.role-ban.wait{background:var(--wait-bg);color:var(--wait);border-color:var(--wait)}.role-ban.bad{background:var(--bad-bg);color:var(--bad);border-color:var(--bad)}
+.role-tag{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;border:1px solid;white-space:nowrap;align-self:center}
+.role-tag.r-admin{background:var(--brand-soft);color:var(--ink);border-color:var(--brand)}.role-tag.r-exec{background:var(--wait-bg);color:var(--wait);border-color:var(--wait)}
+.role-tag.r-branch{background:var(--ok-bg);color:var(--ok);border-color:var(--ok)}.role-tag.r-none{background:var(--bad-bg);color:var(--bad);border-color:var(--bad)}
+.role-help{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 14px}
+.rh{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px}.rh p{margin:8px 0 0;color:var(--muted);font-size:13px}
+.role-pick{display:grid;gap:8px;margin-top:6px}
+.rp{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:10px;cursor:pointer;background:var(--surface)}
+.rp input{grid-row:span 2;width:20px;height:20px;min-height:0}.rp small{color:var(--muted);font-size:12px}
+.rp:has(input:checked){border-color:var(--brand);background:var(--brand-soft)}.rp.is-off{opacity:.55;cursor:not-allowed}
+.u-brs{max-height:240px;overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:4px;border:1px solid var(--line);border-radius:10px;padding:6px;margin-top:6px}
+.u-br{display:flex;gap:8px;align-items:center;padding:6px 8px;border-radius:8px;cursor:pointer;min-height:40px}.u-br:hover{background:var(--surface-2)}
+.u-br span{color:var(--muted);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.u-br input{width:18px;height:18px;min-height:0;flex:none}
+@media (max-width:760px){.role-help{grid-template-columns:1fr}#roleTag{display:none}}
 .btn.line{background:var(--line-green);color:var(--line-green-ink);border-color:var(--line-green)}
 .btn.line:hover{filter:brightness(1.08)}
 .line-pre{white-space:pre-wrap;background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;max-height:40vh;overflow:auto;font:inherit;font-size:14px;margin:8px 0 0}
@@ -357,6 +375,7 @@ body.on-dash main{max-width:1560px}
   <div class="top-right">
     <button class="pill" id="syncPill" hidden title="ฐานข้อมูลกลาง — กดเพื่อซิงก์ตอนนี้"><span id="syncIc">☁️</span><span class="st-txt" id="syncTxt"></span></button>
     <span class="pill" id="netStatus" title="แอปทำงานได้แม้ไม่มีอินเทอร์เน็ต"><span class="dot"></span><span>ออนไลน์</span></span>
+    <span id="roleTag" class="role-tag" hidden></span>
     <button class="pill" id="btnUser" title="เปลี่ยนชื่อผู้ใช้งาน">👤 <span class="uname" id="userName">-</span></button>
     <div class="fs-seg" id="fsSeg" role="group" aria-label="ขนาดตัวอักษร"><button data-fs="s" title="ตัวอักษรเล็ก" aria-label="ตัวอักษรเล็ก">ก</button><button data-fs="m" title="ตัวอักษรกลาง" aria-label="ตัวอักษรกลาง">ก</button><button data-fs="l" title="ตัวอักษรใหญ่" aria-label="ตัวอักษรใหญ่">ก</button></div>
     <button class="icon-btn theme" id="btnTheme" title="สลับโหมดมืด / สว่าง" aria-label="สลับโหมดมืด / สว่าง"><span id="themeIcon">🌙</span><span class="lbl" id="themeLbl">โหมดมืด</span></button>
@@ -375,6 +394,7 @@ body.on-dash main{max-width:1560px}
       <button data-view="ai"><span class="ic">🤖</span><span class="lbl">สรุปค่าใช้จ่าย AI</span></button>
       <button data-view="audit"><span class="ic">🕘</span><span class="lbl">ประวัติการแก้ไข</span></button>
       <button data-view="trash"><span class="ic">🗑️</span><span class="lbl">ถังขยะ</span><span class="badge" id="trashBadge" hidden></span></button>
+      <button data-view="users"><span class="ic">👥</span><span class="lbl">ผู้ใช้และสิทธิ์</span></button>
       <button data-view="settings"><span class="ic">⚙️</span><span class="lbl">ตั้งค่า / สำรองข้อมูล</span></button>
     </nav>
     <button class="btn primary" id="btnInstall" hidden>📲 ติดตั้งแอปบนเครื่องนี้</button>
@@ -396,6 +416,7 @@ body.on-dash main{max-width:1560px}
     </div>
 
     <!-- 1. รายงานประจำวัน -->
+    <div id="roleBanner" class="role-ban" hidden></div>
     <section class="view" id="view-report">
       <h1 class="page-title">📋 รายงานประจำวัน ผู้จัดการร้าน</h1>
       <div id="reportForm"></div>
@@ -523,7 +544,7 @@ body.on-dash main{max-width:1560px}
     <section class="view" id="view-audit">
       <h1 class="page-title">🕘 ประวัติการแก้ไข <small>ใคร แก้อะไร เมื่อไร</small></h1>
       <div class="card"><div class="grid">
-        <label class="f">ข้อมูล<select id="auEntity" data-remember><option value="">ทั้งหมด</option><option>รายงาน</option><option>ของเสีย</option><option>ค่าใช้จ่าย AI</option><option>ตั้งค่า</option><option>ถังขยะ</option></select></label>
+        <label class="f">ข้อมูล<select id="auEntity" data-remember><option value="">ทั้งหมด</option><option>รายงาน</option><option>ของเสีย</option><option>ค่าใช้จ่าย AI</option><option>สาขา</option><option>ผู้ใช้</option><option>ตั้งค่า</option><option>ถังขยะ</option></select></label>
         <label class="f">การกระทำ<select id="auAction" data-remember><option value="">ทั้งหมด</option><option>สร้าง</option><option>แก้ไข</option><option>ลบ</option><option>กู้คืน</option><option>ลบถาวร</option><option>นำเข้า</option></select></label>
         <label class="f span2">ค้นหา<input id="auSearch" placeholder="ชื่อผู้ใช้ / รายการ / ข้อความ"></label>
       </div></div>
@@ -582,6 +603,23 @@ body.on-dash main{max-width:1560px}
     </section>
 
     <!-- ตั้งค่า -->
+    <section class="view" id="view-users">
+      <h1 class="page-title">👥 ผู้ใช้และสิทธิ์ <small>กำหนดว่าใครเห็นและแก้อะไรได้ — บังคับที่ฐานข้อมูลกลาง</small></h1>
+      <div class="role-help">
+        <div class="rh"><span class="role-tag r-admin">ผู้ดูแลระบบ</span><p>ทำได้ทุกอย่าง รวมจัดการสาขา ผู้ใช้และสิทธิ์ ตั้งค่าองค์กร ค่าใช้จ่าย AI</p></div>
+        <div class="rh"><span class="role-tag r-exec">ผู้บริหาร / Area</span><p>ดู Dashboard รายงาน สถานะ ของทุกสาขา และส่งออก Excel — แก้ไขไม่ได้</p></div>
+        <div class="rh"><span class="role-tag r-branch">ผู้จัดการสาขา</span><p>กรอก / แก้ รายงานและของเสียเฉพาะสาขาตัวเอง — ไม่เห็นข้อมูลสาขาอื่น</p></div>
+      </div>
+      <div class="card">
+        <div class="bar br-bar"><button class="btn primary" id="btnAddUser">➕ เพิ่มผู้ใช้</button>
+          <input id="uSearch" type="search" placeholder="🔍 ค้นหา อีเมล / ชื่อ / สาขา" aria-label="ค้นหาผู้ใช้">
+          <button class="btn" id="btnUserReload">🔄 โหลดใหม่</button></div>
+        <div class="hint" id="uSum" style="margin-top:10px"></div>
+        <p class="hint" style="margin:8px 0 0">ขั้นตอน: ① สร้างบัญชีอีเมล/รหัสผ่านที่ <a href="https://console.firebase.google.com/project/job-daily-manager/authentication/users" target="_blank" rel="noopener">Firebase Console → Authentication → Users</a> ② กด “➕ เพิ่มผู้ใช้” ที่นี่ด้วยอีเมลเดียวกัน แล้วเลือกสิทธิ์ · บัญชีที่ไม่มีในรายการนี้เข้าระบบไม่ได้</p>
+      </div>
+      <div class="card"><div class="tbl-wrap"><table id="userTable" class="resp"></table></div></div>
+    </section>
+
     <section class="view" id="view-settings">
       <h1 class="page-title">⚙️ ตั้งค่า / สำรองข้อมูล</h1>
       <div class="card">
@@ -634,7 +672,7 @@ body.on-dash main{max-width:1560px}
         <p class="hint">ข้อมูลเก็บในเบราว์เซอร์ของเครื่องนี้ ใช้งานได้แม้ไม่มีอินเทอร์เน็ต ควรดาวน์โหลดไฟล์สำรองเป็นประจำ</p>
         <div class="bar">
           <button class="btn" id="btnBackup">⬇️ ดาวน์โหลดไฟล์สำรอง (.json)</button>
-          <label class="btn" style="display:inline-flex;align-items:center">⬆️ กู้คืนจากไฟล์…<input type="file" id="fileRestore" accept=".json" hidden></label>
+          <label class="btn" id="lblRestore" style="display:inline-flex;align-items:center">⬆️ กู้คืนจากไฟล์…<input type="file" id="fileRestore" accept=".json" hidden></label>
           <button class="btn danger" id="btnWipe">ย้ายข้อมูลทั้งหมดไปถังขยะ</button>
         </div>
       </div>
@@ -653,8 +691,14 @@ body.on-dash main{max-width:1560px}
 
 <script>
 /* ======================= เวอร์ชัน / บันทึกการอัปเดต ======================= */
-const APP_VERSION='2.8.1';
+const APP_VERSION='2.9.0';
 const CHANGELOG=[
+  {v:'2.9.0', d:'15/12/2569', items:[
+    'สิทธิ์ผู้ใช้ 3 ระดับ: ผู้ดูแลระบบ · ผู้บริหาร/Area (ดูทุกสาขา แก้ไม่ได้) · ผู้จัดการสาขา (เฉพาะสาขาตัวเอง)',
+    'บังคับสิทธิ์ที่ฐานข้อมูลกลาง — ผู้จัดการสาขาไม่ได้รับข้อมูลของสาขาอื่นเลย',
+    'หน้าใหม่ “👥 ผู้ใช้และสิทธิ์” สำหรับผู้ดูแลระบบ: เพิ่ม / แก้สิทธิ์ / ปิด-เปิดใช้งานบัญชี',
+    'บัญชีที่ยังไม่ได้รับสิทธิ์จะเข้าสู่ระบบฐานข้อมูลกลางไม่ได้',
+  ]},
   {v:'2.8.1', d:'15/12/2569', items:['พักปุ่ม 💬 ส่งเข้าไลน์ไว้ก่อน — ใช้ 📋 คัดลอกรายชื่อ แทนได้']},
   {v:'2.8.0', d:'15/12/2569', items:[
     'ปุ่ม 💬 ส่งเข้าไลน์ — ส่งรายชื่อสาขาที่ยังไม่ส่งรายงานวันนี้เข้ากลุ่มไลน์ได้ทันที (หน้า ✅ สถานะส่งรายงาน และแจ้งเตือนใน Dashboard)',
@@ -816,8 +860,9 @@ async function locked(btn,label,fn){
   finally{ btn.disabled=false; btn.classList.remove('is-busy'); btn.innerHTML=html; }
 }
 /* ---------- ประวัติการแก้ไข ---------- */
-function audit(action,entity,ref,changes){
-  DB.audit.unshift({id:uid(),ts:Date.now(),user:curUser(),action,entity,ref,changes:changes||[]});
+function audit(action,entity,ref,changes,branch){
+  branch=String(branch||(role()==='branch'?myBranches()[0]:'')||'').toUpperCase();
+  DB.audit.unshift({id:uid(),ts:Date.now(),user:curUser(),action,entity,ref,changes:changes||[],...(branch?{branch}:{})});
   if(DB.audit.length>5000) DB.audit.length=5000;
 }
 function diff(oldObj,newObj,fields){ // fields: [[key,label]]
@@ -959,6 +1004,7 @@ function validateReport(){
 }
 const REPORT_FIELDS=INPUT_FIELDS.map(f=>[f.k,f.l]);
 async function saveReport(btn){
+  {const b=$('selBranch').value.trim().toUpperCase();if(b&&!canEditBranch(b)||!canEditAny())return noPerm(role()==='branch'?' บันทึกรายงานของสาขา '+b:' บันทึกรายงาน')}
   await locked(btn,'กำลังบันทึก…',async()=>{
     if(!showErrors(validateReport())) return;
     const date=$('selDate').value,br=$('selBranch').value.trim().toUpperCase(),key=rkey(date,br),old=DB.reports[key],form=readForm();
@@ -971,7 +1017,7 @@ async function saveReport(btn){
     if(!ok){notify('wait','ยกเลิกการบันทึก — ข้อมูลยังไม่ถูกบันทึก');return}
     const rec=old||{date,branch:br,waste:[],createdAt:Date.now(),createdBy:curUser()};
     Object.assign(rec,form,{updatedAt:Date.now(),updatedBy:curUser()});DB.reports[key]=rec;
-    audit(old?'แก้ไข':'สร้าง','รายงาน',`${thDate(date)} ${br}`,old?ch:[]);
+    audit(old?'แก้ไข':'สร้าง','รายงาน',`${thDate(date)} ${br}`,old?ch:[],br);
     if(commit(old?'แก้ไขรายงานสำเร็จ':'บันทึกรายงานสำเร็จ')){setDirty(false)} else {dirty=true}
     selInfo();
   });
@@ -1008,6 +1054,7 @@ function unitWarnings(w){
   return out;
 }
 async function saveWaste(btn){
+  {const b=$('selBranch').value.trim().toUpperCase();if(b&&!canEditBranch(b)||!canEditAny())return noPerm(role()==='branch'?' บันทึกของเสียของสาขา '+b:' บันทึกของเสีย')}
   await locked(btn,'กำลังบันทึก…',async()=>{
     if(!showErrors(validateWaste())) return;
     const w=readWaste(),warn=unitWarnings(w),editing=!!wasteEditId,key=curKey();
@@ -1023,7 +1070,7 @@ async function saveWaste(btn){
     if(!rec){rec=DB.reports[key]={date:$('selDate').value,branch:$('selBranch').value.trim().toUpperCase(),waste:[],createdAt:Date.now(),createdBy:curUser(),updatedAt:Date.now(),updatedBy:curUser(),manager:DB.settings.manager,area:DB.settings.area}}
     if(editing){Object.assign(old,w)}else{rec.waste.push({id:uid(),...w})}
     rec.updatedAt=Date.now();rec.updatedBy=curUser();
-    audit(editing?'แก้ไข':'สร้าง','ของเสีย',`${thDate(rec.date)} ${rec.branch} · ${w.item}`,ch);
+    audit(editing?'แก้ไข':'สร้าง','ของเสีย',`${thDate(rec.date)} ${rec.branch} · ${w.item}`,ch,rec.branch);
     commit(editing?'แก้ไขรายการของเสียสำเร็จ':'เพิ่มรายการของเสียสำเร็จ');
     resetWasteForm();renderWaste();selInfo();$('w_item').focus();
   });
@@ -1040,6 +1087,7 @@ function renderWaste(){
 }
 async function wasteAction(act,id,btn){
   const rec=DB.reports[curKey()],w=rec?.waste.find(x=>x.id===id); if(!w) return notify('bad','ไม่พบรายการ (อาจถูกลบไปแล้ว)');
+  if(!canEditBranch(rec.branch))return noPerm(' แก้ไข/ลบของเสียของสาขา '+rec.branch);
   if(act==='edit'){W_FIELDS.forEach(([f])=>$('w_'+f).value=w[f]??'');wasteEditId=id;$('btnWasteAdd').innerHTML='💾 บันทึกการแก้ไข';$('btnWasteCancel').hidden=false;$('wasteFormTitle').textContent='แก้ไขรายการของเสีย';window.scrollTo({top:0,behavior:'smooth'});$('w_item').focus();return}
   await locked(btn,'…',async()=>{
     const ok=await modal({title:'🗑️ ยืนยันลบรายการของเสีย',body:`<p>ลบ <b>${esc(w.item)}</b> ${esc(w.qty)} ${esc(w.unit)} ?</p><p class="hint">รายการจะย้ายไปถังขยะ กู้คืนได้ภายใน ${TRASH_DAYS} วัน</p>`,ok:'ย้ายไปถังขยะ',tone:'bad'});
@@ -1047,13 +1095,13 @@ async function wasteAction(act,id,btn){
     const label=`ของเสีย ${thDate(rec.date)} ${rec.branch} · ${w.item}`;
     toTrash('waste',w,{key:curKey(),date:rec.date,branch:rec.branch},label);
     rec.waste=rec.waste.filter(x=>x.id!==id);rec.updatedAt=Date.now();rec.updatedBy=curUser();
-    audit('ลบ','ของเสีย',label.replace('ของเสีย ',''),[]);
+    audit('ลบ','ของเสีย',label.replace('ของเสีย ',''),[],rec.branch);
     commit('ย้ายรายการไปถังขยะแล้ว');if(wasteEditId===id)resetWasteForm();renderWaste();
   });
 }
 
 /* ======================= ประวัติรายงาน ======================= */
-function knownBranches(){return [...new Set([...DB.settings.branches,...Object.values(DB.reports).map(r=>r.branch)])].filter(Boolean).sort()}
+function knownBranches(){return [...new Set([...DB.settings.branches,...Object.values(DB.reports).map(r=>r.branch)])].filter(b=>b&&canSeeBranch(b)).sort()}
 function refreshLists(){
   const bs=knownBranches();
   $('branchList').innerHTML=bs.map(b=>`<option value="${esc(b)}" label="${esc(brLabel(b))}">`).join('');
@@ -1066,7 +1114,7 @@ function refreshLists(){
 }
 function filtered(from,to,br,q){
   q=(q||'').trim().toLowerCase();
-  return Object.values(DB.reports).filter(r=>(!from||r.date>=from)&&(!to||r.date<=to)&&(!br||r.branch===br)&&(!q||JSON.stringify(r).toLowerCase().includes(q)))
+  return Object.values(DB.reports).filter(r=>canSeeBranch(r.branch)&&(!from||r.date>=from)&&(!to||r.date<=to)&&(!br||r.branch===br)&&(!q||JSON.stringify(r).toLowerCase().includes(q)))
     .sort((a,b)=>b.date.localeCompare(a.date)||a.branch.localeCompare(b.branch));
 }
 function renderHistory(){
@@ -1083,11 +1131,12 @@ async function historyAction(act,key,btn){
   const r=DB.reports[key]; if(!r) return notify('bad','ไม่พบรายงาน (อาจถูกลบไปแล้ว)');
   if(act==='open'){if(!(await confirmLeave()))return;$('selDate').value=r.date;$('selBranch').value=r.branch;rememberSel();loadCurrent();show('report');return}
   if(act==='print') return doPrint(r);
+  if(!canEditBranch(r.branch))return noPerm(' ลบรายงานของสาขา '+r.branch);
   await locked(btn,'…',async()=>{
     const ok=await modal({title:'🗑️ ยืนยันลบรายงาน',body:`<p>ลบรายงานวันที่ <b>${thDate(r.date)}</b> สาขา <b>${esc(r.branch)}</b> พร้อมรายการของเสีย ${(r.waste||[]).length} รายการ?</p><p class="hint">ย้ายไปถังขยะ กู้คืนได้ภายใน ${TRASH_DAYS} วัน</p>`,ok:'ย้ายไปถังขยะ',tone:'bad'});
     if(!ok){notify('wait','ยกเลิกการลบ');return}
     const label=`รายงาน ${thDate(r.date)} ${r.branch}`;
-    toTrash('report',r,{key},label);delete DB.reports[key];audit('ลบ','รายงาน',`${thDate(r.date)} ${r.branch}`,[]);
+    toTrash('report',r,{key},label);delete DB.reports[key];audit('ลบ','รายงาน',`${thDate(r.date)} ${r.branch}`,[],r.branch);
     commit('ย้ายรายงานไปถังขยะแล้ว');renderHistory();if(curKey()===key)loadCurrent();
   });
 }
@@ -1270,6 +1319,7 @@ function validateAi(){
   return errs;
 }
 async function saveAi(btn){
+  if(!isAdmin())return noPerm(' บันทึกค่าใช้จ่าย AI');
   await locked(btn,'กำลังบันทึก…',async()=>{
     if(!showErrors(validateAi())) return;
     const a=readAi(),old=aiEditId?DB.ai.find(x=>x.id===aiEditId):null,ch=old?diff(old,a,A_FIELDS):[];
@@ -1307,6 +1357,7 @@ function renderAI(forceYear){
 }
 async function aiAction(act,id,btn){
   const a=DB.ai.find(x=>x.id===id);if(!a)return notify('bad','ไม่พบรายการ (อาจถูกลบไปแล้ว)');
+  if(!isAdmin())return noPerm(' แก้ไขค่าใช้จ่าย AI');
   if(act==='edit'){A_FIELDS.forEach(([f])=>$('a_'+f).value=a[f]??'');aiEditId=id;aiCalc();$('btnAiAdd').innerHTML='💾 บันทึกการแก้ไข';$('btnAiCancel').hidden=false;$('aiFormTitle').textContent='แก้ไขรายการค่าใช้จ่าย AI';window.scrollTo({top:0,behavior:'smooth'});return}
   await locked(btn,'…',async()=>{
     const ok=await modal({title:'🗑️ ยืนยันลบค่าใช้จ่าย AI',body:`<p>ลบ <b>${esc(a.service)}</b> ${thDate(a.date)} ${fmt(aiTHB(a),2)} บาท?</p><p class="hint">ย้ายไปถังขยะ กู้คืนได้ภายใน ${TRASH_DAYS} วัน</p>`,ok:'ย้ายไปถังขยะ',tone:'bad'});
@@ -1321,7 +1372,7 @@ async function aiAction(act,id,btn){
 const actTag=a=>`<span class="tag ${a==='สร้าง'||a==='กู้คืน'||a==='นำเข้า'?'t-ok':a==='แก้ไข'?'t-wait':'t-bad'}">${esc(a)}</span>`;
 function renderAudit(){
   const e=$('auEntity').value,ac=$('auAction').value,q=$('auSearch').value.trim().toLowerCase();
-  const rows=DB.audit.filter(x=>(!e||x.entity===e)&&(!ac||x.action===ac)&&(!q||JSON.stringify(x).toLowerCase().includes(q))).slice(0,500);
+  const rows=DB.audit.filter(x=>(seesAll()||canSeeBranch(x.branch))&&(!e||x.entity===e)&&(!ac||x.action===ac)&&(!q||JSON.stringify(x).toLowerCase().includes(q))).slice(0,500);
   $('auditTable').innerHTML=rows.length?`<tr><th>เมื่อไร</th><th>ใคร</th><th>ทำอะไร</th><th>ข้อมูล</th><th>รายการ</th><th>รายละเอียดที่แก้</th></tr>`+
     rows.map(x=>`<tr><td style="white-space:nowrap">${thDT(x.ts)}</td><td>${esc(x.user)}</td><td>${actTag(x.action)}</td><td>${esc(x.entity)}</td><td>${esc(x.ref)}</td><td>${x.changes.length?chgHTML(x.changes,30):'<span class="hint">-</span>'}</td></tr>`).join(''):'<tr><td class="empty">ยังไม่มีประวัติ</td></tr>';
 }
@@ -1329,20 +1380,21 @@ function renderAudit(){
 /* ======================= ถังขยะ ======================= */
 const TYPE_NAME={report:'รายงาน',waste:'ของเสีย',ai:'ค่าใช้จ่าย AI',branch:'สาขา'};
 function renderTrash(){
-  const now=Date.now();
-  $('trashTable').innerHTML=DB.trash.length?`<tr><th>ประเภท</th><th>รายการ</th><th>ลบโดย</th><th>ลบเมื่อ</th><th class="n">เหลือเวลา</th><th></th></tr>`+
-    DB.trash.map(t=>{const left=Math.max(0,Math.ceil((t.deletedAt+TRASH_DAYS*864e5-now)/864e5));
+  const now=Date.now(),TR=DB.trash.filter(t=>seesAll()||canSeeBranch(recBranch(t)));
+  $('trashTable').innerHTML=TR.length?`<tr><th>ประเภท</th><th>รายการ</th><th>ลบโดย</th><th>ลบเมื่อ</th><th class="n">เหลือเวลา</th><th></th></tr>`+
+    TR.map(t=>{const left=Math.max(0,Math.ceil((t.deletedAt+TRASH_DAYS*864e5-now)/864e5));
       return `<tr><td><span class="tag t2">${TYPE_NAME[t.type]||t.type}</span></td><td>${esc(t.label)}</td><td>${esc(t.deletedBy)}</td><td>${thDT(t.deletedAt)}</td><td class="n ${left<=7?'txt-wait':''}">${left} วัน</td>
       <td class="act"><button class="btn sm okb" data-act="restore" data-id="${t.id}">กู้คืน</button> <button class="btn sm danger" data-act="purge" data-id="${t.id}">ลบถาวร</button></td></tr>`}).join(''):'<tr><td class="empty">ถังขยะว่าง</td></tr>';
-  const b=$('trashBadge');b.hidden=!DB.trash.length;b.textContent=DB.trash.length;
+  const b=$('trashBadge');b.hidden=!TR.length;b.textContent=TR.length;
 }
 async function trashAction(act,id,btn){
   const t=DB.trash.find(x=>x.id===id);if(!t)return notify('bad','ไม่พบรายการในถังขยะ');
+  if(act==='purge'?!isAdmin():!(isAdmin()||(role()==='branch'&&['report','waste'].includes(t.type)&&canEditBranch(recBranch(t)))))return noPerm(act==='purge'?' ลบถาวร':' กู้คืนรายการนี้');
   await locked(btn,'…',async()=>{
     if(act==='purge'){
       const ok=await modal({title:'⛔ ยืนยันลบถาวร',body:`<p>ลบ <b>${esc(t.label)}</b> ถาวร?</p><p class="txt-bad">ไม่สามารถกู้คืนได้อีก</p>`,ok:'ลบถาวร',tone:'bad'});
       if(!ok){notify('wait','ยกเลิกการลบถาวร');return}
-      DB.trash=DB.trash.filter(x=>x.id!==id);audit('ลบถาวร','ถังขยะ',t.label,[]);commit('ลบถาวรแล้ว');renderTrash();return;
+      DB.trash=DB.trash.filter(x=>x.id!==id);audit('ลบถาวร','ถังขยะ',t.label,[],recBranch(t));commit('ลบถาวรแล้ว');renderTrash();return;
     }
     let warn='';
     if(t.type==='branch'&&DB.settings.branchInfo[t.data.code]) warn=`<p class="txt-wait">⚠️ มีสาขารหัส ${esc(t.data.code)} อยู่แล้ว — ระบบจะใช้ข้อมูลสาขาจากถังขยะแทน</p>`;
@@ -1353,8 +1405,120 @@ async function trashAction(act,id,btn){
     else if(t.type==='waste'){let r=DB.reports[t.ctx.key];if(!r)r=DB.reports[t.ctx.key]={date:t.ctx.date,branch:t.ctx.branch,waste:[],createdAt:Date.now(),createdBy:curUser(),updatedAt:Date.now(),updatedBy:curUser()};r.waste.push(t.data)}
     else if(t.type==='ai'){DB.ai.push(t.data)}
     else if(t.type==='branch'){const c=t.data.code;DB.settings.branches=[...new Set([...DB.settings.branches,c])].sort();DB.settings.branchInfo={...DB.settings.branchInfo,[c]:{...t.data.info,updatedAt:Date.now(),updatedBy:curUser()}};refreshLists()}
-    DB.trash=DB.trash.filter(x=>x.id!==id);audit('กู้คืน',TYPE_NAME[t.type],t.label,[]);
+    DB.trash=DB.trash.filter(x=>x.id!==id);audit('กู้คืน',TYPE_NAME[t.type],t.label,[],recBranch(t));
     commit('กู้คืนสำเร็จ');renderTrash();loadCurrent();
+  });
+}
+
+/* ======================= ผู้ใช้และสิทธิ์ (ผู้ดูแลระบบ) ======================= */
+let USERS=[],usersLoaded=false;
+const U_FIELDS=[['name','ชื่อ'],['role','สิทธิ์'],['branches','สาขา'],['active','สถานะ']];
+const uView=u=>({name:u.name||'',role:ROLE_NAME[u.role]||u.role||'',branches:u.role==='branch'?(u.branches||[]).join(', '):'',active:u.active?'ใช้งาน':'ปิดใช้งาน'});
+async function loadUsers(manual,btn){
+  if(role()!=='admin'){renderUsers();return}
+  const run=async()=>{
+    if(!navigator.onLine){notify('bad','โหลดรายชื่อผู้ใช้ไม่ได้: ออฟไลน์อยู่');return}
+    try{const res=await fbCall(':runQuery',{structuredQuery:{from:[{collectionId:'users'}],limit:1000}});
+      USERS=(res||[]).filter(x=>x.document).map(x=>docToUser(x.document)).sort((a,b)=>a.email.localeCompare(b.email));usersLoaded=true;renderUsers();
+      if(manual)notify('ok',`โหลดรายชื่อผู้ใช้แล้ว ${USERS.length} บัญชี`)}
+    catch(e){notify('bad','โหลดรายชื่อผู้ใช้ไม่สำเร็จ: '+e.message)}
+  };
+  btn?await locked(btn,'กำลังโหลด…',run):await run();
+}
+function renderUsers(){
+  if(!$('userTable'))return;
+  if(role()!=='admin'){$('userTable').innerHTML=`<tr><td class="empty">หน้านี้ใช้ได้เฉพาะผู้ดูแลระบบที่เข้าสู่ระบบฐานข้อมูลกลางแล้ว</td></tr>`;$('uSum').textContent='';return}
+  const q=($('uSearch').value||'').trim().toLowerCase();
+  const rows=USERS.filter(u=>!q||[u.email,u.name,ROLE_NAME[u.role],(u.branches||[]).join(' ')].some(v=>(v||'').toLowerCase().includes(q)));
+  const cnt=r=>USERS.filter(u=>u.role===r&&u.active).length;
+  $('uSum').innerHTML=usersLoaded?`ทั้งหมด <b>${fmt(USERS.length)}</b> บัญชี · ผู้ดูแลระบบ ${fmt(cnt('admin'))} · ผู้บริหาร ${fmt(cnt('exec'))} · ผู้จัดการสาขา ${fmt(cnt('branch'))}`+
+    (USERS.some(u=>!u.active)?` · <span class="txt-bad">ปิดใช้งาน ${fmt(USERS.filter(u=>!u.active).length)}</span>`:''):'กำลังโหลด…';
+  if(!rows.length){$('userTable').innerHTML=`<tr><td class="empty">${USERS.length?'ไม่พบผู้ใช้ที่ค้นหา':'ยังไม่มีผู้ใช้ — กด “➕ เพิ่มผู้ใช้”'}</td></tr>`;return}
+  const meE=fbCfg().email.toLowerCase();
+  $('userTable').innerHTML=`<tr><th>อีเมล</th><th>ชื่อ</th><th>สิทธิ์</th><th>สาขา</th><th>สถานะ</th><th>แก้ไขล่าสุด</th><th></th></tr>`+
+    rows.map(u=>`<tr><td><b>${esc(u.email)}</b>${u.email===meE?' <span class="tag t1">คุณ</span>':''}</td><td>${esc(u.name||'-')}</td>
+      <td><span class="role-tag r-${esc(u.role)}">${esc(ROLE_NAME[u.role]||u.role)}</span></td>
+      <td>${u.role==='branch'?esc((u.branches||[]).map(brLabel).join(', ')):'<span class="hint">ทุกสาขา</span>'}</td>
+      <td>${u.active?'<span class="txt-ok">● ใช้งาน</span>':'<span class="txt-bad">● ปิดใช้งาน</span>'}</td>
+      <td>${u.updatedAt?thDT(u.updatedAt):'-'}<div class="hint">${esc(u.updatedBy||'')}</div></td>
+      <td class="act"><button class="btn sm" data-act="edit" data-id="${esc(u.email)}">แก้ไข</button>${u.email===meE?'':` <button class="btn sm ${u.active?'danger':'okb'}" data-act="toggle" data-id="${esc(u.email)}">${u.active?'ปิดใช้งาน':'เปิดใช้งาน'}</button>`}</td></tr>`).join('');
+}
+function userForm(u,isNew){
+  const all=knownBranches(),sel=new Set(u.branches||[]),meE=fbCfg().email.toLowerCase(),self=!isNew&&u.email===meE;
+  return `<div id="uForm">
+    <div class="grid">
+      <label class="f">อีเมลเข้าสู่ระบบ <span class="req">*</span><input id="uf_email" type="email" value="${esc(u.email||'')}" ${isNew?'':'readonly'} placeholder="s01@ohkajhu.com" autocomplete="off" spellcheck="false" maxlength="190"></label>
+      <label class="f">ชื่อ<input id="uf_name" value="${esc(u.name||'')}" maxlength="90" placeholder="เช่น คุณสมชาย (ผจก. B001)"></label>
+    </div>
+    <div class="f" style="margin-top:10px"><span>สิทธิ์ <span class="req">*</span></span>
+      <div class="role-pick">${['admin','exec','branch'].map(r=>`<label class="rp ${self&&r!=='admin'?'is-off':''}"><input type="radio" name="uf_role" value="${r}" ${u.role===r?'checked':''} ${self&&r!=='admin'?'disabled':''}><b>${ROLE_NAME[r]}</b><small>${ROLE_DESC[r]}</small></label>`).join('')}</div>
+      ${self?'<p class="hint">เปลี่ยนสิทธิ์ของตัวเองไม่ได้ (กันล็อกตัวเองออก)</p>':''}</div>
+    <div class="f" id="uf_brBox" style="margin-top:10px" ${u.role==='branch'?'':'hidden'}><span>สาขาที่ดูแล <span class="req">*</span> <small class="hint" id="uf_brCnt"></small></span>
+      <input id="uf_brQ" type="search" placeholder="🔍 ค้นหาสาขา" autocomplete="off">
+      <div class="u-brs" id="uf_brs">${all.map(c=>`<label class="u-br"><input type="checkbox" value="${esc(c)}" ${sel.has(c)?'checked':''}><b>${esc(c)}</b><span>${esc((brInfo(c)||{}).name||'')}</span></label>`).join('')||'<p class="hint">ยังไม่มีสาขา — เพิ่มที่หน้า 🏪 สาขา ก่อน</p>'}</div></div>
+    <p class="hint" style="margin-top:10px">ต้องสร้างบัญชีอีเมล/รหัสผ่านเดียวกันนี้ที่ Firebase Console → Authentication → Users ด้วย จึงจะเข้าสู่ระบบได้</p>
+  </div>`;
+}
+function wireUserForm(isNew){
+  const box=$('uForm'),upd=()=>{const r=(box.querySelector('[name=uf_role]:checked')||{}).value;$('uf_brBox').hidden=r!=='branch';
+    $('uf_brCnt').textContent=`เลือกแล้ว ${box.querySelectorAll('#uf_brs input:checked').length} สาขา`};
+  box.addEventListener('change',upd);upd();
+  $('uf_brQ').oninput=()=>{const q=$('uf_brQ').value.trim().toLowerCase();box.querySelectorAll('.u-br').forEach(l=>l.hidden=!!q&&!l.textContent.toLowerCase().includes(q))};
+  if(isNew)$('uf_email').addEventListener('change',()=>{const e=$('uf_email').value.trim().toLowerCase();if(!e||box.querySelector('#uf_brs input:checked'))return;
+    let hit=0;box.querySelectorAll('#uf_brs input').forEach(i=>{if(((brInfo(i.value)||{}).email||'').toLowerCase()===e){i.checked=true;hit++}});
+    if(hit){const rb=box.querySelector('[name=uf_role][value=branch]');if(rb&&!box.querySelector('[name=uf_role]:checked'))rb.checked=true}upd()});
+  setTimeout(()=>(isNew?$('uf_email'):$('uf_name')).focus(),60);
+}
+function readUserForm(isNew){
+  const box=$('uForm');clearErrors(box);const errs=[];
+  const email=$('uf_email').value.trim().toLowerCase(),name=$('uf_name').value.trim(),r=(box.querySelector('[name=uf_role]:checked')||{}).value||'';
+  const branches=r==='branch'?[...box.querySelectorAll('#uf_brs input:checked')].map(i=>i.value.toUpperCase()).sort():[];
+  if(!email)errs.push([$('uf_email'),'อีเมล: ห้ามว่าง']);else if(!/^[^\s@\/]+@[^\s@\/]+\.[^\s@\/]+$/.test(email))errs.push([$('uf_email'),'รูปแบบอีเมลไม่ถูกต้อง']);
+  else if(isNew&&USERS.some(u=>u.email===email))errs.push([$('uf_email'),'มีผู้ใช้อีเมลนี้แล้ว — กด “แก้ไข” ที่รายการแทน']);
+  if(!r)errs.push([box.querySelector('.role-pick'),'เลือกสิทธิ์']);
+  if(r==='branch'&&!branches.length)errs.push([$('uf_brs'),'ผู้จัดการสาขาต้องเลือกอย่างน้อย 1 สาขา']);
+  if(errs.length){errs.forEach(([el,m])=>markErr(el,m));notify('bad','บันทึกไม่สำเร็จ: '+errs[0][1]+(errs.length>1?` (และอีก ${errs.length-1} จุด)`:''));return null}
+  return {email,name,role:r,branches};
+}
+async function writeUser(u){
+  const now=Date.now(),who=fbCfg().email,fs={email:fsS(u.email),name:fsS(u.name),role:fsS(u.role),branches:{arrayValue:{values:u.branches.map(fsS)}},active:fsB(u.active),
+    updatedAt:fsI(now),updatedBy:fsS(who),createdAt:fsI(u.createdAt||now),createdBy:fsS(u.createdBy||who)};
+  const d=await fbCall('/users/'+encodeURIComponent(u.email),{fields:fs},'PATCH');
+  return docToUser(d);
+}
+async function saveUser(btn,email){
+  const isNew=!email,cur=isNew?{role:'branch',branches:[],active:true}:USERS.find(u=>u.email===email);
+  if(!cur)return notify('bad','ไม่พบผู้ใช้ (อาจถูกเปลี่ยนไปแล้ว) — กด 🔄 โหลดใหม่');
+  await locked(btn,'…',async()=>{
+    if(role()!=='admin')return noPerm(' จัดการผู้ใช้');
+    if(!navigator.onLine)return notify('bad','บันทึกไม่ได้: ต้องออนไลน์เพื่อแก้สิทธิ์ผู้ใช้');
+    let vals=null;
+    const p=modal({title:isNew?'➕ เพิ่มผู้ใช้':'✏️ แก้ไขสิทธิ์ '+esc(email),body:userForm(cur,isNew),ok:'ถัดไป',tone:'info',check:()=>!!(vals=readUserForm(isNew))});
+    wireUserForm(isNew);
+    if(!(await p))return notify('wait','ยกเลิก — สิทธิ์ยังไม่เปลี่ยน');
+    const next={...cur,...vals,active:isNew?true:cur.active};
+    const ch=diff(isNew?{}:uView(cur),uView(next),U_FIELDS);
+    if(!isNew&&!ch.length)return notify('wait','ไม่มีข้อมูลที่เปลี่ยนแปลง');
+    const ok=await modal({title:isNew?'💾 ยืนยันเพิ่มผู้ใช้':'✏️ ยืนยันแก้ไขสิทธิ์',body:`<p><b>${esc(next.email)}</b></p>${chgHTML(ch)}<p class="hint">มีผลกับเครื่องของผู้ใช้ภายใน 10 นาที หรือทันทีเมื่อเขาเข้าสู่ระบบใหม่</p>`,ok:'ยืนยัน',tone:isNew?'info':'wait'});
+    if(!ok)return notify('wait','ยกเลิก — สิทธิ์ยังไม่เปลี่ยน');
+    let saved;try{saved=await writeUser(next)}catch(e){return notify('bad','บันทึกไม่สำเร็จ: '+e.message)}
+    const i=USERS.findIndex(u=>u.email===saved.email);if(i>=0)USERS[i]=saved;else USERS.push(saved);USERS.sort((a,b)=>a.email.localeCompare(b.email));
+    audit(isNew?'สร้าง':'แก้ไข','ผู้ใช้',saved.email,ch);commit(isNew?`เพิ่มผู้ใช้ ${saved.email} สำเร็จ`:`แก้ไขสิทธิ์ ${saved.email} สำเร็จ`);renderUsers();
+  });
+}
+async function toggleUser(email,btn){
+  const u=USERS.find(x=>x.email===email);if(!u)return notify('bad','ไม่พบผู้ใช้ — กด 🔄 โหลดใหม่');
+  await locked(btn,'…',async()=>{
+    if(role()!=='admin')return noPerm(' จัดการผู้ใช้');
+    if(email===fbCfg().email.toLowerCase())return notify('bad','ปิดใช้งานบัญชีตัวเองไม่ได้');
+    if(!navigator.onLine)return notify('bad','บันทึกไม่ได้: ต้องออนไลน์เพื่อแก้สิทธิ์ผู้ใช้');
+    const off=u.active;
+    const ok=await modal({title:off?'⛔ ยืนยันปิดใช้งานผู้ใช้':'✅ ยืนยันเปิดใช้งานผู้ใช้',body:`<p>${off?'ปิด':'เปิด'}ใช้งานบัญชี <b>${esc(email)}</b> (${esc(ROLE_NAME[u.role]||u.role)})?</p>`+
+      (off?'<ul><li>เข้าดู / ส่งข้อมูลกับฐานข้อมูลกลางไม่ได้ทันที</li><li>ข้อมูลที่เคยบันทึกยังอยู่ครบ · เปิดใช้งานกลับได้ทุกเมื่อ</li></ul>':''),ok:off?'ปิดใช้งาน':'เปิดใช้งาน',tone:off?'bad':'ok'});
+    if(!ok)return notify('wait','ยกเลิก — สถานะผู้ใช้ไม่เปลี่ยน');
+    let saved;try{saved=await writeUser({...u,active:!off})}catch(e){return notify('bad','บันทึกไม่สำเร็จ: '+e.message)}
+    USERS[USERS.indexOf(u)]=saved;
+    audit('แก้ไข','ผู้ใช้',email,[{f:'สถานะ',from:off?'ใช้งาน':'ปิดใช้งาน',to:off?'ปิดใช้งาน':'ใช้งาน'}]);commit(`${off?'ปิด':'เปิด'}ใช้งาน ${email} แล้ว`);renderUsers();
   });
 }
 
@@ -1511,6 +1675,7 @@ function readBrForm(isNew){
 }
 const brSummary=o=>`<ul>${BR_FIELDS.filter(([k])=>o[k]).map(([k,l])=>`<li>${l}: <b>${esc(o[k])}</b></li>`).join('')}</ul>`;
 async function addBranch(btn,preset){
+  if(!isAdmin())return noPerm(' จัดการสาขา');
   let added=null;
   await locked(btn,'…',async()=>{
     let vals=null;
@@ -1528,6 +1693,7 @@ async function addBranch(btn,preset){
   return added;
 }
 async function editBranch(code,btn){
+  if(!isAdmin())return noPerm(' จัดการสาขา');
   await locked(btn,'…',async()=>{
     const cur={code,...(brInfo(code)||{})};let vals=null;
     const ok=await modal({title:'✏️ แก้ไขสาขา '+esc(code),body:brForm(cur,false),ok:'ถัดไป',tone:'info',check:()=>!!(vals=readBrForm(false))});
@@ -1544,6 +1710,7 @@ async function editBranch(code,btn){
   });
 }
 async function deleteBranch(code,btn){
+  if(!isAdmin())return noPerm(' จัดการสาขา');
   await locked(btn,'…',async()=>{
     const label=brLabel(code),n=Object.values(DB.reports).filter(r=>r.branch===code).length;
     const ok=await modal({title:'🗑️ ยืนยันลบสาขา',body:`<p>ย้ายสาขา <b>${esc(label)}</b> ไปถังขยะ?</p><ul><li>กู้คืนได้ภายใน ${TRASH_DAYS} วัน</li><li>รายงานเดิมของสาขานี้ ${fmt(n)} รายการ<b>ยังอยู่ครบ</b> ไม่ถูกลบ</li><li>สาขานี้จะไม่อยู่ในรายชื่อให้เลือก${DB.settings.branches.length>1?' และส่งรายงานใหม่ด้วยรหัสนี้ไม่ได้':''}</li></ul>`,ok:'ย้ายไปถังขยะ',tone:'bad'});
@@ -1628,6 +1795,7 @@ function mapBranchCols(head){
   return {m,hasHead};
 }
 async function importBranches(btn,file){
+  if(!isAdmin())return noPerm(' จัดการสาขา');
   await locked(btn,'กำลังอ่านไฟล์…',async()=>{
     let rows;
     try{rows=/\.csv$|\.txt$/i.test(file.name)?readCsvRows(await file.text()):await readXlsxRows(file)}
@@ -1696,6 +1864,7 @@ async function saveSettings(btn){
     if(!showErrors(errs))return;
     const n={branch:$('setBranch').value.trim().toUpperCase(),area:$('setArea').value.trim(),manager:$('setManager').value.trim(),laborMax:num($('setLaborMax').value),cogMax:num($('setCogMax').value),slaMax:num($('setSlaMax').value),usdRate:num($('setRate').value),salesTarget:num($('setTarget').value),
       branches:DB.settings.branches};
+    if(!isAdmin())ORG_SET.forEach(k=>{if(k in n)n[k]=DB.settings[k]});
     const ch=diff({...DB.settings,branches:DB.settings.branches.join(', ')},{...n,branches:n.branches.join(', ')},SET_FIELDS);
     if(!ch.length){notify('wait','ไม่มีข้อมูลที่เปลี่ยนแปลง');return}
     const ok=await modal({title:'✏️ ยืนยันแก้ไขการตั้งค่า',body:chgHTML(ch),ok:'ยืนยัน',tone:'wait'});
@@ -1762,22 +1931,101 @@ const syncOn=()=>{const c=fbCfg();return !!(c.apiKey&&c.projectId&&c.refreshToke
 function h32(str){let h=0x811c9dc5;for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0).toString(36)}
 function entities(){
   const m={};
-  Object.entries(DB.reports).forEach(([k,r])=>m['report:'+k]={type:'report',id:k,date:r.date,branch:r.branch,data:r});
+  Object.entries(DB.reports).forEach(([k,r])=>m['report:'+k]={type:'report',id:k,date:r.date,branch:String(r.branch||'').toUpperCase(),data:r});
   DB.ai.forEach(a=>m['ai:'+a.id]={type:'ai',id:a.id,date:a.date,data:a});
-  DB.trash.forEach(t=>m['trash:'+t.id]={type:'trash',id:t.id,date:isoOf(t.deletedAt),data:t});
-  DB.audit.forEach(a=>m['audit:'+a.id]={type:'audit',id:a.id,date:isoOf(a.ts),data:a});
+  DB.trash.forEach(t=>m['trash:'+t.id]={type:'trash',id:t.id,date:isoOf(t.deletedAt),branch:recBranch(t),data:t});
+  DB.audit.forEach(a=>m['audit:'+a.id]={type:'audit',id:a.id,date:isoOf(a.ts),branch:String(a.branch||'').toUpperCase(),data:a});
   const os={};ORG_SET.forEach(k=>os[k]=DB.settings[k]);m['settings:org']={type:'settings',id:'org',data:os};
   return m;
 }
 /* หาสิ่งที่เปลี่ยนในเครื่อง (เทียบกับครั้งล่าสุดที่ซิงก์) แล้วใส่คิวรอส่ง */
 function collectChanges(){
   if(!syncOn()||!DB.sync.initDone) return;
-  const S=DB.sync,m=entities(),now=Date.now(),who=curUser();
+  const S=DB.sync,m=entities(),now=Date.now(),who=curUser();S.br=S.br||{};
   for(const [k,e] of Object.entries(m)){const hs=h32(JSON.stringify(e.data));
-    if(S.seen[k]!==hs){S.seen[k]=hs;S.outbox[k]={k,type:e.type,id:e.id,date:e.date||'',branch:e.branch||'',updatedAt:now,updatedBy:who,deleted:false}}}
-  for(const k of Object.keys(S.seen)) if(!m[k]&&!k.startsWith('audit:')){delete S.seen[k];
-    S.outbox[k]={k,type:k.slice(0,k.indexOf(':')),id:k.slice(k.indexOf(':')+1),date:'',branch:'',updatedAt:now,updatedBy:who,deleted:true}}
+    if(S.seen[k]!==hs){const c={k,type:e.type,id:e.id,date:e.date||'',branch:e.branch||'',updatedAt:now,updatedBy:who,deleted:false};
+      if(!canPush(c))continue;                       // ไม่มีสิทธิ์เขียน — เก็บไว้ในเครื่อง ไม่ส่ง
+      S.seen[k]=hs;S.br[k]=c.branch;S.outbox[k]=c}}
+  for(const k of Object.keys(S.seen)) if(!m[k]&&!k.startsWith('audit:')){const type=k.slice(0,k.indexOf(':')),id=k.slice(k.indexOf(':')+1);
+    const c={k,type,id,date:'',branch:S.br[k]||(type==='report'?(id.split('|')[1]||''):''),updatedAt:now,updatedBy:who,deleted:true};
+    delete S.seen[k];if(!canPush(c))continue;delete S.br[k];S.outbox[k]=c}
 }
+/* ======================= สิทธิ์ผู้ใช้ ======================= */
+/* admin = ผู้ดูแลระบบ · exec = ผู้บริหาร/Area (ดูทุกสาขา แก้ไม่ได้) · branch = ผู้จัดการสาขา (เฉพาะสาขาตัวเอง)
+   local = ยังไม่เชื่อมฐานข้อมูลกลาง (ใช้ข้อมูลในเครื่องเท่านั้น) · none = บัญชีไม่มีสิทธิ์ / ถูกปิด
+   หมายเหตุ: ตัวจริงบังคับที่ Firestore Rules — ส่วนนี้แค่ซ่อน/ล็อกปุ่มให้ตรงกัน */
+const ROLE_NAME={admin:'ผู้ดูแลระบบ',exec:'ผู้บริหาร / Area',branch:'ผู้จัดการสาขา',local:'ใช้งานในเครื่อง',none:'ไม่มีสิทธิ์'};
+const ROLE_DESC={admin:'ทำได้ทุกอย่าง รวมจัดการสาขา ผู้ใช้และสิทธิ์ ตั้งค่าองค์กร',exec:'ดู Dashboard รายงาน สถานะ ของทุกสาขา และส่งออก Excel ได้ — แก้ไขไม่ได้',branch:'กรอก/แก้ รายงานและของเสียได้เฉพาะสาขาตัวเอง — ไม่เห็นข้อมูลสาขาอื่น'};
+const PROFILE_EVERY=10*60000;
+function me(){if(!syncOn())return {role:'local',branches:[]};const p=PREFS.fb&&PREFS.fb.profile;return p&&p.role?p:{role:'none',branches:[]}}
+const role=()=>me().role;
+const myBranches=()=>(me().branches||[]).map(b=>String(b).toUpperCase());
+const isAdmin=()=>['admin','local'].includes(role());
+const seesAll=()=>['admin','exec','local'].includes(role());
+const canSeeBranch=b=>seesAll()||myBranches().includes(String(b||'').toUpperCase());
+const canEditBranch=b=>isAdmin()||(role()==='branch'&&myBranches().includes(String(b||'').toUpperCase()));
+const canEditAny=()=>isAdmin()||role()==='branch';
+const recBranch=t=>String((t&&t.ctx&&t.ctx.branch)||(t&&t.data&&t.data.branch)||(t&&t.branch)||'').toUpperCase();
+function noPerm(what){notify('bad',`ไม่มีสิทธิ์${what} — สิทธิ์ของคุณ: ${ROLE_NAME[role()]||role()}`);return false}
+/* เรคคอร์ดนี้ส่งขึ้นฐานข้อมูลกลางได้ไหม (ให้ตรงกับ Firestore Rules) */
+function canPush(c){const r=role();if(r==='admin')return true;if(r==='exec')return c.type==='audit';
+  if(r==='branch')return ['report','trash','audit'].includes(c.type)&&myBranches().includes(String(c.branch||'').toUpperCase());return false}
+const ROLE_HIDE={admin:[],local:['users'],exec:['users'],branch:['ai','branches','users'],none:['ai','branches','users','dash','status']};
+const roleHidden=v=>(ROLE_HIDE[role()]||[]).includes(v);
+function applyRoleUI(){
+  const r=role(),p=me();document.body.dataset.role=r;
+  document.querySelectorAll('#nav button[data-view]').forEach(b=>b.hidden=roleHidden(b.dataset.view));
+  // ฟอร์มแบบดูอย่างเดียว
+  const roRep=!canEditAny();
+  ['reportForm','wasteForm'].forEach(id=>$(id).querySelectorAll('input,select,textarea').forEach(el=>el.disabled=roRep));
+  $('aiForm').querySelectorAll('input,select,textarea').forEach(el=>el.disabled=!isAdmin());
+  ['setLaborMax','setCogMax','setSlaMax','setRate','setTarget'].forEach(id=>$(id).disabled=!isAdmin());
+  // ผู้จัดการสาขา: เลือกได้เฉพาะสาขาตัวเอง
+  if(r==='branch'){const mine=myBranches(),cur=$('selBranch').value.trim().toUpperCase();if(mine.length&&!mine.includes(cur)){$('selBranch').value=mine[0];rememberSel()}}
+  const ban=$('roleBanner');
+  const msg={exec:'👁️ สิทธิ์ผู้บริหาร / Area — ดูข้อมูลได้ทุกสาขา แต่แก้ไขไม่ได้',none:'⛔ บัญชีนี้ไม่มีสิทธิ์ใช้งาน หรือถูกปิดใช้งาน — ติดต่อผู้ดูแลระบบ',
+    branch:`🏪 ผู้จัดการสาขา — เห็นและแก้ได้เฉพาะสาขา ${esc(myBranches().map(brLabel).join(', ')||'-')}`}[r];
+  ban.hidden=!msg;ban.className='role-ban '+(r==='none'?'bad':r==='exec'?'wait':'ok');ban.innerHTML=msg||'';
+  $('roleTag').textContent=ROLE_NAME[r]||r;$('roleTag').className='role-tag r-'+r;$('roleTag').hidden=r==='local';
+  if(roleHidden(PREFS.view||'report')&&document.querySelector('.view.active')&&roleHidden(document.querySelector('.view.active').id.slice(5)))show('report');
+}
+/* ---------- อ่านสิทธิ์ของตัวเองจาก /users/{อีเมล} ---------- */
+function docToUser(d){
+  const f=(d&&d.fields)||{},s=x=>f[x]&&f[x].stringValue||'',n=x=>+(f[x]&&f[x].integerValue||0);
+  return {email:s('email'),name:s('name'),role:s('role'),branches:((f.branches&&f.branches.arrayValue&&f.branches.arrayValue.values)||[]).map(v=>String(v.stringValue||'').toUpperCase()),
+    active:!!(f.active&&f.active.booleanValue),updatedAt:n('updatedAt'),updatedBy:s('updatedBy'),createdAt:n('createdAt'),createdBy:s('createdBy')};
+}
+async function fbGetProfile(c,email,tok){
+  try{const d=tok?await fbFetch(fbUrl(c,'/users/'+encodeURIComponent(email.toLowerCase())),null,tok):await fbCall('/users/'+encodeURIComponent(email.toLowerCase()));return docToUser(d)}
+  catch(e){if(e.status===404||e.status===403)return null;throw e}
+}
+function profileProblem(p){
+  if(!p)return 'บัญชีนี้ยังไม่ได้รับสิทธิ์ใช้งาน — ให้ผู้ดูแลระบบเพิ่มที่หน้า 👥 ผู้ใช้และสิทธิ์';
+  if(!p.active)return 'บัญชีนี้ถูกปิดใช้งาน — ติดต่อผู้ดูแลระบบ';
+  if(!ROLE_DESC[p.role])return 'สิทธิ์ของบัญชีนี้ไม่ถูกต้อง — ติดต่อผู้ดูแลระบบ';
+  if(p.role==='branch'&&!p.branches.length)return 'บัญชีผู้จัดการสาขานี้ยังไม่ได้ผูกสาขา — ติดต่อผู้ดูแลระบบ';
+  return '';
+}
+/* เรียกทุกครั้งที่ซิงก์ (เช็กจริงทุก 10 นาที หรือเมื่อยังไม่เคยดึงข้อมูล) */
+async function fbRefreshProfile(force){
+  const S=DB.sync;if(!force&&S.initDone&&Date.now()-(PREFS.fb.profAt||0)<PROFILE_EVERY)return;
+  const c=fbCfg(),p=await fbGetProfile(c,c.email),old=PREFS.fb.profile||{},bad=profileProblem(p);
+  if(bad){PREFS.fb.profile={role:'none',branches:[],email:c.email};PREFS.fb.profAt=Date.now();savePrefs();applyRoleUI();throw new FbError(bad,'NO_PROFILE',403)}
+  const changed=old.role!==p.role||JSON.stringify(old.branches||[])!==JSON.stringify(p.branches);
+  PREFS.fb.profile=p;PREFS.fb.profAt=Date.now();savePrefs();
+  if(changed){if(old.role){S.initDone=false;S.cur=null;notify('wait','สิทธิ์ของคุณเปลี่ยนเป็น '+ROLE_NAME[p.role]+(p.role==='branch'?' · สาขา '+p.branches.join(', '):''))}applyRoleUI();refreshCommon()}
+}
+/* ผู้จัดการสาขา: คิวรีต้องกรองเฉพาะสาขาตัวเอง (กฎฐานข้อมูลบังคับ) */
+const brFilter=()=>role()==='branch'?{fieldFilter:{field:{fieldPath:'branch'},op:'IN',value:{arrayValue:{values:myBranches().slice(0,30).map(fsS)}}}}:null;
+const andWhere=(...fs)=>{fs=fs.filter(Boolean);return !fs.length?undefined:fs.length===1?fs[0]:{compositeFilter:{op:'AND',filters:fs}}};
+/* ผู้จัดการสาขา: ดึงค่าตั้งค่าองค์กร (รายชื่อสาขา เกณฑ์ เป้า) แยก เพราะไม่อยู่ในคิวรีสาขา */
+async function fbPullSettings(force){
+  if(role()!=='branch')return 0;const S=DB.sync;
+  if(!force&&Date.now()-(S.setAt||0)<PROFILE_EVERY)return 0;
+  let n=0;try{const d=await fbCall('/records/'+encodeURIComponent(docId('settings:org')));if(applyRemote(docToRec(d)))n++}catch(e){if(e.status!==404)throw e}
+  S.setAt=Date.now();return n;
+}
+
 /* ---------- Firebase REST ---------- */
 const FB_ERR={EMAIL_NOT_FOUND:'ไม่พบอีเมลนี้ในระบบ',INVALID_PASSWORD:'รหัสผ่านไม่ถูกต้อง',INVALID_LOGIN_CREDENTIALS:'อีเมลหรือรหัสผ่านไม่ถูกต้อง',
   USER_DISABLED:'บัญชีนี้ถูกปิดใช้งาน — ติดต่อผู้ดูแลระบบ',TOO_MANY_ATTEMPTS_TRY_LATER:'ลองผิดหลายครั้งเกินไป — รอสักครู่แล้วลองใหม่',
@@ -1872,6 +2120,7 @@ function applyRemote(rec){
   const S=DB.sync,pend=S.outbox[rec.k];
   if(pend&&pend.updatedAt>rec.updatedAt) return false;           // ในเครื่องใหม่กว่า — รอส่ง
   if(pend) delete S.outbox[rec.k];
+  (S.br=S.br||{})[rec.k]=rec.branch;
   const cur=entityData(rec.type,rec.id);
   if(rec.deleted){delete S.seen[rec.k];if(cur&&rec.type!=='settings'&&rec.type!=='audit'){removeEntity(rec.type,rec.id);return true}return false}
   if(rec.data==null) return false;
@@ -1887,9 +2136,9 @@ const revOrder=dir=>[{field:{fieldPath:'rev'},direction:dir},{field:{fieldPath:'
 /* ดึงครั้งแรก: ข้อมูลย้อนหลังตามจำนวนวัน + ค่าตั้งค่าองค์กร */
 async function fbInitialPull(){
   const S=DB.sync,from=shiftDate(todayISO(),-fbCfg().days);let n=0;
-  const last=await fbQuery({orderBy:revOrder('DESCENDING'),limit:1});
+  const last=await fbQuery({where:andWhere(brFilter()),orderBy:revOrder('DESCENDING'),limit:1});
   for(let cur=null,p=0;p<200;p++){
-    const q={where:{fieldFilter:{field:{fieldPath:'date'},op:'GREATER_THAN_OR_EQUAL',value:fsS(from)}},orderBy:[{field:{fieldPath:'date'},direction:'ASCENDING'},{field:{fieldPath:'__name__'},direction:'ASCENDING'}],limit:FB_PAGE};
+    const q={where:andWhere({fieldFilter:{field:{fieldPath:'date'},op:'GREATER_THAN_OR_EQUAL',value:fsS(from)}},brFilter()),orderBy:[{field:{fieldPath:'date'},direction:'ASCENDING'},{field:{fieldPath:'__name__'},direction:'ASCENDING'}],limit:FB_PAGE};
     if(cur)q.startAt={values:[fsS(cur.date),{referenceValue:cur.name}],before:false};
     const rows=await fbQuery(q);rows.forEach(r=>{if(applyRemote(r))n++});
     if(rows.length<FB_PAGE)break;cur=rows[rows.length-1];
@@ -1902,7 +2151,7 @@ async function fbInitialPull(){
 async function fbPull(){
   const S=DB.sync;let n=0;
   for(let p=0;p<50;p++){
-    const q={orderBy:revOrder('ASCENDING'),limit:FB_PAGE};
+    const q={where:andWhere(brFilter()),orderBy:revOrder('ASCENDING'),limit:FB_PAGE};
     if(S.cur)q.startAt={values:[{timestampValue:S.cur.rev},{referenceValue:S.cur.name}],before:false};
     const rows=await fbQuery(q);rows.forEach(r=>{if(applyRemote(r))n++});
     if(rows.length)S.cur=curOf(rows[rows.length-1]);
@@ -1937,10 +2186,11 @@ async function syncNow(manual,depth=0){
   syncing=true;setSyncState('busy');
   const S=DB.sync;let applied=0,more=false,ok=false,errs=[];
   try{
-    if(!S.initDone){applied+=await fbInitialPull();S.initDone=true}
+    await fbRefreshProfile();
+    if(!S.initDone){applied+=await fbInitialPull();S.initDone=true;S.setAt=Date.now()}
     collectChanges();
     const p=await fbPush();applied+=p.applied;errs=p.errs;more=p.more;
-    applied+=await fbPull();
+    applied+=await fbPull();applied+=await fbPullSettings();
     S.lastOk=Date.now();S.lastErr=errs[0]||'';
     persist();ok=true;
     if(applied) afterRemoteApply();
@@ -1948,6 +2198,7 @@ async function syncNow(manual,depth=0){
   }catch(e){
     S.lastErr=e.message;persist();
     if(/TOKEN_EXPIRED|INVALID_REFRESH_TOKEN|USER_DISABLED|USER_NOT_FOUND/.test(e.code||'')){PREFS.fb.refreshToken='';savePrefs();fbTok={t:'',exp:0};notify('bad','ต้องเข้าสู่ระบบฐานข้อมูลกลางใหม่: '+e.message)}
+    else if(e.code==='NO_PROFILE') notify('bad','ซิงก์ไม่ได้: '+e.message);
     else if(manual) notify('bad','ซิงก์ไม่สำเร็จ: '+e.message);
   }
   finally{syncing=false;setSyncState()}
@@ -1961,7 +2212,7 @@ function afterRemoteApply(){
   const v=PREFS.view;
   if(v==='report'){if(!dirty)loadCurrent();else notify('wait','มีข้อมูลใหม่จากสาขาอื่น — ฟอร์มที่กำลังแก้ยังไม่ถูกเปลี่ยน')}
   else if(v==='waste'){renderWaste();selInfo()}
-  else ({history:renderHistory,dash:renderDash,ai:renderAI,audit:renderAudit,trash:renderTrash,branches:renderBranches,status:renderStatus,settings:renderSyncInfo})[v]?.();
+  else ({history:renderHistory,dash:renderDash,ai:renderAI,audit:renderAudit,trash:renderTrash,branches:renderBranches,status:renderStatus,users:renderUsers,settings:renderSyncInfo})[v]?.();
 }
 function setSyncState(st){
   const p=$('syncPill'),c=fbCfg();
@@ -2007,14 +2258,17 @@ async function syncLogin(btn){
     if(!navigator.onLine)return notify('bad','เข้าสู่ระบบไม่ได้: ออฟไลน์อยู่ — ลองใหม่เมื่อมีอินเทอร์เน็ต');
     let r;try{r=await fbSignIn(cfg,cfg.email,pass)}catch(e){$('syPass').value='';return notify('bad','เข้าสู่ระบบไม่สำเร็จ: '+e.message)}
     $('syPass').value='';
+    let prof;try{prof=await fbGetProfile(cfg,r.email,fbTok.t)}catch(e){fbTok={t:'',exp:0};return notify('bad','เข้าสู่ระบบไม่สำเร็จ: '+e.message)}
+    {const bad=profileProblem(prof);if(bad){fbTok={t:'',exp:0};return notify('bad','เข้าสู่ระบบไม่สำเร็จ: '+bad)}}
     const old=fbCfg(),same=old.projectId===cfg.projectId&&DB.sync.initDone;
     const nR=Object.keys(DB.reports).length;
     const ok=await modal({title:same?'🔁 ยืนยันเปลี่ยนบัญชี':'☁️ ยืนยันเชื่อมต่อฐานข้อมูลกลาง',
-      body:`<p>บัญชี <b>${esc(r.email)}</b> · โปรเจกต์ <b>${esc(cfg.projectId)}</b></p><ul>${same?'<li>ข้อมูลในเครื่องยังซิงก์ต่อเหมือนเดิม — เปลี่ยนแค่บัญชีที่ใช้บันทึก</li>':`<li>ดึงข้อมูลของทุกสาขาย้อนหลัง ${cfg.days} วันมาที่เครื่องนี้</li><li>ส่งข้อมูลในเครื่องนี้ (รายงาน ${fmt(nR)} รายการ) ขึ้นฐานข้อมูลกลาง — ถ้าวัน/สาขาเดียวกันมีในฐานข้อมูลกลางแล้ว จะใช้ของฐานข้อมูลกลาง</li>`}<li>ซิงก์อัตโนมัติทุกครั้งที่บันทึก และทุก 2 นาที</li></ul>`,
+      body:`<p>บัญชี <b>${esc(r.email)}</b> · โปรเจกต์ <b>${esc(cfg.projectId)}</b></p><p>สิทธิ์: <span class="role-tag r-${prof.role}">${ROLE_NAME[prof.role]}</span>${prof.role==='branch'?' สาขา <b>'+esc(prof.branches.join(', '))+'</b>':''}</p><ul>${same?'<li>ข้อมูลในเครื่องยังซิงก์ต่อเหมือนเดิม — เปลี่ยนแค่บัญชีที่ใช้บันทึก</li>':`<li>ดึงข้อมูลของทุกสาขาย้อนหลัง ${cfg.days} วันมาที่เครื่องนี้</li><li>ส่งข้อมูลในเครื่องนี้ (รายงาน ${fmt(nR)} รายการ) ขึ้นฐานข้อมูลกลาง — ถ้าวัน/สาขาเดียวกันมีในฐานข้อมูลกลางแล้ว จะใช้ของฐานข้อมูลกลาง</li>`}<li>ซิงก์อัตโนมัติทุกครั้งที่บันทึก และทุก 2 นาที</li></ul>`,
       ok:same?'ยืนยันเปลี่ยน':'เชื่อมต่อ',tone:'info'});
     if(!ok){fbTok={t:'',exp:0};return notify('wait','ยกเลิก — ยังไม่ได้เชื่อมต่อ')}
     if(!same) DB.sync={seen:{},outbox:{},cur:null,initDone:false,lastOk:0,lastErr:''};
-    PREFS.fb={...cfg,email:r.email,refreshToken:r.refreshToken};savePrefs();
+    {const op=(PREFS.fb&&PREFS.fb.profile)||{};if(same&&(op.role!==prof.role||JSON.stringify(op.branches||[])!==JSON.stringify(prof.branches))){DB.sync.initDone=false;DB.sync.cur=null}}
+    PREFS.fb={...cfg,email:r.email,refreshToken:r.refreshToken,profile:prof,profAt:Date.now()};savePrefs();applyRoleUI();refreshCommon();
     audit(same?'แก้ไข':'สร้าง','ตั้งค่า','เชื่อมต่อฐานข้อมูลกลาง',[{f:'บัญชี',from:old.email,to:r.email},{f:'โปรเจกต์',from:old.projectId,to:cfg.projectId}]);
     persist();setSyncState();
     if(await syncNow(false)) notify('ok','เชื่อมต่อฐานข้อมูลกลางสำเร็จ — ซิงก์ข้อมูลแล้ว');
@@ -2029,7 +2283,7 @@ async function syncOff(btn){
     if(!ok)return notify('wait','ยังเชื่อมต่ออยู่เหมือนเดิม');
     PREFS.fb={apiKey:PREFS.fb&&PREFS.fb.apiKey||'',projectId:PREFS.fb&&PREFS.fb.projectId||'',emu:PREFS.fb&&PREFS.fb.emu||'',days:c.days};savePrefs();fbTok={t:'',exp:0};
     DB.sync={seen:{},outbox:{},cur:null,initDone:false,lastOk:0,lastErr:''};
-    audit('ลบ','ตั้งค่า','ออกจากระบบฐานข้อมูลกลาง',[{f:'บัญชี',from:c.email,to:''}]);persist();setSyncState();loadSyncForm();
+    audit('ลบ','ตั้งค่า','ออกจากระบบฐานข้อมูลกลาง',[{f:'บัญชี',from:c.email,to:''}]);persist();setSyncState();loadSyncForm();applyRoleUI();refreshCommon();
     notify('ok','ออกจากระบบแล้ว — ข้อมูลในเครื่องยังอยู่ครบ');
   });
 }
@@ -2057,12 +2311,12 @@ function setupPWA(){
 }
 
 function show(v){
-  if(!document.getElementById('view-'+v)) v='report';
+  if(!document.getElementById('view-'+v)||roleHidden(v)) v='report';
   document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===v));
   document.querySelectorAll('.view').forEach(s=>s.classList.toggle('active',s.id==='view-'+v));
   document.body.classList.toggle('on-dash',v==='dash');
   $('selector').style.display=(v==='report'||v==='waste')?'':'none';
-  ({history:renderHistory,dash:renderDash,ai:renderAI,audit:renderAudit,trash:renderTrash,branches:renderBranches,status:renderStatus,settings:()=>{loadSettings();loadSyncForm()}})[v]?.();
+  ({history:renderHistory,dash:renderDash,ai:renderAI,audit:renderAudit,trash:renderTrash,branches:renderBranches,status:renderStatus,users:()=>{renderUsers();loadUsers(false)},settings:()=>{loadSettings();loadSyncForm()}})[v]?.();
   if(v==='waste'&&!$('w_rec').value)$('w_rec').value=DB.reports[curKey()]?.manager||DB.settings.manager||PREFS.user||'';
   PREFS.view=v;savePrefs();document.body.classList.remove('nav-open');window.scrollTo(0,0);
 }
@@ -2098,7 +2352,7 @@ async function init(){
   ['hFrom','dFrom'].forEach(id=>$(id).value=f[id]||m1);['hTo','dTo'].forEach(id=>$(id).value=f[id]||t);
   $('sFrom').value=f.sFrom||shiftDate(t,-6);$('sTo').value=f.sTo||t;$('sOnlyMiss').checked=!!f.sOnlyMiss;
   ['auEntity','auAction'].forEach(id=>$(id).value=f[id]||'');
-  refreshCommon();loadCurrent();resetAiForm();
+  applyRoleUI();refreshCommon();loadCurrent();resetAiForm();
 
   // จำค่าที่ผู้ใช้เลือก
   document.querySelectorAll('[data-remember]').forEach(el=>el.addEventListener('change',()=>{PREFS.f=PREFS.f||{};PREFS.f[el.id]=el.value;savePrefs()}));
@@ -2146,6 +2400,8 @@ async function init(){
   ['auEntity','auAction'].forEach(id=>$(id).addEventListener('change',renderAudit));$('auSearch').oninput=renderAudit;
   delegate('trashTable',trashAction);
   delegate('brTable',branchAction);
+  delegate('userTable',(act,id,btn)=>act==='edit'?saveUser(btn,id):toggleUser(id,btn));
+  $('btnAddUser').onclick=e=>saveUser(e.currentTarget);$('uSearch').oninput=renderUsers;$('btnUserReload').onclick=e=>loadUsers(true,e.currentTarget);
   $('stQuick').onclick=e=>{const b=e.target.closest('button[data-q]');if(b)stQuick(b.dataset.q)};
   ['sFrom','sTo','sArea'].forEach(id=>$(id).addEventListener('change',renderStatus));$('sSearch').oninput=renderStatus;
   $('sOnlyMiss').onchange=e=>{PREFS.f=PREFS.f||{};PREFS.f.sOnlyMiss=e.target.checked;savePrefs();renderStatus()};
@@ -2163,13 +2419,14 @@ async function init(){
     const c=await addBranch(e.currentTarget,typed&&!DB.settings.branches.includes(typed)?{code:typed}:{});
     if(c){$('selBranch').value=c;$('selBranch').dispatchEvent(new Event('change'))}};
   $('btnEmptyTrash').onclick=e=>locked(e.currentTarget,'…',async()=>{
+    if(!isAdmin())return noPerm(' ล้างถังขยะ');
     if(!DB.trash.length)return notify('wait','ถังขยะว่างอยู่แล้ว');
     if(!(await modal({title:'⛔ ยืนยันล้างถังขยะ',body:`<p>ลบถาวร ${DB.trash.length} รายการ?</p><p class="txt-bad">ไม่สามารถกู้คืนได้อีก</p>`,ok:'ลบถาวรทั้งหมด',tone:'bad'})))return notify('wait','ยกเลิก');
     DB.trash.forEach(t=>audit('ลบถาวร','ถังขยะ',t.label,[]));DB.trash=[];commit('ล้างถังขยะแล้ว');renderTrash()});
   // settings / backup
   $('btnSaveSet').onclick=e=>saveSettings(e.currentTarget);
   $('btnBackup').onclick=()=>{try{download(`OKJ_daily_backup_${todayISO()}.json`,JSON.stringify({...DB,sync:undefined},null,1),'application/json');notify('ok','ดาวน์โหลดไฟล์สำรองแล้ว')}catch(err){notify('bad','สำรองไม่สำเร็จ: '+err.message)}};
-  $('fileRestore').onchange=e=>{const file=e.target.files[0];if(!file)return;e.target.value='';const rd=new FileReader();
+  $('fileRestore').onchange=e=>{const file=e.target.files[0];if(!file)return;if(!isAdmin()){e.target.value='';return noPerm(' กู้คืนข้อมูลจากไฟล์')}e.target.value='';const rd=new FileReader();
     rd.onerror=()=>notify('bad','กู้คืนไม่สำเร็จ: อ่านไฟล์ไม่ได้');
     rd.onload=async()=>{let d;try{d=JSON.parse(rd.result);if(!d||!d.reports)throw new Error('ไม่ใช่ไฟล์สำรองของแอปนี้')}catch(err){return notify('bad','กู้คืนไม่สำเร็จ: ไฟล์ไม่ถูกต้อง ('+err.message+')')}
       d=normalize(d);const nR=Object.keys(d.reports).length,dup=Object.keys(d.reports).filter(k=>DB.reports[k]).length;
@@ -2180,6 +2437,7 @@ async function init(){
       commit(`กู้คืนสำเร็จ: รายงาน ${nR} รายการ`);loadCurrent()};
     rd.readAsText(file)};
   $('btnWipe').onclick=e=>locked(e.currentTarget,'…',async()=>{
+    if(!isAdmin())return noPerm(' ล้างข้อมูลทั้งหมด');
     const n=Object.keys(DB.reports).length+DB.ai.length;if(!n)return notify('wait','ไม่มีข้อมูลให้ลบ');
     if(!(await modal({title:'🗑️ ยืนยันย้ายข้อมูลทั้งหมดไปถังขยะ',body:`<p>ย้ายรายงาน ${Object.keys(DB.reports).length} รายการ และค่าใช้จ่าย AI ${DB.ai.length} รายการ ไปถังขยะ?</p><p class="hint">กู้คืนได้ภายใน ${TRASH_DAYS} วัน</p>${syncOn()?'<p class="txt-bad">⚠️ เชื่อมต่อฐานข้อมูลกลางอยู่ — ข้อมูลของทุกสาขาในฐานข้อมูลกลางจะถูกย้ายไปถังขยะด้วย</p>':''}`,ok:'ย้ายไปถังขยะ',tone:'bad'})))return notify('wait','ยกเลิก');
     Object.entries(DB.reports).forEach(([k,r])=>toTrash('report',r,{key:k},`รายงาน ${thDate(r.date)} ${r.branch}`));DB.ai.forEach(a=>toTrash('ai',a,null,`ค่าใช้จ่าย AI ${thDate(a.date)} ${a.service} ${fmt(aiTHB(a),2)} บาท`));
