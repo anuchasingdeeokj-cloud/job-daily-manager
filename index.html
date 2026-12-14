@@ -2,7 +2,7 @@
 <html lang="th" data-theme="light">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=5, user-scalable=yes, viewport-fit=cover">
 <meta name="description" content="Job Daily Manager — รายงานประจำวันผู้จัดการร้าน Ohkajhu · To P'Zoll">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
@@ -19,7 +19,7 @@
 (function(){var sys=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light',t=sys;
 try{var p=JSON.parse(localStorage.getItem('okj_daily_prefs')||'{}');if(p.theme)t=p.theme;}catch(e){}
 document.documentElement.setAttribute('data-theme',t);
-try{var fz=(JSON.parse(localStorage.getItem('okj_daily_prefs')||'{}').fontSize)||'m';document.documentElement.setAttribute('data-fs',fz);}catch(e){document.documentElement.setAttribute('data-fs','m');}})();
+try{var pz=JSON.parse(localStorage.getItem('okj_daily_prefs')||'{}'),zz=+pz.zoom||({s:90,m:100,l:120})[pz.fontSize]||100;zz=Math.min(150,Math.max(matchMedia('(pointer:coarse)').matches?90:70,zz));document.documentElement.style.setProperty('--z',zz/100);}catch(e){}})();
 </script>
 <style>
 /* ============ ตัวแปรสี (ใช้ชุดเดียวทั้งแอป) ============ */
@@ -84,7 +84,7 @@ button{font:inherit}
 .st-cell.ok{background:var(--ok-bg);color:var(--ok)}.st-cell.late,.st-cell.wait{background:var(--wait-bg);color:var(--wait)}.st-cell.miss{background:var(--bad-bg);color:var(--bad)}
 .st-cell.wait{border-style:dashed;border-color:var(--wait)}
 button.st-cell:hover,button.st-cell:focus-visible{outline:2px solid var(--focus);outline-offset:1px}
-.st-miss{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px}
+.st-miss{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));gap:10px}
 .st-m{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--surface-2)}
 .st-m .h{display:flex;gap:6px;align-items:baseline;flex-wrap:wrap}.st-m .h span{margin-left:auto;font-weight:700;font-size:13px}
 .st-m .ds{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
@@ -104,7 +104,7 @@ body:is([data-role="exec"],[data-role="branch"],[data-role="none"]) :is(#btnAiAd
 .rp{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:10px;cursor:pointer;background:var(--surface)}
 .rp input{grid-row:span 2;width:20px;height:20px;min-height:0}.rp small{color:var(--muted);font-size:12px}
 .rp:has(input:checked){border-color:var(--brand);background:var(--brand-soft)}.rp.is-off{opacity:.55;cursor:not-allowed}
-.u-brs{max-height:240px;overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:4px;border:1px solid var(--line);border-radius:10px;padding:6px;margin-top:6px}
+.u-brs{max-height:240px;overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(210px,100%),1fr));gap:4px;border:1px solid var(--line);border-radius:10px;padding:6px;margin-top:6px}
 .u-br{display:flex;gap:8px;align-items:center;padding:6px 8px;border-radius:8px;cursor:pointer;min-height:40px}.u-br:hover{background:var(--surface-2)}
 .u-br span{color:var(--muted);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.u-br input{width:18px;height:18px;min-height:0;flex:none}
 @media (max-width:760px){.role-help{grid-template-columns:1fr}#roleTag{display:none}}
@@ -140,20 +140,26 @@ body:is([data-role="exec"],[data-role="branch"],[data-role="none"]) :is(#btnAiAd
 details.adv{border:1px dashed var(--line);border-radius:10px;padding:8px 12px;margin-bottom:10px}
 details.adv summary{cursor:pointer;color:var(--muted);font-weight:600}
 details.adv[open] summary{margin-bottom:8px}
-.sy-stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:12px}
+.sy-stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(170px,100%),1fr));gap:10px;margin-top:12px}
 .sy-stat>div{background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
 .sy-stat .l{font-size:12px;color:var(--muted)}.sy-stat .v{font-weight:700;margin-top:2px;word-break:break-word}
 #btnUser{cursor:pointer}
 
 /* ============ ขนาดตัวอักษร (เล็ก / กลาง / ใหญ่) ============ */
 html{--z:1}
-html[data-fs="s"]{--z:.88}
-html[data-fs="l"]{--z:1.18}
+html,body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .layout,.modal{zoom:var(--z)}
 .fs-seg{display:inline-flex;border:1px solid var(--top-line);border-radius:10px;overflow:hidden;background:var(--top-btn)}
 .fs-seg button{min-height:40px;min-width:36px;border:0;background:transparent;color:var(--top-ink);cursor:pointer;font-weight:700;padding:0 8px;line-height:1}
 .fs-seg button+button{border-left:1px solid var(--top-line)}
-.fs-seg button[data-fs="s"]{font-size:12px}.fs-seg button[data-fs="m"]{font-size:15px}.fs-seg button[data-fs="l"]{font-size:19px}
+.fs-seg button{font-size:18px}.fs-seg button.zp{font-size:13px;min-width:52px;font-variant-numeric:tabular-nums}
+.fs-seg button:disabled{opacity:.35;cursor:not-allowed}
+.st-d span{font-size:12px!important}
+html.ew-s .ex-kpis,html.ew-s .st-kpis{grid-template-columns:1fr}
+.role-tag[hidden],.role-ban[hidden]{display:none!important}
+html.ew-s .page-title{flex-wrap:wrap;row-gap:2px}html.ew-s .page-title small{flex-basis:100%;margin:0}
+html.ew-s .seg{display:grid;grid-template-columns:1fr 1fr;width:100%}html.ew-s .seg button{white-space:nowrap}#sOnlyMiss{width:22px;height:22px}
+@media (pointer:coarse){label.chk{min-height:44px;display:inline-flex;align-items:center;gap:8px}}
 .fs-seg button.on{background:var(--top-ink);color:var(--top-bg)}
 .fs-seg button:focus-visible{outline:2px solid var(--focus);outline-offset:-2px}
 
@@ -189,7 +195,7 @@ main{flex:1;min-width:0;padding:18px;max-width:1150px;margin:0 auto}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:14px;box-shadow:var(--shadow)}
 .card h2{font-size:16px;margin:0 0 12px;color:var(--ink)}
 html[data-theme="dark"] .card h2{color:var(--brand)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(200px,100%),1fr));gap:12px 14px}
 label.f{display:flex;flex-direction:column;gap:5px;font-size:13px;color:var(--muted)}
 label.f.full{grid-column:1/-1}
 label.f.span2{grid-column:span 2}
@@ -232,7 +238,7 @@ td.act{white-space:nowrap}
 .t3{background:var(--tag3-bg);color:var(--tag3-ink)}.t4{background:var(--tag4-bg);color:var(--tag4-ink)}
 .t-ok{background:var(--ok-bg);color:var(--ok)}.t-wait{background:var(--wait-bg);color:var(--wait)}.t-bad{background:var(--bad-bg);color:var(--bad)}
 .txt-bad{color:var(--bad);font-weight:600}.txt-wait{color:var(--wait);font-weight:600}.txt-ok{color:var(--ok);font-weight:600}
-.kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:10px;margin-bottom:14px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(175px,100%),1fr));gap:10px;margin-bottom:14px}
 .kpi{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;box-shadow:var(--shadow)}
 .kpi .l{font-size:12px;color:var(--muted)}.kpi .v{font-size:22px;font-weight:700;margin-top:4px;font-variant-numeric:tabular-nums}
 .kpi .v.bad{color:var(--bad)}
@@ -254,7 +260,7 @@ body.on-dash main{max-width:1560px}
 .seg button+button{border-left:1px solid var(--input-line)}
 .seg button:hover{background:var(--surface-2)}
 .seg button.on{background:var(--brand);color:var(--brand-ink);font-weight:600}
-.ex-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:12px;margin-bottom:12px}
+.ex-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(235px,100%),1fr));gap:12px;margin-bottom:12px}
 .xk{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;gap:12px;align-items:center;box-shadow:var(--shadow);min-width:0}
 .xk .l{font-size:12px;color:var(--muted)}.xk .v{font-size:22px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1.25}.xk .s{font-size:12px}
 .ring{flex:0 0 62px;width:62px;height:62px}
@@ -300,7 +306,7 @@ body.on-dash main{max-width:1560px}
 .alert.wait{border-color:var(--wait);background:var(--wait-bg);color:var(--wait)}
 .alert.bad{border-color:var(--bad);background:var(--bad-bg);color:var(--bad)}
 .alert .t{font-weight:700}.alert .d{color:var(--ink);margin-top:3px;font-size:12.5px;word-break:break-word}
-.ex-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);margin-bottom:6px;overflow:hidden}
+.ex-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(215px,100%),1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);margin-bottom:6px;overflow:hidden}
 .sc{display:flex;gap:12px;align-items:center;padding:14px 16px;background:var(--surface);min-width:0}
 .sc .ico{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:2px solid var(--c1);color:var(--c1);font-weight:700;flex:0 0 40px;font-size:14px}
 .sc .ico.wait{border-color:var(--wait);color:var(--wait)}.sc .ico.acc{border-color:var(--accent);color:var(--accent)}
@@ -377,7 +383,7 @@ body.on-dash main{max-width:1560px}
     <span class="pill" id="netStatus" title="แอปทำงานได้แม้ไม่มีอินเทอร์เน็ต"><span class="dot"></span><span>ออนไลน์</span></span>
     <span id="roleTag" class="role-tag" hidden></span>
     <button class="pill" id="btnUser" title="เปลี่ยนชื่อผู้ใช้งาน">👤 <span class="uname" id="userName">-</span></button>
-    <div class="fs-seg" id="fsSeg" role="group" aria-label="ขนาดตัวอักษร"><button data-fs="s" title="ตัวอักษรเล็ก" aria-label="ตัวอักษรเล็ก">ก</button><button data-fs="m" title="ตัวอักษรกลาง" aria-label="ตัวอักษรกลาง">ก</button><button data-fs="l" title="ตัวอักษรใหญ่" aria-label="ตัวอักษรใหญ่">ก</button></div>
+    <div class="fs-seg" id="fsSeg" role="group" aria-label="ซูมหน้าจอ"><button data-z="-" title="ซูมออก (Ctrl + −)" aria-label="ซูมออก">−</button><button data-z="0" class="zp" id="zoomPct" title="กลับเป็น 100%" aria-label="ขนาดปัจจุบัน กดเพื่อกลับเป็น 100%">100%</button><button data-z="+" title="ซูมเข้า (Ctrl + +)" aria-label="ซูมเข้า">+</button></div>
     <button class="icon-btn theme" id="btnTheme" title="สลับโหมดมืด / สว่าง" aria-label="สลับโหมดมืด / สว่าง"><span id="themeIcon">🌙</span><span class="lbl" id="themeLbl">โหมดมืด</span></button>
   </div>
 </header>
@@ -663,7 +669,7 @@ body.on-dash main{max-width:1560px}
       <div class="card">
         <h2>การแสดงผล</h2>
         <div class="grid">
-          <label class="f">ขนาดตัวอักษร<select id="setFont"><option value="s">เล็ก</option><option value="m">กลาง (ค่าเริ่มต้น)</option><option value="l">ใหญ่</option></select></label>
+          <label class="f">ซูมหน้าจอ / ขนาดตัวอักษร<select id="setFont"><option value="70">70%</option><option value="80">80%</option><option value="90">90% (เล็ก)</option><option value="100">100% (กลาง · ค่าเริ่มต้น)</option><option value="110">110%</option><option value="120">120% (ใหญ่)</option><option value="130">130%</option><option value="140">140%</option><option value="150">150%</option></select></label>
           <label class="f">ธีม<select id="setTheme"><option value="">ตามการตั้งค่าเครื่อง</option><option value="light">สว่าง</option><option value="dark">มืด</option></select></label>
         </div>
       </div>
@@ -691,8 +697,13 @@ body.on-dash main{max-width:1560px}
 
 <script>
 /* ======================= เวอร์ชัน / บันทึกการอัปเดต ======================= */
-const APP_VERSION='2.9.0';
+const APP_VERSION='2.9.1';
 const CHANGELOG=[
+  {v:'2.9.1', d:'15/12/2569', items:[
+    'ปุ่มซูมหน้าจอ − / + ที่มุมขวาบน (70% – 150%) กดตัวเลขเพื่อกลับเป็น 100% — จำค่าไว้ทุกครั้ง',
+    'ซูมด้วยนิ้ว (บีบ/ถ่าง) บนมือถือและ iPad ได้ และ Ctrl + / Ctrl − บนคอม',
+    'ปรับหน้าจอให้พอดีกับมือถือ / iPad / คอม ทุกระดับซูม',
+  ]},
   {v:'2.9.0', d:'15/12/2569', items:[
     'สิทธิ์ผู้ใช้ 3 ระดับ: ผู้ดูแลระบบ · ผู้บริหาร/Area (ดูทุกสาขา แก้ไม่ได้) · ผู้จัดการสาขา (เฉพาะสาขาตัวเอง)',
     'บังคับสิทธิ์ที่ฐานข้อมูลกลาง — ผู้จัดการสาขาไม่ได้รับข้อมูลของสาขาอื่นเลย',
@@ -908,16 +919,23 @@ function showErrors(errs,root){
 
 /* ======================= ธีม / เมนู / สถานะเน็ต ======================= */
 const sysDark=window.matchMedia?matchMedia('(prefers-color-scheme: dark)'):null;
-const FS_NAME={s:'เล็ก',m:'กลาง',l:'ใหญ่'};
+const ZOOMS=[70,80,90,100,110,120,130,140,150];
+/* ความกว้างจริงหลังซูม — จอแคบมาก (มือถือ + ซูมใหญ่) จัดการ์ดเป็นคอลัมน์เดียว */
+function ewClass(){const ew=innerWidth/(parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--z'))||1);document.documentElement.classList.toggle('ew-s',ew<440)}
+addEventListener('resize',()=>ewClass());
+const ZMIN=()=>matchMedia('(pointer:coarse)').matches?90:70; // จอสัมผัส: ไม่ให้เล็กกว่า 90% (ปุ่มเล็กเกินกด) — บีบนิ้วซูมออกได้อยู่แล้ว
+const curZoom=()=>{let z=+PREFS.zoom||({s:90,m:100,l:120})[PREFS.fontSize]||100;z=Math.max(ZMIN(),z);return ZOOMS.reduce((a,b)=>Math.abs(b-z)<Math.abs(a-z)?b:a)};
 function applyFont(){
-  const v=FS_NAME[PREFS.fontSize]?PREFS.fontSize:'m';
-  document.documentElement.setAttribute('data-fs',v);
-  document.querySelectorAll('#fsSeg button').forEach(b=>{const on=b.dataset.fs===v;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
-  $('setFont').value=v;
+  const z=curZoom();
+  document.documentElement.style.setProperty('--z',z/100);document.documentElement.removeAttribute('data-fs');
+  $('zoomPct').textContent=z+'%';ewClass();
+  document.querySelector('#fsSeg [data-z="-"]').disabled=z<=ZMIN();[...$('setFont').options].forEach(o=>o.disabled=+o.value<ZMIN());document.querySelector('#fsSeg [data-z="+"]').disabled=z>=ZOOMS[ZOOMS.length-1];
+  $('setFont').value=String(z);
   if($('view-dash').classList.contains('active')) renderDash();
   if($('view-ai').classList.contains('active')) renderAI();
 }
-function setFont(v){PREFS.fontSize=v;savePrefs();applyFont();notify('ok','ขนาดตัวอักษร: '+FS_NAME[v])}
+function setZoom(z){z=Math.min(150,Math.max(ZMIN(),Math.round(+z/10)*10||100));if(z===curZoom()&&PREFS.zoom)return;PREFS.zoom=z;delete PREFS.fontSize;savePrefs();applyFont();notify('ok','ซูมหน้าจอ: '+z+'%')}
+function stepZoom(d){const z=curZoom(),i=ZOOMS.indexOf(z);setZoom(d===0?100:ZOOMS[Math.min(ZOOMS.length-1,Math.max(0,i+d))])}
 function applyTheme(){
   const t=PREFS.theme||(sysDark&&sysDark.matches?'dark':'light');
   document.documentElement.setAttribute('data-theme',t);
@@ -2358,8 +2376,8 @@ async function init(){
   document.querySelectorAll('[data-remember]').forEach(el=>el.addEventListener('change',()=>{PREFS.f=PREFS.f||{};PREFS.f[el.id]=el.value;savePrefs()}));
   $('nav').onclick=e=>{const b=e.target.closest('button[data-view]');if(b)show(b.dataset.view)};
   $('btnMenu').onclick=toggleMenu;$('scrim').onclick=()=>document.body.classList.remove('nav-open');
-  $('fsSeg').onclick=e=>{const b=e.target.closest('button[data-fs]');if(b)setFont(b.dataset.fs)};
-  $('setFont').onchange=e=>setFont(e.target.value);
+  $('fsSeg').onclick=e=>{const b=e.target.closest('button[data-z]');if(b)stepZoom(b.dataset.z==='+'?1:b.dataset.z==='-'?-1:0)};
+  $('setFont').onchange=e=>setZoom(e.target.value);
   $('btnTheme').onclick=()=>{const cur=document.documentElement.getAttribute('data-theme');PREFS.theme=cur==='dark'?'light':'dark';savePrefs();applyTheme()};
   $('setTheme').onchange=e=>{PREFS.theme=e.target.value||undefined;savePrefs();applyTheme();notify('ok','เปลี่ยนธีมแล้ว')};
   $('btnUser').onclick=()=>askUser(false);
