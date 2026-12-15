@@ -1,6 +1,6 @@
 rules_version = '2';
 // Ohkajhu Job Daily Manager — กฎความปลอดภัยฐานข้อมูลกลาง
-// - อ่าน/เขียนได้เฉพาะผู้ใช้ที่ผู้ดูแลสร้างบัญชีให้ (ล็อกอินอีเมล/รหัสผ่าน) และมีสิทธิ์ใน /users/{อีเมล}
+// - อ่าน/เขียนได้เฉพาะผู้ใช้ที่มีสิทธิ์ใน /users/{อีเมล} ที่ผูกกับบัญชีล็อกอิน (uid) — ผู้ดูแลสร้างให้ หรืออนุมัติจากคำขอ /requests
 // - สิทธิ์ 3 ระดับ:
 //     admin  ผู้ดูแลระบบ   อ่าน/เขียนได้ทุกอย่าง + จัดการผู้ใช้และสิทธิ์
 //     exec   ผู้บริหาร/Area  อ่านได้ทุกสาขา แก้ไขไม่ได้ (เขียนได้เฉพาะประวัติการใช้งานของตัวเอง)
@@ -17,7 +17,8 @@ service cloud.firestore {
     function myEmail() { return request.auth.token.email.lower(); }
     function profPath() { return /databases/$(database)/documents/users/$(myEmail()); }
     function prof() { return get(profPath()).data; }
-    function active() { return signedIn() && exists(profPath()) && prof().active == true; }
+    // สิทธิ์ผูกกับบัญชีล็อกอินจริง (uid) — สมัครด้วยอีเมลคนอื่นเพื่อรับสิทธิ์แทนไม่ได้
+    function active() { return signedIn() && exists(profPath()) && prof().active == true && prof().get('uid', '') == request.auth.uid; }
     function isRole(r) { return active() && prof().role == r; }
     function isAdmin() { return isRole('admin'); }
     function seesAll() { return active() && prof().role in ['admin', 'exec']; }
@@ -53,7 +54,8 @@ service cloud.firestore {
     // สิทธิ์ผู้ใช้ — รหัสเอกสาร = อีเมล (ตัวเล็ก)
     function validUser(email) {
       let u = request.resource.data;
-      return u.keys().hasOnly(['email', 'name', 'role', 'branches', 'active', 'updatedAt', 'updatedBy', 'createdAt', 'createdBy'])
+      return u.keys().hasOnly(['email', 'name', 'role', 'branches', 'active', 'uid', 'updatedAt', 'updatedBy', 'createdAt', 'createdBy'])
+        && u.get('uid', '') is string && u.get('uid', '').size() < 130
         && u.email == email && email == email.lower() && email.size() < 200
         && u.role in ['admin', 'exec', 'branch']
         && u.branches is list && u.branches.size() <= 200
@@ -64,8 +66,24 @@ service cloud.firestore {
       allow read: if signedIn() && (email == myEmail() || isAdmin());
       // ผู้ดูแลแก้สิทธิ์ตัวเองให้ไม่ใช่ผู้ดูแล / ปิดบัญชีตัวเองไม่ได้ (กันล็อกตัวเองออก)
       allow create, update: if isAdmin() && validUser(email)
-        && (email != myEmail() || (request.resource.data.role == 'admin' && request.resource.data.active == true));
+        && (email != myEmail() || (request.resource.data.role == 'admin' && request.resource.data.active == true
+            && request.resource.data.get('uid', '') == request.auth.uid));
       allow delete: if false;
+    }
+    // คำขอสิทธิ์ใช้งาน — ผู้ใช้ส่งคำขอของตัวเอง ผู้ดูแลอนุมัติ (สร้าง /users) แล้วลบคำขอ
+    function validReq(email) {
+      let d = request.resource.data;
+      return d.keys().hasOnly(['email', 'name', 'branch', 'note', 'uid', 'createdAt'])
+        && d.email == email && email == myEmail() && d.uid == request.auth.uid
+        && d.name is string && d.name.size() > 0 && d.name.size() < 100
+        && d.branch is string && d.branch.size() < 30
+        && d.note is string && d.note.size() < 300
+        && d.createdAt is int;
+    }
+    match /requests/{email} {
+      allow read: if signedIn() && (email == myEmail() || isAdmin());
+      allow create, update: if signedIn() && validReq(email);
+      allow delete: if signedIn() && (email == myEmail() || isAdmin());
     }
     match /{document=**} {
       allow read, write: if false;

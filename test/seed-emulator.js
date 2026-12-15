@@ -15,10 +15,11 @@ const S = v => ({ stringValue: String(v) });
   for (const u of USERS) {
     const r = await fetch('http://127.0.0.1:9099/identitytoolkit.googleapis.com/v1/accounts:signUp?key=demo-key', {
       method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: u.email, password: u.password, returnSecureToken: true }) });
-    const j = await r.json();
+    let j = await r.json();
     let note = r.ok ? 'created' : (j.error && j.error.message);
+    if (!r.ok) j = await (await fetch('http://127.0.0.1:9099/identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=demo-key', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: u.email, password: u.password, returnSecureToken: true }) })).json();
     if (u.role && (ALL || u.role === 'admin')) {
-      const fields = { email: S(u.email), name: S(u.name), role: S(u.role), branches: { arrayValue: { values: u.branches.map(S) } }, active: { booleanValue: true },
+      const fields = { email: S(u.email), name: S(u.name), role: S(u.role), branches: { arrayValue: { values: u.branches.map(S) } }, active: { booleanValue: true }, uid: S(j.localId),
         updatedAt: { integerValue: String(Date.now()) }, updatedBy: S('seed'), createdAt: { integerValue: String(Date.now()) }, createdBy: S('seed') };
       const w = await fetch(`${FS}/users/${encodeURIComponent(u.email)}`, { method: 'PATCH', headers: { Authorization: 'Bearer owner', 'Content-Type': 'application/json' }, body: JSON.stringify({ fields }) });
       note += w.ok ? ` · role ${u.role}` : ` · role FAILED ${w.status}`;

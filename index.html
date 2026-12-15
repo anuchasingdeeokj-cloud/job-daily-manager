@@ -157,6 +157,16 @@ html,body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .st-d span{font-size:12px!important}
 html.ew-s .ex-kpis,html.ew-s .st-kpis{grid-template-columns:1fr}
 .role-tag[hidden],.role-ban[hidden]{display:none!important}
+.req-list{display:grid;gap:8px}.req{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1.6fr) auto;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--wait);background:var(--wait-bg);border-radius:12px}
+.req-who{display:flex;flex-direction:column;min-width:0}.req-who span{color:var(--muted);font-size:13px;overflow-wrap:anywhere}.req-meta{font-size:13px;min-width:0}.req-act{display:flex;gap:6px;flex-wrap:wrap}
+#nav .req-badge{background:var(--wait);color:var(--surface)}
+.login-info{display:grid;gap:6px;background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:8px 0}
+.login-info div{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}.login-info span{color:var(--muted);font-size:13px;min-width:64px}.login-info b{overflow-wrap:anywhere}
+.mono{font-family:ui-monospace,Consolas,monospace;letter-spacing:.5px;font-size:1.1em}
+.pw-row{display:flex;gap:6px}.pw-row input{flex:1;min-width:0}
+.login-pill{background:var(--wait-bg)!important;color:var(--wait)!important;border-color:var(--wait)!important;font-weight:700}.login-pill[hidden]{display:none!important}
+.no-login{color:var(--wait);font-size:12px;font-weight:600}
+@media (max-width:760px){.req{grid-template-columns:1fr}.login-pill .lbl{display:none}}
 html.ew-s .page-title{flex-wrap:wrap;row-gap:2px}html.ew-s .page-title small{flex-basis:100%;margin:0}
 html.ew-s .seg{display:grid;grid-template-columns:1fr 1fr;width:100%}html.ew-s .seg button{white-space:nowrap}#sOnlyMiss{width:22px;height:22px}
 @media (pointer:coarse){label.chk{min-height:44px;display:inline-flex;align-items:center;gap:8px}}
@@ -382,6 +392,7 @@ body.on-dash main{max-width:1560px}
     <button class="pill" id="syncPill" hidden title="ฐานข้อมูลกลาง — กดเพื่อซิงก์ตอนนี้"><span id="syncIc">☁️</span><span class="st-txt" id="syncTxt"></span></button>
     <span class="pill" id="netStatus" title="แอปทำงานได้แม้ไม่มีอินเทอร์เน็ต"><span class="dot"></span><span>ออนไลน์</span></span>
     <span id="roleTag" class="role-tag" hidden></span>
+    <button class="pill login-pill" id="btnTopLogin" hidden title="เข้าสู่ระบบฐานข้อมูลกลาง">🔐 <span class="lbl">เข้าสู่ระบบ</span></button>
     <button class="pill" id="btnUser" title="เปลี่ยนชื่อผู้ใช้งาน">👤 <span class="uname" id="userName">-</span></button>
     <div class="fs-seg" id="fsSeg" role="group" aria-label="ซูมหน้าจอ"><button data-z="-" title="ซูมออก (Ctrl + −)" aria-label="ซูมออก">−</button><button data-z="0" class="zp" id="zoomPct" title="กลับเป็น 100%" aria-label="ขนาดปัจจุบัน กดเพื่อกลับเป็น 100%">100%</button><button data-z="+" title="ซูมเข้า (Ctrl + +)" aria-label="ซูมเข้า">+</button></div>
     <button class="icon-btn theme" id="btnTheme" title="สลับโหมดมืด / สว่าง" aria-label="สลับโหมดมืด / สว่าง"><span id="themeIcon">🌙</span><span class="lbl" id="themeLbl">โหมดมืด</span></button>
@@ -400,7 +411,7 @@ body.on-dash main{max-width:1560px}
       <button data-view="ai"><span class="ic">🤖</span><span class="lbl">สรุปค่าใช้จ่าย AI</span></button>
       <button data-view="audit"><span class="ic">🕘</span><span class="lbl">ประวัติการแก้ไข</span></button>
       <button data-view="trash"><span class="ic">🗑️</span><span class="lbl">ถังขยะ</span><span class="badge" id="trashBadge" hidden></span></button>
-      <button data-view="users"><span class="ic">👥</span><span class="lbl">ผู้ใช้และสิทธิ์</span></button>
+      <button data-view="users"><span class="ic">👥</span><span class="lbl">ผู้ใช้และสิทธิ์</span><span class="badge req-badge" id="usersBadge" hidden></span></button>
       <button data-view="settings"><span class="ic">⚙️</span><span class="lbl">ตั้งค่า / สำรองข้อมูล</span></button>
     </nav>
     <button class="btn primary" id="btnInstall" hidden>📲 ติดตั้งแอปบนเครื่องนี้</button>
@@ -616,12 +627,16 @@ body.on-dash main{max-width:1560px}
         <div class="rh"><span class="role-tag r-exec">ผู้บริหาร / Area</span><p>ดู Dashboard รายงาน สถานะ ของทุกสาขา และส่งออก Excel — แก้ไขไม่ได้</p></div>
         <div class="rh"><span class="role-tag r-branch">ผู้จัดการสาขา</span><p>กรอก / แก้ รายงานและของเสียเฉพาะสาขาตัวเอง — ไม่เห็นข้อมูลสาขาอื่น</p></div>
       </div>
+      <div class="card req-card" id="reqCard" hidden>
+        <h2>🙋 คำขอสิทธิ์ใช้งาน รออนุมัติ</h2>
+        <div id="reqList" class="req-list"></div>
+      </div>
       <div class="card">
         <div class="bar br-bar"><button class="btn primary" id="btnAddUser">➕ เพิ่มผู้ใช้</button>
           <input id="uSearch" type="search" placeholder="🔍 ค้นหา อีเมล / ชื่อ / สาขา" aria-label="ค้นหาผู้ใช้">
           <button class="btn" id="btnUserReload">🔄 โหลดใหม่</button></div>
         <div class="hint" id="uSum" style="margin-top:10px"></div>
-        <p class="hint" style="margin:8px 0 0">ขั้นตอน: ① สร้างบัญชีอีเมล/รหัสผ่านที่ <a href="https://console.firebase.google.com/project/job-daily-manager/authentication/users" target="_blank" rel="noopener">Firebase Console → Authentication → Users</a> ② กด “➕ เพิ่มผู้ใช้” ที่นี่ด้วยอีเมลเดียวกัน แล้วเลือกสิทธิ์ · บัญชีที่ไม่มีในรายการนี้เข้าระบบไม่ได้</p>
+        <p class="hint" style="margin:8px 0 0">เพิ่มผู้ใช้ได้ 2 วิธี: <b>①</b> กด “➕ เพิ่มผู้ใช้” ใส่อีเมล + รหัสผ่าน + สิทธิ์ แล้วส่งข้อมูลเข้าสู่ระบบให้ผู้ใช้ — จบในขั้นเดียว · <b>②</b> ให้พนักงานกด “🆕 ขอสิทธิ์ใช้งาน” ในหน้าตั้งค่าของเขาเอง แล้วกด “✅ อนุมัติ” ด้านบน</p>
       </div>
       <div class="card"><div class="tbl-wrap"><table id="userTable" class="resp"></table></div></div>
     </section>
@@ -661,6 +676,8 @@ body.on-dash main{max-width:1560px}
         </div>
         <div class="bar" style="margin-top:12px">
           <button class="btn primary" id="btnSyLogin">🔐 เข้าสู่ระบบและเชื่อมต่อ</button>
+          <button class="btn" id="btnSyRequest">🆕 ขอสิทธิ์ใช้งาน (ครั้งแรก)</button>
+          <button class="btn" id="btnSyForgot">🔑 ลืมรหัสผ่าน</button>
           <button class="btn" id="btnSyNow">🔄 ซิงก์ตอนนี้</button>
           <button class="btn danger" id="btnSyOff">ออกจากระบบ</button>
         </div>
@@ -697,8 +714,14 @@ body.on-dash main{max-width:1560px}
 
 <script>
 /* ======================= เวอร์ชัน / บันทึกการอัปเดต ======================= */
-const APP_VERSION='2.9.1';
+const APP_VERSION='2.10.0';
 const CHANGELOG=[
+  {v:'2.10.0', d:'15/12/2569', items:[
+    'เพิ่มผู้ใช้ง่ายขึ้น: ผู้ดูแลกด “➕ เพิ่มผู้ใช้” ใส่อีเมล + รหัสผ่าน + สิทธิ์ จบในแอป ไม่ต้องเข้า Firebase',
+    'พนักงานกด “🆕 ขอสิทธิ์ใช้งาน” ตั้งรหัสเอง → ผู้ดูแลกด “✅ อนุมัติ” (มีตัวเลขแจ้งเตือนที่เมนู 👥)',
+    'ปุ่ม “🔑 ลืมรหัสผ่าน” ส่งลิงก์ตั้งรหัสใหม่ทางอีเมล · ปุ่ม “🔐 เข้าสู่ระบบ” ที่แถบบน',
+    'ปลอดภัยขึ้น: สิทธิ์ผูกกับบัญชีเข้าสู่ระบบจริง สมัครด้วยอีเมลคนอื่นเพื่อรับสิทธิ์แทนไม่ได้',
+  ]},
   {v:'2.9.1', d:'15/12/2569', items:[
     'ปุ่มซูมหน้าจอ − / + ที่มุมขวาบน (70% – 150%) กดตัวเลขเพื่อกลับเป็น 100% — จำค่าไว้ทุกครั้ง',
     'ซูมด้วยนิ้ว (บีบ/ถ่าง) บนมือถือและ iPad ได้ และ Ctrl + / Ctrl − บนคอม',
@@ -1428,6 +1451,136 @@ async function trashAction(act,id,btn){
   });
 }
 
+/* ======================= บัญชีเข้าสู่ระบบ: สร้าง / ขอสิทธิ์ / ลืมรหัสผ่าน ======================= */
+const EMAIL_RE=/^[^\s@\/]+@[^\s@\/]+\.[^\s@\/]+$/;
+/* สร้างบัญชีล็อกอิน (ไม่กระทบการล็อกอินของเครื่องนี้) → คืน {uid, idToken} */
+async function fbSignUp(c,email,password){
+  const j=await fbFetch(fbAuthUrl(c,'accounts:signUp'),{email,password,returnSecureToken:true});
+  return {uid:j.localId,idToken:j.idToken,email:j.email};
+}
+async function fbSignInRaw(c,email,password){
+  const j=await fbFetch(fbAuthUrl(c,'accounts:signInWithPassword'),{email,password,returnSecureToken:true});
+  return {uid:j.localId,idToken:j.idToken,email:j.email};
+}
+const genPass=()=>{const a='abcdefghjkmnpqrstuvwxyz',d='23456789',r=n=>{const x=new Uint32Array(1);crypto.getRandomValues(x);return x[0]%n};
+  let p='';for(let i=0;i<4;i++)p+=a[r(a.length)];p=p[0].toUpperCase()+p.slice(1);for(let i=0;i<4;i++)p+=d[r(d.length)];return p};
+function loginInfoHTML(email,pass,extra){
+  const txt=`เข้าใช้งาน Job Daily Manager\n${APP_URL}\nอีเมล: ${email}\nรหัสผ่าน: ${pass}\n(เข้าที่ ตั้งค่า → ฐานข้อมูลกลาง → เข้าสู่ระบบ)`;
+  return {html:`${extra||''}<div class="login-info"><div><span>ลิงก์</span><b>${esc(APP_URL)}</b></div><div><span>อีเมล</span><b>${esc(email)}</b></div><div><span>รหัสผ่าน</span><b class="mono">${esc(pass)}</b></div></div>
+    <button class="btn" type="button" id="btnCopyLogin">📋 คัดลอกข้อมูลเข้าสู่ระบบ (ส่งให้ผู้ใช้)</button>
+    <p class="hint">รหัสผ่านนี้แสดงครั้งเดียว — คัดลอกส่งให้ผู้ใช้ตอนนี้ · ผู้ใช้เปลี่ยนรหัสเองได้ด้วยปุ่ม “ลืมรหัสผ่าน”</p>`,txt};
+}
+function wireCopyLogin(txt){setTimeout(()=>{const b=$('btnCopyLogin');if(b)b.onclick=async()=>{try{await navigator.clipboard.writeText(txt);notify('ok','คัดลอกแล้ว — วางในไลน์/ข้อความส่งให้ผู้ใช้ได้เลย')}catch(e){prompt('คัดลอกข้อความนี้',txt)}}},50)}
+
+/* ---------- พนักงาน: ขอสิทธิ์ใช้งาน (สมัครเอง) ---------- */
+async function requestAccess(btn){
+  await locked(btn,'…',async()=>{
+    if(!navigator.onLine)return notify('bad','ส่งคำขอไม่ได้: ออฟไลน์อยู่ — ลองใหม่เมื่อมีอินเทอร์เน็ต');
+    const brs=DB.settings.branches||[];let v=null;
+    const p=modal({title:'🆕 ขอสิทธิ์ใช้งาน',tone:'info',ok:'ส่งคำขอ',body:`<div id="rqForm">
+      <p class="hint" style="margin-top:0">กรอกครั้งเดียว → ผู้ดูแลระบบอนุมัติ → เข้าสู่ระบบด้วยอีเมล/รหัสผ่านนี้ได้เลย</p>
+      <div class="grid">
+        <label class="f">ชื่อ-นามสกุล <span class="req">*</span><input id="rq_name" maxlength="90" autocomplete="name" value="${esc(curUser()==='-'?'':curUser())}"></label>
+        <label class="f">สาขาที่ทำงาน<select id="rq_branch"><option value="">— ผู้บริหาร / ไม่ประจำสาขา —</option>${brs.map(b=>`<option value="${esc(b)}">${esc(brLabel(b))}</option>`).join('')}</select></label>
+        <label class="f">อีเมล <span class="req">*</span><input id="rq_email" type="email" autocomplete="username" spellcheck="false" maxlength="190" value="${esc($('syEmail').value.trim())}"></label>
+        <label class="f">ตั้งรหัสผ่าน <span class="req">*</span><input id="rq_pass" type="password" autocomplete="new-password" minlength="6" placeholder="อย่างน้อย 6 ตัว"></label>
+        <label class="f">ยืนยันรหัสผ่าน <span class="req">*</span><input id="rq_pass2" type="password" autocomplete="new-password"></label>
+        <label class="f">หมายเหตุถึงผู้ดูแล<input id="rq_note" maxlength="290" placeholder="เช่น ตำแหน่ง / เบอร์โทร"></label>
+      </div><p class="hint">ควรใช้อีเมลจริง เพื่อใช้ปุ่ม “ลืมรหัสผ่าน” ได้</p></div>`,
+      check:()=>{const box=$('rqForm');clearErrors(box);const e=[],g=id=>$(id).value.trim();
+        if(!g('rq_name'))e.push([$('rq_name'),'ชื่อ: ห้ามว่าง']);
+        if(!g('rq_email'))e.push([$('rq_email'),'อีเมล: ห้ามว่าง']);else if(!EMAIL_RE.test(g('rq_email')))e.push([$('rq_email'),'รูปแบบอีเมลไม่ถูกต้อง']);
+        if($('rq_pass').value.length<6)e.push([$('rq_pass'),'รหัสผ่านต้องยาวอย่างน้อย 6 ตัว']);
+        else if($('rq_pass').value!==$('rq_pass2').value)e.push([$('rq_pass2'),'รหัสผ่านทั้งสองช่องไม่ตรงกัน']);
+        if(e.length){e.forEach(([el,m])=>markErr(el,m));notify('bad','ส่งคำขอไม่สำเร็จ: '+e[0][1]);return false}
+        v={name:g('rq_name'),email:g('rq_email').toLowerCase(),pass:$('rq_pass').value,branch:$('rq_branch').value,note:g('rq_note')};return true}});
+    setTimeout(()=>$('rq_name').focus(),60);
+    if(!(await p))return notify('wait','ยกเลิก — ยังไม่ได้ส่งคำขอ');
+    const c=fbCfg();let acc;
+    try{acc=await fbSignUp(c,v.email,v.pass)}
+    catch(e){
+      if(e.code!=='EMAIL_EXISTS')return notify('bad','ส่งคำขอไม่สำเร็จ: '+(e.code==='OPERATION_NOT_ALLOWED'||e.code==='ADMIN_ONLY_OPERATION'?'ระบบยังไม่เปิดให้สมัคร — ติดต่อผู้ดูแลระบบ':e.message));
+      try{acc=await fbSignInRaw(c,v.email,v.pass)}catch(e2){return notify('bad','อีเมลนี้มีบัญชีอยู่แล้ว แต่รหัสผ่านไม่ตรง — กด “🔑 ลืมรหัสผ่าน” หรือเข้าสู่ระบบด้วยรหัสเดิม')}
+    }
+    // มีสิทธิ์อยู่แล้ว → เข้าสู่ระบบได้เลย
+    try{const pr=await fbGetProfile(c,v.email,acc.idToken);if(pr&&!profileProblem(pr)&&pr.uid===acc.uid){$('syEmail').value=v.email;return notify('ok','บัญชีนี้มีสิทธิ์แล้ว — กด “เข้าสู่ระบบ” ได้เลย')}}catch(e){}
+    const S=fsS;
+    try{await fbFetch(fbUrl(c,'/requests/'+encodeURIComponent(v.email)),{fields:{email:S(v.email),name:S(v.name),branch:S(v.branch),note:S(v.note),uid:S(acc.uid),createdAt:fsI(Date.now())}},acc.idToken,'PATCH')}
+    catch(e){return notify('bad','สร้างบัญชีแล้ว แต่ส่งคำขอไม่สำเร็จ: '+e.message+' — กด “ขอสิทธิ์ใช้งาน” อีกครั้ง')}
+    $('syEmail').value=v.email;
+    await modal({title:'✅ ส่งคำขอแล้ว',tone:'ok',ok:'เข้าใจแล้ว',cancel:false,body:`<p>คำขอของ <b>${esc(v.name)}</b> (${esc(v.email)})${v.branch?' สาขา <b>'+esc(brLabel(v.branch))+'</b>':''} ส่งถึงผู้ดูแลระบบแล้ว</p>
+      <ol><li>แจ้งผู้ดูแลระบบให้กด “อนุมัติ” ที่หน้า 👥 ผู้ใช้และสิทธิ์</li><li>กลับมาที่หน้านี้ ใส่รหัสผ่านที่ตั้งไว้ แล้วกด “🔐 เข้าสู่ระบบ”</li></ol>`});
+  });
+}
+/* ---------- ลืมรหัสผ่าน ---------- */
+async function forgotPassword(btn){
+  await locked(btn,'…',async()=>{
+    if(!navigator.onLine)return notify('bad','ส่งลิงก์ไม่ได้: ออฟไลน์อยู่');
+    let email='';
+    const p=modal({title:'🔑 ลืมรหัสผ่าน',tone:'info',ok:'ส่งลิงก์ตั้งรหัสใหม่',body:`<div id="fpForm"><label class="f">อีเมลที่ใช้เข้าสู่ระบบ<input id="fp_email" type="email" autocomplete="username" value="${esc($('syEmail').value.trim())}"></label>
+      <p class="hint">ระบบจะส่งลิงก์ตั้งรหัสผ่านใหม่ไปที่อีเมลนี้ (ดูในกล่องจดหมายขยะด้วย) · ถ้าอีเมลไม่มีจริง ติดต่อผู้ดูแลระบบ</p></div>`,
+      check:()=>{clearErrors($('fpForm'));email=$('fp_email').value.trim().toLowerCase();if(!EMAIL_RE.test(email)){markErr($('fp_email'),'รูปแบบอีเมลไม่ถูกต้อง');notify('bad','รูปแบบอีเมลไม่ถูกต้อง');return false}return true}});
+    if(!(await p))return notify('wait','ยกเลิก');
+    try{await fbFetch(fbAuthUrl(fbCfg(),'accounts:sendOobCode'),{requestType:'PASSWORD_RESET',email})}
+    catch(e){if(e.code!=='EMAIL_NOT_FOUND')return notify('bad','ส่งลิงก์ไม่สำเร็จ: '+e.message)}
+    notify('ok','ถ้ามีบัญชีนี้ในระบบ ลิงก์ตั้งรหัสผ่านใหม่จะถูกส่งไปที่ '+email+' ภายในไม่กี่นาที');
+  });
+}
+
+/* ---------- ผู้ดูแล: คำขอสิทธิ์ที่รออนุมัติ ---------- */
+let REQS=[];
+const docToReq=d=>{const f=d.fields||{},s=x=>f[x]&&f[x].stringValue||'';return {email:s('email'),name:s('name'),branch:s('branch').toUpperCase(),note:s('note'),uid:s('uid'),createdAt:+(f.createdAt&&f.createdAt.integerValue||0)}};
+async function loadRequests(){
+  if(role()!=='admin'||!navigator.onLine){REQS=[];reqBadge();return}
+  try{const res=await fbCall(':runQuery',{structuredQuery:{from:[{collectionId:'requests'}],limit:300}});
+    REQS=(res||[]).filter(x=>x.document).map(x=>docToReq(x.document)).sort((a,b)=>a.createdAt-b.createdAt)}catch(e){REQS=[]}
+  reqBadge();renderRequests();
+}
+function reqBadge(){const b=$('usersBadge');if(!b)return;b.hidden=!REQS.length||role()!=='admin';b.textContent=REQS.length;b.title=`คำขอสิทธิ์รออนุมัติ ${REQS.length} รายการ`}
+function renderRequests(){
+  const box=$('reqCard');if(!box)return;box.hidden=!REQS.length||role()!=='admin';
+  $('reqList').innerHTML=REQS.map(r=>`<div class="req">
+    <div class="req-who"><b>${esc(r.name||'-')}</b><span>${esc(r.email)}</span></div>
+    <div class="req-meta">${r.branch?'🏪 '+esc(brLabel(r.branch)):'👁️ ไม่ประจำสาขา'} · ขอเมื่อ ${thDT(r.createdAt)}${r.note?`<div class="hint">“${esc(r.note)}”</div>`:''}</div>
+    <div class="req-act"><button class="btn okb" data-act="approve" data-id="${esc(r.email)}">✅ อนุมัติ</button><button class="btn danger" data-act="reject" data-id="${esc(r.email)}">✕ ปฏิเสธ</button></div></div>`).join('');
+}
+async function approveRequest(email,btn){
+  const r=REQS.find(x=>x.email===email);if(!r)return notify('bad','ไม่พบคำขอ (อาจถูกจัดการไปแล้ว) — กด 🔄 โหลดใหม่');
+  const ex=USERS.find(u=>u.email===email);
+  const base=ex?{...ex,name:ex.name||r.name}:{email,name:r.name,role:r.branch?'branch':'exec',branches:r.branch?[r.branch]:[],active:true};
+  await saveUser(btn,ex?email:null,{preset:base,fromReq:r});
+}
+async function rejectRequest(email,btn){
+  const r=REQS.find(x=>x.email===email);if(!r)return notify('bad','ไม่พบคำขอ — กด 🔄 โหลดใหม่');
+  await locked(btn,'…',async()=>{
+    const ok=await modal({title:'✕ ยืนยันปฏิเสธคำขอ',tone:'bad',ok:'ปฏิเสธ',body:`<p>ปฏิเสธคำขอของ <b>${esc(r.name)}</b> (${esc(email)})?</p><p class="hint">ผู้ขอจะยังเข้าดูข้อมูลไม่ได้ · ส่งคำขอใหม่ได้ภายหลัง</p>`});
+    if(!ok)return notify('wait','ยกเลิก — คำขอยังอยู่');
+    try{await fbCall('/requests/'+encodeURIComponent(email),null,'DELETE')}catch(e){return notify('bad','ปฏิเสธไม่สำเร็จ: '+e.message)}
+    REQS=REQS.filter(x=>x.email!==email);reqBadge();renderRequests();
+    audit('ลบ','ผู้ใช้',email,[{f:'คำขอสิทธิ์',from:r.name+(r.branch?' · '+r.branch:''),to:'ปฏิเสธ'}]);commit('ปฏิเสธคำขอของ '+email+' แล้ว');
+  });
+}
+/* ผู้ดูแลตั้งรหัสผ่านให้บัญชีที่ยังไม่มีบัญชีเข้าสู่ระบบ */
+async function setupLogin(email,btn){
+  const u=USERS.find(x=>x.email===email);if(!u)return notify('bad','ไม่พบผู้ใช้ — กด 🔄 โหลดใหม่');
+  await locked(btn,'…',async()=>{
+    if(role()!=='admin')return noPerm(' จัดการผู้ใช้');
+    let pass='';
+    const p=modal({title:'🔑 สร้างบัญชีเข้าสู่ระบบ',tone:'info',ok:'สร้างบัญชี',body:`<div id="slForm"><p><b>${esc(email)}</b> ยังไม่มีบัญชีเข้าสู่ระบบ</p>
+      <label class="f">รหัสผ่านเริ่มต้น <span class="req">*</span><div class="pw-row"><input id="sl_pass" autocomplete="off" spellcheck="false" value="${genPass()}"><button class="btn" type="button" id="sl_gen" title="สุ่มรหัสใหม่">🎲</button></div></label></div>`,
+      check:()=>{clearErrors($('slForm'));pass=$('sl_pass').value.trim();if(pass.length<6){markErr($('sl_pass'),'รหัสผ่านต้องยาวอย่างน้อย 6 ตัว');notify('bad','รหัสผ่านต้องยาวอย่างน้อย 6 ตัว');return false}return true}});
+    setTimeout(()=>{$('sl_gen').onclick=()=>{$('sl_pass').value=genPass()}},50);
+    if(!(await p))return notify('wait','ยกเลิก');
+    let acc;try{acc=await fbSignUp(fbCfg(),email,pass)}catch(e){
+      return notify('bad',e.code==='EMAIL_EXISTS'?'อีเมลนี้มีบัญชีอยู่แล้ว — ให้เจ้าของบัญชีกด “🆕 ขอสิทธิ์ใช้งาน” ในแอป แล้วกดอนุมัติจากรายการคำขอ':'สร้างบัญชีไม่สำเร็จ: '+e.message)}
+    let saved;try{saved=await writeUser({...u,uid:acc.uid})}catch(e){return notify('bad','สร้างบัญชีแล้ว แต่บันทึกสิทธิ์ไม่สำเร็จ: '+e.message)}
+    USERS[USERS.indexOf(u)]=saved;renderUsers();
+    audit('แก้ไข','ผู้ใช้',email,[{f:'บัญชีเข้าสู่ระบบ',from:'ยังไม่มี',to:'สร้างแล้ว'}]);commit('สร้างบัญชีเข้าสู่ระบบให้ '+email+' แล้ว');
+    const li=loginInfoHTML(email,pass);wireCopyLogin(li.txt);
+    await modal({title:'✅ สร้างบัญชีแล้ว',tone:'ok',ok:'เสร็จ',cancel:false,body:li.html});
+  });
+}
+
 /* ======================= ผู้ใช้และสิทธิ์ (ผู้ดูแลระบบ) ======================= */
 let USERS=[],usersLoaded=false;
 const U_FIELDS=[['name','ชื่อ'],['role','สิทธิ์'],['branches','สาขา'],['active','สถานะ']];
@@ -1437,7 +1590,7 @@ async function loadUsers(manual,btn){
   const run=async()=>{
     if(!navigator.onLine){notify('bad','โหลดรายชื่อผู้ใช้ไม่ได้: ออฟไลน์อยู่');return}
     try{const res=await fbCall(':runQuery',{structuredQuery:{from:[{collectionId:'users'}],limit:1000}});
-      USERS=(res||[]).filter(x=>x.document).map(x=>docToUser(x.document)).sort((a,b)=>a.email.localeCompare(b.email));usersLoaded=true;renderUsers();
+      USERS=(res||[]).filter(x=>x.document).map(x=>docToUser(x.document)).sort((a,b)=>a.email.localeCompare(b.email));usersLoaded=true;renderUsers();await loadRequests();
       if(manual)notify('ok',`โหลดรายชื่อผู้ใช้แล้ว ${USERS.length} บัญชี`)}
     catch(e){notify('bad','โหลดรายชื่อผู้ใช้ไม่สำเร็จ: '+e.message)}
   };
@@ -1457,15 +1610,16 @@ function renderUsers(){
     rows.map(u=>`<tr><td><b>${esc(u.email)}</b>${u.email===meE?' <span class="tag t1">คุณ</span>':''}</td><td>${esc(u.name||'-')}</td>
       <td><span class="role-tag r-${esc(u.role)}">${esc(ROLE_NAME[u.role]||u.role)}</span></td>
       <td>${u.role==='branch'?esc((u.branches||[]).map(brLabel).join(', ')):'<span class="hint">ทุกสาขา</span>'}</td>
-      <td>${u.active?'<span class="txt-ok">● ใช้งาน</span>':'<span class="txt-bad">● ปิดใช้งาน</span>'}</td>
+      <td>${u.active?'<span class="txt-ok">● ใช้งาน</span>':'<span class="txt-bad">● ปิดใช้งาน</span>'}${u.uid?'':'<div class="no-login">⚠️ ยังไม่มีบัญชีเข้าสู่ระบบ</div>'}</td>
       <td>${u.updatedAt?thDT(u.updatedAt):'-'}<div class="hint">${esc(u.updatedBy||'')}</div></td>
-      <td class="act"><button class="btn sm" data-act="edit" data-id="${esc(u.email)}">แก้ไข</button>${u.email===meE?'':` <button class="btn sm ${u.active?'danger':'okb'}" data-act="toggle" data-id="${esc(u.email)}">${u.active?'ปิดใช้งาน':'เปิดใช้งาน'}</button>`}</td></tr>`).join('');
+      <td class="act">${u.uid?'':`<button class="btn sm primary" data-act="login" data-id="${esc(u.email)}">🔑 สร้างบัญชี</button> `}<button class="btn sm" data-act="edit" data-id="${esc(u.email)}">แก้ไข</button>${u.email===meE?'':` <button class="btn sm ${u.active?'danger':'okb'}" data-act="toggle" data-id="${esc(u.email)}">${u.active?'ปิดใช้งาน':'เปิดใช้งาน'}</button>`}</td></tr>`).join('');
 }
-function userForm(u,isNew){
-  const all=knownBranches(),sel=new Set(u.branches||[]),meE=fbCfg().email.toLowerCase(),self=!isNew&&u.email===meE;
+function userForm(u,isNew,fromReq){
+  const all=knownBranches(),sel=new Set(u.branches||[]),meE=fbCfg().email.toLowerCase(),self=!isNew&&u.email===meE,needPass=isNew&&!fromReq;
   return `<div id="uForm">
     <div class="grid">
-      <label class="f">อีเมลเข้าสู่ระบบ <span class="req">*</span><input id="uf_email" type="email" value="${esc(u.email||'')}" ${isNew?'':'readonly'} placeholder="s01@ohkajhu.com" autocomplete="off" spellcheck="false" maxlength="190"></label>
+      <label class="f">อีเมลเข้าสู่ระบบ <span class="req">*</span><input id="uf_email" type="email" value="${esc(u.email||'')}" ${isNew&&!fromReq?'':'readonly'} placeholder="s01@ohkajhu.com" autocomplete="off" spellcheck="false" maxlength="190"></label>
+      ${needPass?`<label class="f">รหัสผ่านเริ่มต้น <span class="req">*</span><div class="pw-row"><input id="uf_pass" autocomplete="off" spellcheck="false" value="${genPass()}"><button class="btn" type="button" id="uf_gen" title="สุ่มรหัสใหม่">🎲</button></div></label>`:''}
       <label class="f">ชื่อ<input id="uf_name" value="${esc(u.name||'')}" maxlength="90" placeholder="เช่น คุณสมชาย (ผจก. B001)"></label>
     </div>
     <div class="f" style="margin-top:10px"><span>สิทธิ์ <span class="req">*</span></span>
@@ -1474,10 +1628,11 @@ function userForm(u,isNew){
     <div class="f" id="uf_brBox" style="margin-top:10px" ${u.role==='branch'?'':'hidden'}><span>สาขาที่ดูแล <span class="req">*</span> <small class="hint" id="uf_brCnt"></small></span>
       <input id="uf_brQ" type="search" placeholder="🔍 ค้นหาสาขา" autocomplete="off">
       <div class="u-brs" id="uf_brs">${all.map(c=>`<label class="u-br"><input type="checkbox" value="${esc(c)}" ${sel.has(c)?'checked':''}><b>${esc(c)}</b><span>${esc((brInfo(c)||{}).name||'')}</span></label>`).join('')||'<p class="hint">ยังไม่มีสาขา — เพิ่มที่หน้า 🏪 สาขา ก่อน</p>'}</div></div>
-    <p class="hint" style="margin-top:10px">ต้องสร้างบัญชีอีเมล/รหัสผ่านเดียวกันนี้ที่ Firebase Console → Authentication → Users ด้วย จึงจะเข้าสู่ระบบได้</p>
+    ${fromReq?`<p class="hint" style="margin-top:10px">🙋 คำขอจาก <b>${esc(fromReq.name)}</b>${fromReq.branch?' · สาขาที่ขอ <b>'+esc(fromReq.branch)+'</b>':''}${fromReq.note?' · “'+esc(fromReq.note)+'”':''} — ผู้ขอตั้งรหัสผ่านเองแล้ว</p>`:needPass?'<p class="hint" style="margin-top:10px">ระบบสร้างบัญชีเข้าสู่ระบบให้ทันที — หลังบันทึกจะแสดงข้อมูลเข้าสู่ระบบให้คัดลอกส่งผู้ใช้</p>':''}
   </div>`;
 }
 function wireUserForm(isNew){
+  if($('uf_gen'))$('uf_gen').onclick=()=>{$('uf_pass').value=genPass()};
   const box=$('uForm'),upd=()=>{const r=(box.querySelector('[name=uf_role]:checked')||{}).value;$('uf_brBox').hidden=r!=='branch';
     $('uf_brCnt').textContent=`เลือกแล้ว ${box.querySelectorAll('#uf_brs input:checked').length} สาขา`};
   box.addEventListener('change',upd);upd();
@@ -1492,36 +1647,50 @@ function readUserForm(isNew){
   const email=$('uf_email').value.trim().toLowerCase(),name=$('uf_name').value.trim(),r=(box.querySelector('[name=uf_role]:checked')||{}).value||'';
   const branches=r==='branch'?[...box.querySelectorAll('#uf_brs input:checked')].map(i=>i.value.toUpperCase()).sort():[];
   if(!email)errs.push([$('uf_email'),'อีเมล: ห้ามว่าง']);else if(!/^[^\s@\/]+@[^\s@\/]+\.[^\s@\/]+$/.test(email))errs.push([$('uf_email'),'รูปแบบอีเมลไม่ถูกต้อง']);
-  else if(isNew&&USERS.some(u=>u.email===email))errs.push([$('uf_email'),'มีผู้ใช้อีเมลนี้แล้ว — กด “แก้ไข” ที่รายการแทน']);
+  else if(isNew&&!$('uf_email').readOnly&&USERS.some(u=>u.email===email))errs.push([$('uf_email'),'มีผู้ใช้อีเมลนี้แล้ว — กด “แก้ไข” ที่รายการแทน']);
   if(!r)errs.push([box.querySelector('.role-pick'),'เลือกสิทธิ์']);
   if(r==='branch'&&!branches.length)errs.push([$('uf_brs'),'ผู้จัดการสาขาต้องเลือกอย่างน้อย 1 สาขา']);
+  const pass=$('uf_pass')?$('uf_pass').value.trim():'';if($('uf_pass')&&pass.length<6)errs.push([$('uf_pass'),'รหัสผ่านต้องยาวอย่างน้อย 6 ตัว']);
   if(errs.length){errs.forEach(([el,m])=>markErr(el,m));notify('bad','บันทึกไม่สำเร็จ: '+errs[0][1]+(errs.length>1?` (และอีก ${errs.length-1} จุด)`:''));return null}
-  return {email,name,role:r,branches};
+  return {email,name,role:r,branches,pass};
 }
 async function writeUser(u){
-  const now=Date.now(),who=fbCfg().email,fs={email:fsS(u.email),name:fsS(u.name),role:fsS(u.role),branches:{arrayValue:{values:u.branches.map(fsS)}},active:fsB(u.active),
+  const now=Date.now(),who=fbCfg().email,fs={email:fsS(u.email),name:fsS(u.name),role:fsS(u.role),branches:{arrayValue:{values:u.branches.map(fsS)}},active:fsB(u.active),uid:fsS(u.uid||''),
     updatedAt:fsI(now),updatedBy:fsS(who),createdAt:fsI(u.createdAt||now),createdBy:fsS(u.createdBy||who)};
   const d=await fbCall('/users/'+encodeURIComponent(u.email),{fields:fs},'PATCH');
   return docToUser(d);
 }
-async function saveUser(btn,email){
-  const isNew=!email,cur=isNew?{role:'branch',branches:[],active:true}:USERS.find(u=>u.email===email);
+async function saveUser(btn,email,opt={}){
+  const fromReq=opt.fromReq||null,isNew=!email;
+  const cur=opt.preset||(isNew?{role:'branch',branches:[],active:true}:USERS.find(u=>u.email===email));
   if(!cur)return notify('bad','ไม่พบผู้ใช้ (อาจถูกเปลี่ยนไปแล้ว) — กด 🔄 โหลดใหม่');
   await locked(btn,'…',async()=>{
     if(role()!=='admin')return noPerm(' จัดการผู้ใช้');
     if(!navigator.onLine)return notify('bad','บันทึกไม่ได้: ต้องออนไลน์เพื่อแก้สิทธิ์ผู้ใช้');
     let vals=null;
-    const p=modal({title:isNew?'➕ เพิ่มผู้ใช้':'✏️ แก้ไขสิทธิ์ '+esc(email),body:userForm(cur,isNew),ok:'ถัดไป',tone:'info',check:()=>!!(vals=readUserForm(isNew))});
-    wireUserForm(isNew);
+    const p=modal({title:fromReq?'✅ อนุมัติคำขอ — เลือกสิทธิ์':isNew?'➕ เพิ่มผู้ใช้':'✏️ แก้ไขสิทธิ์ '+esc(email),body:userForm(cur,isNew,fromReq),ok:'ถัดไป',tone:'info',check:()=>!!(vals=readUserForm(isNew))});
+    wireUserForm(isNew&&!fromReq);
     if(!(await p))return notify('wait','ยกเลิก — สิทธิ์ยังไม่เปลี่ยน');
-    const next={...cur,...vals,active:isNew?true:cur.active};
-    const ch=diff(isNew?{}:uView(cur),uView(next),U_FIELDS);
-    if(!isNew&&!ch.length)return notify('wait','ไม่มีข้อมูลที่เปลี่ยนแปลง');
-    const ok=await modal({title:isNew?'💾 ยืนยันเพิ่มผู้ใช้':'✏️ ยืนยันแก้ไขสิทธิ์',body:`<p><b>${esc(next.email)}</b></p>${chgHTML(ch)}<p class="hint">มีผลกับเครื่องของผู้ใช้ภายใน 10 นาที หรือทันทีเมื่อเขาเข้าสู่ระบบใหม่</p>`,ok:'ยืนยัน',tone:isNew?'info':'wait'});
+    const pass=vals.pass;delete vals.pass;
+    const prev=isNew?null:USERS.find(u=>u.email===email);
+    const next={...cur,...vals,active:fromReq?true:isNew?true:cur.active};
+    if(fromReq)next.uid=fromReq.uid;
+    const ch=diff(prev?uView(prev):{},uView(next),U_FIELDS);
+    if(fromReq)ch.push({f:'คำขอสิทธิ์',from:'รออนุมัติ',to:'อนุมัติ'});
+    if(!isNew&&!fromReq&&!ch.length)return notify('wait','ไม่มีข้อมูลที่เปลี่ยนแปลง');
+    const ok=await modal({title:fromReq?'✅ ยืนยันอนุมัติ':isNew?'💾 ยืนยันเพิ่มผู้ใช้':'✏️ ยืนยันแก้ไขสิทธิ์',body:`<p><b>${esc(next.email)}</b></p>${chgHTML(ch)}<p class="hint">${isNew&&!fromReq?'ระบบจะสร้างบัญชีเข้าสู่ระบบให้ทันที':'มีผลกับเครื่องของผู้ใช้ภายใน 10 นาที หรือทันทีเมื่อเข้าสู่ระบบใหม่'}</p>`,ok:fromReq?'อนุมัติ':'ยืนยัน',tone:isNew||fromReq?'info':'wait'});
     if(!ok)return notify('wait','ยกเลิก — สิทธิ์ยังไม่เปลี่ยน');
+    if(isNew&&!fromReq){
+      try{const acc=await fbSignUp(fbCfg(),next.email,pass);next.uid=acc.uid}
+      catch(e){return notify('bad',e.code==='EMAIL_EXISTS'?'อีเมลนี้มีบัญชีเข้าสู่ระบบอยู่แล้ว — ให้เจ้าของบัญชีกด “🆕 ขอสิทธิ์ใช้งาน” ในแอป แล้วกดอนุมัติที่หน้านี้':'สร้างบัญชีไม่สำเร็จ: '+e.message)}
+    }
     let saved;try{saved=await writeUser(next)}catch(e){return notify('bad','บันทึกไม่สำเร็จ: '+e.message)}
+    if(fromReq){try{await fbCall('/requests/'+encodeURIComponent(fromReq.email),null,'DELETE')}catch(e){}REQS=REQS.filter(x=>x.email!==fromReq.email);reqBadge();renderRequests()}
     const i=USERS.findIndex(u=>u.email===saved.email);if(i>=0)USERS[i]=saved;else USERS.push(saved);USERS.sort((a,b)=>a.email.localeCompare(b.email));
-    audit(isNew?'สร้าง':'แก้ไข','ผู้ใช้',saved.email,ch);commit(isNew?`เพิ่มผู้ใช้ ${saved.email} สำเร็จ`:`แก้ไขสิทธิ์ ${saved.email} สำเร็จ`);renderUsers();
+    audit(fromReq||!prev?'สร้าง':'แก้ไข','ผู้ใช้',saved.email,ch);
+    commit(fromReq?`อนุมัติ ${saved.email} สำเร็จ — แจ้งให้เข้าสู่ระบบได้เลย`:isNew?`เพิ่มผู้ใช้ ${saved.email} สำเร็จ`:`แก้ไขสิทธิ์ ${saved.email} สำเร็จ`);renderUsers();
+    if(isNew&&!fromReq){const li=loginInfoHTML(saved.email,pass,`<p>สร้างบัญชี <b>${esc(saved.email)}</b> สิทธิ์ <span class="role-tag r-${saved.role}">${ROLE_NAME[saved.role]}</span> แล้ว</p>`);wireCopyLogin(li.txt);
+      await modal({title:'✅ เพิ่มผู้ใช้แล้ว — ส่งข้อมูลนี้ให้ผู้ใช้',tone:'ok',ok:'เสร็จ',cancel:false,body:li.html})}
   });
 }
 async function toggleUser(email,btn){
@@ -2004,6 +2173,7 @@ function applyRoleUI(){
   const msg={exec:'👁️ สิทธิ์ผู้บริหาร / Area — ดูข้อมูลได้ทุกสาขา แต่แก้ไขไม่ได้',none:'⛔ บัญชีนี้ไม่มีสิทธิ์ใช้งาน หรือถูกปิดใช้งาน — ติดต่อผู้ดูแลระบบ',
     branch:`🏪 ผู้จัดการสาขา — เห็นและแก้ได้เฉพาะสาขา ${esc(myBranches().map(brLabel).join(', ')||'-')}`}[r];
   ban.hidden=!msg;ban.className='role-ban '+(r==='none'?'bad':r==='exec'?'wait':'ok');ban.innerHTML=msg||'';
+  $('btnTopLogin').hidden=r!=='local';
   $('roleTag').textContent=ROLE_NAME[r]||r;$('roleTag').className='role-tag r-'+r;$('roleTag').hidden=r==='local';
   if(roleHidden(PREFS.view||'report')&&document.querySelector('.view.active')&&roleHidden(document.querySelector('.view.active').id.slice(5)))show('report');
 }
@@ -2011,7 +2181,7 @@ function applyRoleUI(){
 function docToUser(d){
   const f=(d&&d.fields)||{},s=x=>f[x]&&f[x].stringValue||'',n=x=>+(f[x]&&f[x].integerValue||0);
   return {email:s('email'),name:s('name'),role:s('role'),branches:((f.branches&&f.branches.arrayValue&&f.branches.arrayValue.values)||[]).map(v=>String(v.stringValue||'').toUpperCase()),
-    active:!!(f.active&&f.active.booleanValue),updatedAt:n('updatedAt'),updatedBy:s('updatedBy'),createdAt:n('createdAt'),createdBy:s('createdBy')};
+    active:!!(f.active&&f.active.booleanValue),uid:s('uid'),updatedAt:n('updatedAt'),updatedBy:s('updatedBy'),createdAt:n('createdAt'),createdBy:s('createdBy')};
 }
 async function fbGetProfile(c,email,tok){
   try{const d=tok?await fbFetch(fbUrl(c,'/users/'+encodeURIComponent(email.toLowerCase())),null,tok):await fbCall('/users/'+encodeURIComponent(email.toLowerCase()));return docToUser(d)}
@@ -2027,7 +2197,9 @@ function profileProblem(p){
 /* เรียกทุกครั้งที่ซิงก์ (เช็กจริงทุก 10 นาที หรือเมื่อยังไม่เคยดึงข้อมูล) */
 async function fbRefreshProfile(force){
   const S=DB.sync;if(!force&&S.initDone&&Date.now()-(PREFS.fb.profAt||0)<PROFILE_EVERY)return;
-  const c=fbCfg(),p=await fbGetProfile(c,c.email),old=PREFS.fb.profile||{},bad=profileProblem(p);
+  const c=fbCfg();let p=await fbGetProfile(c,c.email);const old=PREFS.fb.profile||{};
+  if(p&&(!p.uid||(old.uid&&p.uid!==old.uid)))p={...p,active:false};
+  const bad=profileProblem(p);
   if(bad){PREFS.fb.profile={role:'none',branches:[],email:c.email};PREFS.fb.profAt=Date.now();savePrefs();applyRoleUI();throw new FbError(bad,'NO_PROFILE',403)}
   const changed=old.role!==p.role||JSON.stringify(old.branches||[])!==JSON.stringify(p.branches);
   PREFS.fb.profile=p;PREFS.fb.profAt=Date.now();savePrefs();
@@ -2076,7 +2248,7 @@ let fbTok={t:'',exp:0};
 async function fbSignIn(c,email,password){
   const j=await fbFetch(fbAuthUrl(c,'accounts:signInWithPassword'),{email,password,returnSecureToken:true});
   fbTok={t:j.idToken,exp:Date.now()+(+j.expiresIn||3600)*1000-120000};
-  return {email:j.email,refreshToken:j.refreshToken};
+  return {email:j.email,refreshToken:j.refreshToken,uid:j.localId};
 }
 async function fbToken(){
   if(fbTok.t&&Date.now()<fbTok.exp) return fbTok.t;
@@ -2204,7 +2376,7 @@ async function syncNow(manual,depth=0){
   syncing=true;setSyncState('busy');
   const S=DB.sync;let applied=0,more=false,ok=false,errs=[];
   try{
-    await fbRefreshProfile();
+    {const was=PREFS.fb.profAt||0;await fbRefreshProfile();if(role()==='admin'&&(PREFS.fb.profAt||0)!==was)loadRequests()}
     if(!S.initDone){applied+=await fbInitialPull();S.initDone=true;S.setAt=Date.now()}
     collectChanges();
     const p=await fbPush();applied+=p.applied;errs=p.errs;more=p.more;
@@ -2277,7 +2449,12 @@ async function syncLogin(btn){
     let r;try{r=await fbSignIn(cfg,cfg.email,pass)}catch(e){$('syPass').value='';return notify('bad','เข้าสู่ระบบไม่สำเร็จ: '+e.message)}
     $('syPass').value='';
     let prof;try{prof=await fbGetProfile(cfg,r.email,fbTok.t)}catch(e){fbTok={t:'',exp:0};return notify('bad','เข้าสู่ระบบไม่สำเร็จ: '+e.message)}
-    {const bad=profileProblem(prof);if(bad){fbTok={t:'',exp:0};return notify('bad','เข้าสู่ระบบไม่สำเร็จ: '+bad)}}
+    if(prof&&prof.uid&&prof.uid!==r.uid)prof={...prof,active:false};
+    if(prof&&!prof.uid)prof=null;
+    {let bad=profileProblem(prof);
+      if(!prof){let rq=null;try{rq=await fbFetch(fbUrl(cfg,'/requests/'+encodeURIComponent(r.email.toLowerCase())),null,fbTok.t)}catch(e){}
+        bad=rq?'คำขอสิทธิ์ของคุณกำลังรอผู้ดูแลระบบอนุมัติ — แจ้งผู้ดูแลให้กด “อนุมัติ” แล้วเข้าสู่ระบบอีกครั้ง':'บัญชีนี้ยังไม่ได้รับสิทธิ์ — กด “🆕 ขอสิทธิ์ใช้งาน” หรือให้ผู้ดูแลระบบเพิ่มให้'}
+      if(bad){fbTok={t:'',exp:0};return notify(prof?'bad':'wait','เข้าสู่ระบบไม่สำเร็จ: '+bad)}}
     const old=fbCfg(),same=old.projectId===cfg.projectId&&DB.sync.initDone;
     const nR=Object.keys(DB.reports).length;
     const ok=await modal({title:same?'🔁 ยืนยันเปลี่ยนบัญชี':'☁️ ยืนยันเชื่อมต่อฐานข้อมูลกลาง',
@@ -2418,7 +2595,10 @@ async function init(){
   ['auEntity','auAction'].forEach(id=>$(id).addEventListener('change',renderAudit));$('auSearch').oninput=renderAudit;
   delegate('trashTable',trashAction);
   delegate('brTable',branchAction);
-  delegate('userTable',(act,id,btn)=>act==='edit'?saveUser(btn,id):toggleUser(id,btn));
+  delegate('userTable',(act,id,btn)=>act==='edit'?saveUser(btn,id):act==='login'?setupLogin(id,btn):toggleUser(id,btn));
+  delegate('reqList',(act,id,btn)=>act==='approve'?approveRequest(id,btn):rejectRequest(id,btn));
+  $('btnSyRequest').onclick=e=>requestAccess(e.currentTarget);$('btnSyForgot').onclick=e=>forgotPassword(e.currentTarget);
+  $('btnTopLogin').onclick=()=>{show('settings');setTimeout(()=>{$('syncCard').scrollIntoView({block:'start',behavior:'smooth'});$('syEmail').focus()},80)};
   $('btnAddUser').onclick=e=>saveUser(e.currentTarget);$('uSearch').oninput=renderUsers;$('btnUserReload').onclick=e=>loadUsers(true,e.currentTarget);
   $('stQuick').onclick=e=>{const b=e.target.closest('button[data-q]');if(b)stQuick(b.dataset.q)};
   ['sFrom','sTo','sArea'].forEach(id=>$(id).addEventListener('change',renderStatus));$('sSearch').oninput=renderStatus;
